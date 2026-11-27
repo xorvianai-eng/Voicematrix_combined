@@ -1,0 +1,134 @@
+{
+  "theme": "Sleek dark cosmic/astro premium",
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "weights": ["400", "500", "700"],
+      "usage": "Use for all dashboard titles, report headers, and major KPI numbers. Avoid generic fonts like Inter for headings. Use tight tracking (`tracking-tight`).",
+      "forbidden": ["Inter", "Roboto", "Open Sans", "Lato", "Space Grotesk"]
+    },
+    "body": {
+      "family": "Manrope, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Use for secondary text, data labels, tooltips, and paragraphs."
+    },
+    "data_labels": {
+      "family": "JetBrains Mono, monospace",
+      "weights": ["400", "500"],
+      "usage": "Use for exact frequency numbers, metric values, and axis labels to ensure tabular alignment."
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#05070A",
+      "surface": "#0C1017",
+      "surface_elevated": "#131924"
+    },
+    "typography": {
+      "primary": "#F8FAFC",
+      "secondary": "#94A3B8",
+      "muted": "#64748B"
+    },
+    "status": {
+      "EXALTED": "#FACC15",
+      "STRONG": "#FACC15",
+      "NORMAL": "#22D3EE",
+      "AFFLICTED": "#EF4444",
+      "WEAK": "#F87171",
+      "MALEFIC": "#B91C1C",
+      "DEPLETED": "#991B1B",
+      "INACTIVE": "#475569",
+      "MISSING": "#334155"
+    },
+    "accents": {
+      "cosmic_cyan": "#22D3EE",
+      "stellar_gold": "#FBBF24",
+      "nebula_purple": "#8B5CF6",
+      "forbidden": ["#7351B7", "#1B93A4"]
+    },
+    "borders": {
+      "subtle": "rgba(255, 255, 255, 0.05)",
+      "focus": "#22D3EE"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "usage": "Use for sticky headers, modal overlays, and elevated tooltips.",
+      "styles": "backdrop-blur-xl bg-[#0C1017]/70 border border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.5)]"
+    },
+    "glow_effects": {
+      "usage": "Apply subtle drop shadows to active chart lines and primary KPI values to simulate a cosmic glow.",
+      "styles": "drop-shadow-[0_0_8px_rgba(34,211,238,0.5)] for cyan, drop-shadow-[0_0_8px_rgba(250,204,21,0.5)] for gold."
+    },
+    "surfaces": "Use flat solid surfaces for dashboard cards (to prevent visual refraction of data) with a subtle 1px border. Do not use pure black or pure white."
+  },
+  "components": {
+    "charts": {
+      "library": "Recharts (no need for D3/visx unless building a highly custom 3D view; Recharts is sufficient and performant).",
+      "waveform_spectrum": "Use `AreaChart` with `type=\"monotone\"`. Apply an SVG `<linearGradient>` to the `fill` to create a glowing frequency spectrum. Add `drop-shadow` to the line stroke.",
+      "radial_note_wheel": "Use `RadarChart` to map the 12 musical notes (C to B) radially. This fits the 'astro' theme perfectly like a natal chart.",
+      "category_breakdown": "Use `RadialBarChart` or `PieChart` (Donut variant) for Relationship/Career categories.",
+      "overall_score_gauge": "Use a custom SVG ring with stroke-dasharray, or a `RadialBarChart` with a single bar, colored based on the score threshold."
+    },
+    "ui_elements": {
+      "cards": "Bento-grid style cards. Rounded corners (`rounded-2xl`), flat dark background (`bg-[#0C1017]`), subtle border (`border border-white/5`).",
+      "badges": "Pill-shaped (`rounded-full`), semi-transparent background of the status color (e.g., `bg-yellow-400/10 text-yellow-400`)."
+    }
+  },
+  "grids_and_layouts": {
+    "dashboard": "Modular Bento-grid layout. Mobile-first (1 column) scaling to 3 or 4 columns on desktop (`grid-cols-1 md:grid-cols-3 lg:grid-cols-4`).",
+    "spacing": "Generous padding inside cards (`p-6` or `p-8`). Gap between cards: `gap-6`.",
+    "hierarchy": "Top row should contain the 'Overall Score Gauge' and top-level summary metrics. Subsequent rows break down into specific Nakshatras and Frequency Waveforms."
+  },
+  "motion": {
+    "page_load": "Staggered fade-up animations for dashboard cards using framer-motion (`initial={{ opacity: 0, y: 20 }}`).",
+    "charts": "Enable Recharts default animations. For custom SVG gauges, animate the `stroke-dashoffset`.",
+    "interactions": "Hover states on cards: slight lift (`-translate-y-1`) and border color brightening (`border-white/10`)."
+  },
+  "accessibility": {
+    "contrast": "Ensure text meets APCA/WCAG AA standards. Do not use complete transparent backgrounds behind text.",
+    "testing": "All interactive and key informational elements MUST include a `data-testid` attribute (e.g., `data-testid=\"waveform-chart\"`).",
+    "motion": "Respect `prefers-reduced-motion`."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1483401757487-2ced3fa77952?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxkYXJrJTIwc3BhY2UlMjBjb3NtaWMlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4OTMxMDk1NHww&ixlib=rb-4.1.0&q=85",
+        "description": "Dark cosmic space background for hero/login sections or PDF cover pages.",
+        "category": "backgrounds"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1682220784379-e0ce4380db64?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGdsb3dpbmclMjBsaW5lcyUyMGRhcmt8ZW58MHx8fHwxNzg5MzEwOTU0fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract glowing lines for report headers or frequency section backgrounds.",
+        "category": "abstract_accents"
+      }
+    ]
+  },
+  "pdf_generation_strategy": {
+    "approach": "To mirror high-value real-time data visualizations in PDFs via Python/FastAPI, use `matplotlib` with a custom dark theme that exactly matches the React dashboard CSS variables. Alternatively, if using Playwright/Puppeteer, render the React dashboard route in a headless browser and generate a PDF to ensure 100% visual parity.",
+    "recommendation": "Headless browser PDF generation (e.g., Playwright) is strongly recommended to guarantee identical 'premium visuals' (gradients, Recharts, glassmorphism) in both web and PDF without rewriting chart logic in Python."
+  },
+  "instructions_to_main_agent": [
+    "Use Tailwind CSS for all styling.",
+    "Implement the Layout using CSS Grid (Bento style).",
+    "Use Recharts for all data visualizations. Apply custom `<linearGradient>` and CSS `drop-shadow` to Recharts to achieve the 'glowing cosmic' look.",
+    "Do not use generic HTML inputs; use Shadcn components for interactive logic.",
+    "Set up the color palette in `tailwind.config.js` or `index.css` using CSS variables to support the dark theme seamlessly.",
+    "Ensure the frequency spectrum (waveform) maps 12 musical notes across 3 octaves dynamically.",
+    "All components should be written in Javascript (.js / .jsx), not TypeScript."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Avoid generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) only where appropriate (headers, overlays).",
+    "DO NOT apply universal transition (`transition: all`). Add transitions for specific properties.",
+    "DO NOT center align the app container (`.App { text-align: center; }`).",
+    "Always use modern button styles (pill-shaped or sharp) with interaction animations.",
+    "NEVER use AI assistant Emoji characters (🤖🧠💭💡🔮🎯) for icons. Use standard icon libraries like lucide-react.",
+    "Every interaction needs micro-animations (hover states, transitions).",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Prioritize using pre-existing Shadcn components. Override opinionated rules (e.g., fixed heights) when customizing.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute.",
+    "Use `sonner` for toast notifications."
+  ]
+}

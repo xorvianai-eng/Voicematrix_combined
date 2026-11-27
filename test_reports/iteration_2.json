@@ -1,0 +1,41 @@
+{
+  "summary": "Iteration 2 (content + admin) tested end-to-end. Backend: 13/14 new pytest tests pass. Public content endpoints return seeded data (products=7, workshops=5, testimonials=6, team=4) with id and no _id. Admin CRUD works with proper auth gating (401 unauth, 403 non-admin, 200 admin). Image upload via /api/admin/upload -> object storage -> /api/files/{path} serving works (PNG round-trip). One failure: workshops seed data does NOT include image_url even though the task spec says products/workshops should. Frontend: public /products shows 7 image cards, /workshops shows 5 items with ₹ prices and Register buttons, /testimonials shows 6 cards, /team renders. Admin login -> /admin shows all 4 tabs with items; CREATE + IMAGE UPLOAD + EDIT + DELETE all work; created product appears on public /products page. 'Admin' link appears in top nav for admin only. Desktop header shows full nav (Home/Our Team/Products/Workshops/Testimonials/Book/Contact).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/content/workshops", "issue": "Seed DEFAULTS['workshops'] items in /app/backend/content.py have no image_url field, so admin cards/public workshops render without images. Task spec explicitly requires workshops to have image_url. Add Unsplash URLs (or similar) to each of the 5 default workshop items."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Admin editor Dialog", "issues": ["Radix DialogContent missing Description / aria-describedby (accessibility console warning). Add a DialogDescription for a11y."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_content_admin.py",
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results_iter2.xml"
+  ],
+  "action_items": [
+    "Add image_url to each of the 5 default workshops in content.py DEFAULTS (currently only title/description/price). Otherwise /workshops cards show placeholder / no image.",
+    "Optional: add DialogDescription inside admin editor to silence Radix a11y warning."
+  ],
+  "critical_code_review_comments": [
+    "content.py: workshops DEFAULTS missing image_url -> inconsistent with products; task explicitly required it.",
+    "content.py: upload_image accepts any content-type header from client; server correctly re-derives from extension via MIME_TYPES which is good. Consider also validating magic bytes for stronger safety.",
+    "content.py: _put_object retries once on 404 by re-init storage but not on other transient errors; acceptable for MVP.",
+    "Admin.jsx: 'if (user && user.role !== \"admin\") return <Navigate to=\"/app\" replace />' — while user is still loading (null) this falls through and mounts KindManager which will fire /admin/{kind} and 401 briefly. Consider showing a loader until user resolves to avoid a flash of 401 network errors."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_content_admin.py"
+  ],
+  "success_rate": {"backend": "93% (13/14 - failure is a real product bug, not a test issue)", "frontend": "100% (all admin + public flows)"},
+  "test_credentials": "admin@jvscan.com / JvScanAdmin!2026 (pre-seeded). Non-admin: register any user then flip email_verified=true in mongo (users collection).",
+  "seed_data_creation": "Tests create TEST_ prefixed product items and always delete them. UI test also creates+deletes a 'TEST UI Product'. No leftover data.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "New test file /app/backend/tests/test_content_admin.py covers content + admin CRUD + upload + serve. Fixture verified_nonadmin uses pymongo to flip email_verified since there is no email inbox. If E1 adds image_url to workshops seed defaults, delete the existing content_workshops collection (or re-seed) since seed_content only inserts when count==0.",
+  "rca of the issue": "Workshops missing image_url: In /app/backend/content.py, DEFAULTS['workshops'] items only include title/description/price. Products have image_url from Unsplash. Because seed_content() is idempotent (only inserts when collection empty), simply editing DEFAULTS won't backfill; existing workshop docs need image_url added via update_many or the collection dropped and re-seeded."
+}

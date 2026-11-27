@@ -1,0 +1,22 @@
+{
+  "summary": "Iteration 6: Astro Remedies store feature tested end-to-end. Backend: 10/10 pytest cases pass (public catalogue has exactly 39 items across 4 categories with correct counts (10/12/10/7), drive_link is NOT leaked publicly, admin CRUD works and admin GET includes drive_link, non-admin gets 403, unauthenticated checkout is rejected, authenticated checkout returns a valid Stripe cs_test session and creates a payment_transactions doc with kind='remedy', /payments/status returns kind + product_id, /remedies/access/<id> returns 403 before purchase). Frontend: /remedies renders 39 cards in 4 category sections in correct order with offer price, struck regular price, discount badge, Buy now button; Navbar 'Remedies' link present; logged-out buy redirects to /login; logged-in buy redirects to checkout.stripe.com; Admin dashboard shows 'Remedies Store' tab and editor dialog with all required fields (title, description, category, format, regular_price, offer_price, buy_link, drive_link, order).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_remedies.py",
+    "/app/test_reports/pytest/remedies.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "remedies.py uses str(user['_id']) as user_id in remedy_purchases; consistent with other flows – OK.",
+    "content.py list_public strips drive_link only for kind=='remedies' – correct, keeps other kinds unaffected.",
+    "Admin.jsx: category is a free text field – admins could accidentally add a category outside CATEGORY_ORDER; frontend groups unknowns under 'Other'. Consider a Select bound to REMEDY_CATEGORY values for consistency (minor UX)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "admin@jvscan.com / JvScanAdmin!2026",
+  "seed_data_creation": "None – seeded 39 remedies from remedies_catalogue.csv were already present.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "test_remedies.py covers public catalogue, gating, checkout+status kind/product_id, and admin CRUD. Reuse for regression. Stripe hosted card page was NOT completed (per instructions)."
+}

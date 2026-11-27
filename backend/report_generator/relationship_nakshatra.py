@@ -1,0 +1,306 @@
+# backend/report_generator/relationship_nakshatra.py
+# RELATIONSHIP NAKSHATRA FREQUENCY ANALYSIS - REAL VBS SCORING
+
+from .relationship_data import (
+    RELATIONSHIP_NAKSHATRAS,
+    CATEGORY_DEFINITIONS,
+    RULING_PLANETS,
+    RELATIONSHIP_ARCHETYPES,
+    GOLDEN_RULES,
+    WHEN_HONORED,
+    WHEN_VIOLATED,
+    ANTI_PATTERNS,
+    STATUS_DEFINITIONS,
+    SCORE_THRESHOLDS,
+    PATTERN_DESCRIPTIONS,
+    CATEGORY_PATTERNS,
+    COMPLETE_CYCLE_DESCRIPTIONS,
+    TRANSFORMATION_TIMELINE,
+    DAILY_PRACTICES,
+    SUCCESS_INDICATORS,
+    INACTION_CONSEQUENCES,
+    GLOSSARY,
+    CALCULATION_METHOD,
+    COMPLETE_MAPPING
+)
+from datetime import datetime
+from collections import defaultdict
+import sys
+
+# The print package contains exactly these 12 nakshatras. Keep this report
+# list local so broader reference data can remain available for other packages.
+RELATIONSHIP_REPORT_NAKSHATRAS = [
+    "Ashwini",
+    "Rohini",
+    "Purva Phalguni",
+    "Mrigashirsha",
+    "Shravana",
+    "Ardra",
+    "Bharani",
+    "Uttara Phalguni",
+    "Purva Ashadha",
+    "Revati",
+    "Punarvasu",
+    "Uttara Ashadha",
+]
+RELATIONSHIP_REPORT_CATEGORIES = {
+    "INITIATION": ["Ashwini", "Rohini", "Purva Phalguni"],
+    "COMMUNICATION": ["Mrigashirsha", "Shravana", "Ardra"],
+    "COMMITMENT": ["Bharani", "Uttara Phalguni", "Purva Ashadha"],
+    "HEALING": ["Revati", "Punarvasu", "Uttara Ashadha"],
+}
+RELATIONSHIP_REPORT_NAKSHATRA_SET = set(RELATIONSHIP_REPORT_NAKSHATRAS)
+RELATIONSHIP_REPORT_MAPPING = [
+    entry for entry in COMPLETE_MAPPING
+    if entry.get("nakshatra") in RELATIONSHIP_REPORT_NAKSHATRA_SET
+]
+
+# ==================== INTERNAL MAPPING ====================
+NAKSHATRA_NOTE_MAP = {
+    "Ashwini": "A",
+    "Rohini": "A#",
+    "Purva Phalguni": "B",
+    "Mrigashirsha": "C",
+    "Shravana": "C#",
+    "Ardra": "D",
+    "Bharani": "D#",
+    "Uttara Phalguni": "E",
+    "Purva Ashadha": "F",
+    "Revati": "F#",
+    "Punarvasu": "G",
+    "Uttara Ashadha": "G#",
+}
+
+
+def relationship_nakshatra(hit_counts_octave4, client_info=None):
+    """
+    Generates Relationship Nakshatra Frequency Analysis report using REAL VBS scoring logic.
+    """
+
+    if client_info is None:
+        client_info = {
+            "client_name": "Client Name",
+            "age_gender": "Age / Gender",
+            "scan_date": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "report_id": f"RN{datetime.now().strftime('%y%m%d%H%M%S')}RAND"
+        }
+
+    # ========== COMPUTE HITS AND AVERAGE FOR RELATIONSHIP NAKSHATRAS ==========
+    total_hits = 0
+    naks_hits = {}
+
+    for nak in RELATIONSHIP_REPORT_NAKSHATRAS:
+        note = NAKSHATRA_NOTE_MAP[nak]
+        hits = hit_counts_octave4.get(note, 0)
+        naks_hits[nak] = hits
+        total_hits += hits
+
+    avg_hits = total_hits / len(RELATIONSHIP_REPORT_NAKSHATRAS) if total_hits else 0
+    max_hits = max(naks_hits.values()) if naks_hits.values() else 1
+
+    # ========== BUILD DETAILED NAKSHATRA DATA ==========
+    nakshatra_results = []
+    status_counts = {"EXALTED": 0, "NORMAL": 0, "WEAK": 0, "MALEFIC": 0, "INACTIVE": 0}
+
+    for nak in RELATIONSHIP_REPORT_NAKSHATRAS:
+        hits = naks_hits[nak]
+
+        # Determine status using same logic as full_nakshatra
+        if hits == 0:
+            status = "INACTIVE"
+        elif hits < avg_hits:
+            status = "MALEFIC"
+        elif hits < 1.5 * avg_hits:
+            status = "NORMAL"
+        else:
+            status = "EXALTED"
+
+        status_counts[status] += 1
+
+        # Calculate score percentage based on max hits
+        score_pct = round((hits / max_hits) * 100, 1) if max_hits else 0
+
+        # Get category for this nakshatra
+        category = "Other"
+        for cat_name, naks_list in RELATIONSHIP_REPORT_CATEGORIES.items():
+            if nak in naks_list:
+                category = cat_name
+                break
+
+        # Create result object
+        nakshatra_results.append({
+            "nakshatra": nak,
+            "planet": RULING_PLANETS.get(nak, ""),
+            "score": score_pct,
+            "status": status,
+            "category": category,
+            "archetype": RELATIONSHIP_ARCHETYPES.get(nak, ""),
+            "golden_rule": GOLDEN_RULES.get(nak, ""),
+            "when_honored": WHEN_HONORED.get(nak, ""),
+            "when_violated": WHEN_VIOLATED.get(nak, ""),
+            "anti_patterns": ANTI_PATTERNS.get(nak, []),
+            "interpretation": f"Your {nak} energy is {status}. {GOLDEN_RULES.get(nak, '')}"
+        })
+
+    # Calculate overall score
+    overall_score = round(sum(n["score"] for n in nakshatra_results) / len(RELATIONSHIP_REPORT_NAKSHATRAS), 1)
+
+    # Calculate category scores
+    category_scores = {}
+    for cat_name, naks_list in RELATIONSHIP_REPORT_CATEGORIES.items():
+        cat_scores = [n["score"] for n in nakshatra_results if n["nakshatra"] in naks_list]
+        if cat_scores:
+            category_scores[cat_name] = round(sum(cat_scores) / len(cat_scores), 1)
+        else:
+            category_scores[cat_name] = 0
+
+    # Sort for classification
+    exalted = [n for n in nakshatra_results if n["status"] == "EXALTED"]
+    normal = [n for n in nakshatra_results if n["status"] == "NORMAL"]
+    weak = [n for n in nakshatra_results if n["status"] == "WEAK"]
+    malefic = [n for n in nakshatra_results if n["status"] == "MALEFIC"]
+    inactive = [n for n in nakshatra_results if n["status"] == "INACTIVE"]
+    malefic_inactive = malefic + inactive
+
+    # ========== AREAS OF CONCERN ==========
+    areas_of_concern = []
+
+    # Add Malefic/Inactive first
+    malefic_inactive_sorted = sorted(malefic_inactive, key=lambda x: x["score"])
+    for i, nak in enumerate(malefic_inactive_sorted[:3]):
+        areas_of_concern.append({
+            "priority": i + 1,
+            "nakshatra": nak["nakshatra"],
+            "category": nak["category"],
+            "status": nak["status"],
+            "current_score": nak["score"],
+            "target_score": 50,
+            "impact": f"Your {nak['status']} {nak['nakshatra']} is creating relationship blocks: {nak['when_violated']}"
+        })
+
+    # Then add Weak
+    weak_sorted = sorted(weak, key=lambda x: x["score"])
+    for i, nak in enumerate(weak_sorted[:2]):
+        areas_of_concern.append({
+            "priority": len(areas_of_concern) + 1,
+            "nakshatra": nak["nakshatra"],
+            "category": nak["category"],
+            "status": nak["status"],
+            "current_score": nak["score"],
+            "target_score": 70,
+            "impact": f"Your {nak['status']} {nak['nakshatra']} needs activation: {nak['when_violated']}"
+        })
+
+    # Combined impact
+    if areas_of_concern:
+        combined_impact = f"Together, your {areas_of_concern[0]['status']} {areas_of_concern[0]['nakshatra']} and {areas_of_concern[1]['status'] if len(areas_of_concern) > 1 else 'other'} energies create a pattern where {areas_of_concern[0]['impact'].lower()}"
+    else:
+        combined_impact = "Your Relationship Nakshatras are well-balanced with no immediate areas of concern."
+
+    # ========== SUPERPOWERS ==========
+    superpowers = [n for n in nakshatra_results if n["score"] >= 70]
+
+    # ========== BUILD COMPLETE REPORT ==========
+    report = {
+        "report_title": "RELATIONSHIP NAKSHATRA FREQUENCY ANALYSIS",
+        "subtitle": "Your Blueprint for Love, Connection & Harmony",
+
+        "section1_introduction": {
+            "what_are_relationship_nakshatras": "Relationship Nakshatras are specific lunar mansions that govern love, connection, and partnership.",
+            "four_categories": CATEGORY_DEFINITIONS,
+            "voice_as_instrument": "Your voice reveals the activation levels of each Relationship Nakshatra.",
+            "how_transforms": "Understanding your relationship frequencies transforms your love life."
+        },
+
+        "section2_categories": CATEGORY_DEFINITIONS,
+
+        "section3_status_definitions": STATUS_DEFINITIONS,
+
+        "section4_analysis": {
+            "overall_score": overall_score,
+            "status_breakdown": status_counts,
+            "status_map": nakshatra_results,
+            "category_breakdown": {
+                "initiation": {"score": category_scores.get("INITIATION", 0), "nakshatras": []},
+                "communication": {"score": category_scores.get("COMMUNICATION", 0), "nakshatras": []},
+                "commitment": {"score": category_scores.get("COMMITMENT", 0), "nakshatras": []},
+                "healing": {"score": category_scores.get("HEALING", 0), "nakshatras": []}
+            }
+        },
+
+        "section5_areas_of_concern": {
+            "priority_list": areas_of_concern,
+            "combined_impact": combined_impact
+        },
+
+        "section6_golden_rules": [
+            {
+                "nakshatra": nak,
+                "core_requirement": GOLDEN_RULES.get(nak, ""),
+                "when_honored": WHEN_HONORED.get(nak, ""),
+                "when_violated": WHEN_VIOLATED.get(nak, "")
+            } for nak in RELATIONSHIP_REPORT_NAKSHATRAS
+        ],
+
+        "section7_detailed_analysis": nakshatra_results,
+
+        "section8_root_cause": {
+            "overall_score": overall_score,
+            "category_scores": category_scores,
+            "patterns": {},
+            "complete_cycle": combined_impact
+        },
+
+        "section9_superpowers": {
+            "list": superpowers,
+            "how_to_leverage": "Apply your strongest relationship energies daily."
+        },
+
+        "section10_activation_plan": {
+            "first_principles": [],
+            "month1": {
+                "focus_categories": [],
+                "protocol": [],
+                "goal": "Raise deficient frequencies to 50%+"
+            },
+            "month2": {
+                "protocol": [],
+                "goal": "Bring Weak Nakshatras to Normal"
+            },
+            "month3": {
+                "protocol": [],
+                "goal": "Raise Normal frequencies toward Exalted"
+            }
+        },
+
+        "section11_daily_practices": DAILY_PRACTICES,
+
+        "section12_transformation_timeline": TRANSFORMATION_TIMELINE,
+
+        "section13_success_indicators": SUCCESS_INDICATORS,
+
+        "section14_couples_invitation": {},
+
+        "section15_conclusion": {
+            "overall_score": overall_score,
+            "strength_category": "",
+            "growth_category": "",
+            "recurring_pattern": "",
+            "inaction_consequences": [],
+            "immediate_actions": [
+                "Download your prescribed frequency tracks",
+                "Begin daily 10-minute practice for your lowest category",
+                "Start your relationship journal",
+                "Notice your patterns without judgment"
+            ],
+            "invitation": "Your relationship destiny is written in frequencies that YOU can change."
+        },
+
+        "appendix": {
+            "complete_mapping": RELATIONSHIP_REPORT_MAPPING,
+            "glossary": GLOSSARY,
+            "calculation_method": CALCULATION_METHOD
+        }
+    }
+
+    return report
