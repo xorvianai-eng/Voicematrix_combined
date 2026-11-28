@@ -1,15 +1,33 @@
-﻿import { useEffect, useState } from "react";
-import api from "@/lib/api";
-import { mediaUrl } from "@/lib/media";
-import { Loader2, User } from "lucide-react";
+﻿import { User } from "lucide-react";
+
+const TEAM = [
+  {
+    id: "1",
+    name: "Dr. Mahesh Hukmani",
+    role: "Founder - Voice-Frequency Wellness",
+    bio: "Pioneer of the VoiceMatrix method, mapping the human voice to wellness insight through sound-frequency analysis."
+  },
+  {
+    id: "2",
+    name: "Aditi Rao",
+    role: "Head of Sound Therapy",
+    bio: "Designs the precision sound-frequency prescriptions and the Inner Genie meditation library."
+  },
+  {
+    id: "3",
+    name: "Kabir Menon",
+    role: "Lead Practitioner",
+    bio: "Guides members through their frequency maps and the 11-day scan cycle."
+  },
+  {
+    id: "4",
+    name: "Sara Iyer",
+    role: "Wellness Research",
+    bio: "Curates the rule tables and keeps every report grounded in responsible, physician-first language."
+  }
+];
 
 export default function Team() {
-  const [items, setItems] = useState(null);
-
-  useEffect(() => {
-    api.get("/content/team").then((r) => setItems(r.data)).catch(() => setItems([]));
-  }, []);
-
   return (
     <div className="max-w-7xl mx-auto px-5 sm:px-8 py-24">
       <div className="max-w-2xl mb-16 text-center mx-auto">
@@ -18,24 +36,18 @@ export default function Team() {
         <p className="text-muted-foreground leading-relaxed">A dedicated team of practitioners, researchers, and sound therapists committed to responsible wellness mapping.</p>
       </div>
 
-      {items === null ? (
-        <div className="py-20 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>
-      ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {items.map((m, i) => (
-            <div key={m.id} className="rounded-2xl border border-border bg-card p-8 flex flex-col items-center text-center">
-              {m.image_url ? (
-                <img src={mediaUrl(m.image_url)} alt={m.name} className="h-20 w-20 rounded-full object-cover mb-6" />
-              ) : (
-                <span className="grid place-items-center h-20 w-20 rounded-full bg-primary/10 text-primary mb-6"><User className="h-10 w-10" strokeWidth={1.5} /></span>
-              )}
-              <h3 className="font-serif text-xl font-semibold mb-1">{m.name}</h3>
-              <p className="text-sm text-primary font-medium mb-4">{m.role}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">{m.bio}</p>
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {TEAM.map((member) => (
+          <div key={member.id} className="rounded-2xl border border-border bg-card p-8 flex flex-col items-center text-center">
+            <span className="grid place-items-center h-20 w-20 rounded-full bg-primary/10 text-primary mb-6">
+              <User className="h-10 w-10" strokeWidth={1.5} />
+            </span>
+            <h3 className="font-serif text-xl font-semibold mb-1">{member.name}</h3>
+            <p className="text-sm text-primary font-medium mb-4">{member.role}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">{member.bio}</p>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
