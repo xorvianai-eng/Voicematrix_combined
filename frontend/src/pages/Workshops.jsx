@@ -11,32 +11,18 @@ const WORKSHOPS = [
     image_url: "https://images.unsplash.com/photo-1593811167562-9cef47bfc4d7?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200"
   },
   {
-    id: "2",
-    title: "Our Health Memberships",
-    description: "A guided onboarding into the membership journey and the 11-day scan cycle.",
-    price: 79000,
-    image_url: "https://images.unsplash.com/photo-1522075782449-e45a34f1ddfb?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200"
-  },
-  {
     id: "3",
     title: "Hertz Harmonica Mentorship",
     description: "Mentorship in sound-frequency therapy and prescription design.",
-    price: 79000,
+    price: 39000,
     image_url: "https://images.unsplash.com/photo-1593810451410-8fbb422cc15e?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200"
   },
   {
     id: "4",
     title: "Becoming a Self Healing Genie",
     description: "A transformational program in self-directed sound healing.",
-    price: 79000,
+    price: 29000,
     image_url: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200"
-  },
-  {
-    id: "5",
-    title: "The Sickness Freedom Challenge",
-    description: "A cohort-based challenge to build lasting frequency-wellness habits.",
-    price: 79000,
-    image_url: "https://images.unsplash.com/photo-1617994452722-4145e196248b?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200"
   }
 ];
 
