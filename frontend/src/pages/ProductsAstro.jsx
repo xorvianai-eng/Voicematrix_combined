@@ -66,73 +66,148 @@ const tracks = [
   },
   {
     title: "Nakshatra Prime Activation",
-    subtitle: "Voice-guided Nakshatra protocol",
+    subtitle: "Nakshatra Resonance Activation — Voice-guided protocol",
     tiers: [
       {
-        name: "Prarambh", duration: "30 days", price: "₹5,999", href: "https://rzp.io/rzp/nakshatraprarambh", image: "/products/astro-nakshatra-30.jpg",
-        features: ["1 Primary Nakshatra Focus", "2 Sound Therapy Sessions", "Beej & Deity Mantras", "Name Mantra Chanting Guide", "15th Day Voice Check-in"]
+        name: "Prarambh", duration: "30 days", price: "₹5,999",
+        href: "https://rzp.io/rzp/nakshatraprarambh", image: "/products/astro-nakshatra-30.jpg",
+        features: [
+          "Focus: 1-9 Weak/Missing Nakshatras",
+          "2 Sound Therapy Sessions",
+          "Audio: ALL Weak/Missing Nakshatra Note Music",
+          "15th Day Voice Check-in"
+        ]
       },
       {
-        name: "Shakti", duration: "60 days", price: "₹10,999", href: "https://rzp.io/rzp/nakshatrashakti", image: "/products/astro-nakshatra-60.jpg", popular: true,
-        features: ["2-3 Nakshatra Focus", "4 Sound Therapy Sessions", "Raga Based Note Music", "Advanced Deity Mantras", "15th & 45th Day Voice Check-ins"]
+        name: "Shakti", duration: "60 days", price: "₹10,999",
+        href: "https://rzp.io/rzp/nakshatrashakti", image: "/products/astro-nakshatra-60.jpg", popular: true,
+        features: [
+          "Focus: 10-18 Weak/Missing Nakshatras",
+          "4 Sound Therapy Sessions",
+          "Audio: ALL Weak/Missing Nakshatra Note Music",
+          "15th & 45th Day Voice Check-ins"
+        ]
       },
       {
-        name: "Siddhi", duration: "90 days", price: "₹14,999", href: "https://rzp.io/rzp/nakshatrasiddhi", image: "/products/astro-nakshatra-90.jpg",
-        features: ["All Weak/Missing Nakshatras", "6 Sound Therapy Sessions", "Complete 27 Nakshatra Toolkit", "Career & Wealth Essentials", "15th, 45th & 75th Day Check-ins"]
+        name: "Siddhi", duration: "90 days", price: "₹14,999",
+        href: "https://rzp.io/rzp/nakshatrasiddhi", image: "/products/astro-nakshatra-90.jpg",
+        features: [
+          "Focus: 18+ Weak/Missing Nakshatras",
+          "6 Sound Therapy Sessions",
+          "Audio: ALL Weak/Missing Nakshatra Note Music",
+          "15th, 45th & 75th Day Voice Check-ins"
+        ]
       },
     ],
   },
   {
     title: "Wealth Flow Activation",
-    subtitle: "Money Nakshatra protocol",
+    subtitle: "Money Nakshatra + Planetary activation",
     tiers: [
       {
-        name: "Prarambh", duration: "30 days", price: "₹4,999", href: "https://rzp.io/rzp/wealthprarambh", image: "/products/astro-wealth-30.jpg",
-        features: ["Money Nakshatra Report", "2 Sound Therapy Sessions", "Wealth Beej Mantras", "15th Day Voice Check-in"]
+        name: "Prarambh", duration: "30 days", price: "₹4,999",
+        href: "https://rzp.io/rzp/wealthprarambh", image: "/products/astro-wealth-30.jpg",
+        features: [
+          "Focus: 1-4 Weak/Missing Money Nakshatras",
+          "Planets: 3 Weak/Missing Planets",
+          "2 Sound Therapy Sessions",
+          "Wealth Note Music Collection",
+          "15th Day Voice Check-in"
+        ]
       },
       {
-        name: "Shakti", duration: "60 days", price: "₹8,999", href: "https://rzp.io/rzp/wealthshakti", image: "/products/astro-wealth-60.jpg", popular: true,
-        features: ["Advanced Wealth Report", "4 Sound Therapy Sessions", "Business Growth Essentials", "Wealth Note Music", "15th & 45th Day Voice Check-ins"]
+        name: "Shakti", duration: "60 days", price: "₹8,999",
+        href: "https://rzp.io/rzp/wealthshakti", image: "/products/astro-wealth-60.jpg", popular: true,
+        features: [
+          "Focus: 5-9 Weak/Missing Money Nakshatras",
+          "Planets: 5-6 Weak/Missing Planets",
+          "4 Sound Therapy Sessions",
+          "Wealth Note Music Collection",
+          "15th & 45th Day Voice Check-ins"
+        ]
       },
       {
-        name: "Siddhi", duration: "90 days", price: "₹12,999", href: "https://rzp.io/rzp/wealthsiddhi", image: "/products/astro-wealth-90.jpg",
-        features: ["Complete Wealth Toolkit", "6 Sound Therapy Sessions", "Overall Success Essentials", "Premium Raga Music", "15th, 45th & 75th Day Check-ins"]
+        name: "Siddhi", duration: "90 days", price: "₹12,999",
+        href: "https://rzp.io/rzp/wealthsiddhi", image: "/products/astro-wealth-90.jpg",
+        features: [
+          "Focus: 10+ Weak/Missing Money Nakshatras",
+          "Planets: 6+ Weak/Missing Planets (All)",
+          "6 Sound Therapy Sessions",
+          "Wealth Note Music Collection",
+          "15th, 45th & 75th Day Voice Check-ins"
+        ]
       },
     ],
   },
   {
     title: "Career Acceleration Activation",
-    subtitle: "Career Nakshatra protocol",
+    subtitle: "Career Nakshatra activation protocol",
     tiers: [
       {
-        name: "Prarambh", duration: "30 days", price: "₹4,999", href: "https://rzp.io/rzp/careerprarambh", image: "/products/astro-career-30.jpg",
-        features: ["Career Nakshatra Report", "2 Sound Therapy Sessions", "Career Growth Mantras", "15th Day Voice Check-in"]
+        name: "Prarambh", duration: "30 days", price: "₹4,999",
+        href: "https://rzp.io/rzp/careerprarambh", image: "/products/astro-career-30.jpg",
+        features: [
+          "Focus: 1-3 Weak/Missing Career Nakshatras",
+          "2 Sound Therapy Sessions",
+          "Career Note Music Collection",
+          "15th Day Voice Check-in"
+        ]
       },
       {
-        name: "Shakti", duration: "60 days", price: "₹8,999", href: "https://rzp.io/rzp/careershakti", image: "/products/astro-career-60.jpg", popular: true,
-        features: ["Advanced Career Analysis", "4 Sound Therapy Sessions", "Overall Success Essentials", "Focus & Clarity Music", "15th & 45th Day Voice Check-ins"]
+        name: "Shakti", duration: "60 days", price: "₹8,999",
+        href: "https://rzp.io/rzp/careershakti", image: "/products/astro-career-60.jpg", popular: true,
+        features: [
+          "Focus: 4-7 Weak/Missing Career Nakshatras",
+          "4 Sound Therapy Sessions",
+          "Career Note Music Collection",
+          "15th & 45th Day Voice Check-ins"
+        ]
       },
       {
-        name: "Siddhi", duration: "90 days", price: "₹12,999", href: "https://rzp.io/rzp/careersiddhi", image: "/products/astro-career-90.jpg",
-        features: ["Complete Career Toolkit", "6 Sound Therapy Sessions", "Leadership & Growth Mantras", "Premium Career Raga Music", "15th, 45th & 75th Day Check-ins"]
+        name: "Siddhi", duration: "90 days", price: "₹12,999",
+        href: "https://rzp.io/rzp/careersiddhi", image: "/products/astro-career-90.jpg",
+        features: [
+          "Focus: 8+ Weak/Missing Career Nakshatras",
+          "6 Sound Therapy Sessions",
+          "Career Note Music Collection",
+          "15th, 45th & 75th Day Voice Check-ins"
+        ]
       },
     ],
   },
   {
     title: "Relationship Harmony Activation",
-    subtitle: "Relationship Nakshatra protocol",
+    subtitle: "Relationship Nakshatra activation protocol",
     tiers: [
       {
-        name: "Prarambh", duration: "30 days", price: "₹4,999", href: "https://rzp.io/rzp/relationshipprarambh", image: "/products/astro-relationship-30.jpg",
-        features: ["Relationship Nakshatra Report", "2 Sound Therapy Sessions", "Harmony Mantras", "15th Day Voice Check-in"]
+        name: "Prarambh", duration: "30 days", price: "₹4,999",
+        href: "https://rzp.io/rzp/relationshipprarambh", image: "/products/astro-relationship-30.jpg",
+        features: [
+          "Focus: 1-3 Weak/Missing Relationship Nakshatras",
+          "2 Sound Therapy Sessions",
+          "Harmony Note Music Collection",
+          "15th Day Voice Check-in"
+        ]
       },
       {
-        name: "Shakti", duration: "60 days", price: "₹8,999", href: "https://rzp.io/rzp/relationshipshakti", image: "/products/astro-relationship-60.jpg", popular: true,
-        features: ["Advanced Relationship Analysis", "4 Sound Therapy Sessions", "Harmony Essentials Toolkit", "Heart Chakra Music", "15th & 45th Day Voice Check-ins"]
+        name: "Shakti", duration: "60 days", price: "₹8,999",
+        href: "https://rzp.io/rzp/relationshipshakti", image: "/products/astro-relationship-60.jpg", popular: true,
+        features: [
+          "Focus: 4-7 Weak/Missing Relationship Nakshatras",
+          "4 Sound Therapy Sessions",
+          "Harmony Note Music Collection",
+          "15th & 45th Day Voice Check-ins"
+        ]
       },
       {
-        name: "Siddhi", duration: "90 days", price: "₹12,999", href: "https://rzp.io/rzp/relationshipsiddhi", image: "/products/astro-relationship-90.jpg",
-        features: ["Complete Harmony Toolkit", "6 Sound Therapy Sessions", "Relationship Growth Essentials", "Premium Raga Music", "15th, 45th & 75th Day Check-ins"]
+        name: "Siddhi", duration: "90 days", price: "₹12,999",
+        href: "https://rzp.io/rzp/relationshipsiddhi", image: "/products/astro-relationship-90.jpg",
+        features: [
+          "Focus: 8+ Weak/Missing Relationship Nakshatras",
+          "6 Sound Therapy Sessions",
+          "Harmony Note Music Collection",
+          "15th, 45th & 75th Day Voice Check-ins"
+        ]
       },
     ],
   },

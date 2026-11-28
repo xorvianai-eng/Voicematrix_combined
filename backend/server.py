@@ -15,6 +15,8 @@ from settings_api import router as settings_router, seed_settings
 from astro import router as astro_router
 from remedies import router as remedies_router
 from public_scan import router as public_scan_router
+from razorpay_gateway import router as razorpay_router
+from voice_sessions import router as voice_sessions_router
 
 logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
@@ -72,6 +74,8 @@ api_router.include_router(settings_router)
 api_router.include_router(astro_router)
 api_router.include_router(remedies_router)
 api_router.include_router(public_scan_router)
+api_router.include_router(razorpay_router)
+api_router.include_router(voice_sessions_router)
 app.include_router(api_router)
 
 app.add_middleware(
@@ -93,6 +97,10 @@ async def on_startup():
     await db.reports.create_index([("scan_id", 1), ("type", 1)])
     await db.free_scans.create_index("email", unique=True)
     await db.public_scan_requests.create_index([("ip", 1), ("created_at", 1)])
+    await db.razorpay_orders.create_index("order_id", unique=True)
+    await db.purchases.create_index("razorpay_order_id", unique=True)
+    await db.purchases.create_index([("user_id", 1), ("status", 1)])
+    await db.recordings.create_index([("purchase_id", 1), ("window_day", 1)], unique=True)
     await seed_admin()
     await seed_content()
     await seed_remedies()
