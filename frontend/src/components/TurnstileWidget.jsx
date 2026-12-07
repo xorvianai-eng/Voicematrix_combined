@@ -1,32 +1,27 @@
 import { useEffect, useRef, forwardRef, useImperativeHandle } from "react";
 
 const SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-const SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY;
+const SITE_KEY = (process.env.REACT_APP_TURNSTILE_SITE_KEY || "").trim();
 
-const loadScript = () => {
-  return new Promise((resolve) => {
-    if (window.turnstile) {
-      return resolve();
+const loadScript = () =>
+  new Promise((resolve) => {
+    if (window.turnstile) return resolve();
+    let s = document.querySelector(`script[src="${SCRIPT_SRC}"]`);
+    if (!s) {
+      s = document.createElement("script");
+      s.src = SCRIPT_SRC;
+      s.async = true;
+      document.head.appendChild(s);
     }
-    const script = document.createElement("script");
-    script.src = SCRIPT_SRC;
-    script.async = true;
-    script.addEventListener("load", () => resolve());
-    document.head.appendChild(script);
+    s.addEventListener("load", () => resolve());
   });
-};
 
 export const TurnstileWidget = forwardRef(function TurnstileWidget({ onToken }, ref) {
   const box = useRef(null);
   const id = useRef(null);
 
   useImperativeHandle(ref, () => ({
-    reset: () => {
-      if (window.turnstile && id.current !== null) {
-        window.turnstile.reset(id.current);
-      }
-      onToken("");
-    },
+    reset: () => { if (window.turnstile && id.current !== null) window.turnstile.reset(id.current); onToken(""); },
   }));
 
   useEffect(() => {
@@ -44,9 +39,7 @@ export const TurnstileWidget = forwardRef(function TurnstileWidget({ onToken }, 
     });
     return () => {
       cancelled = true;
-      if (window.turnstile && id.current !== null) {
-        window.turnstile.remove(id.current);
-      }
+      if (window.turnstile && id.current !== null) window.turnstile.remove(id.current);
       id.current = null;
     };
   }, [onToken]);

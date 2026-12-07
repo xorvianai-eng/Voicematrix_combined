@@ -11,10 +11,10 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Lock, Sparkles, ArrowRight, ShieldCheck, WifiOff } from "lucide-react";
+import { Lock, Sparkles, ArrowRight, ShieldCheck, Loader2, WifiOff } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const PUBLIC_SCAN_URL = BACKEND_URL + "/api/public/scan";
+const PUBLIC_SCAN_URL = `${BACKEND_URL}/api/public/scan`;
 
 const STATUS_VAL = { strong: 100, normal: 72, weak: 35, missing: 0 };
 const STATUS_BADGE = {
@@ -25,6 +25,7 @@ const STATUS_BADGE = {
 };
 const STATUS_LABEL = { strong: "Strong", normal: "Balanced", weak: "Weak", missing: "Missing" };
 
+// The 6 reports that stay locked for a free (non-member) scan.
 const LOCKED_REPORTS = [
   { title: "Emotional Frequency", text: "Emotional resonance mapped across octave 4." },
   { title: "Blood Biomarkers", text: "Biomarker indicators across octave 6." },
@@ -43,7 +44,7 @@ function Cta() {
       <h3 className="font-serif text-2xl sm:text-3xl mb-3">Subscribe to unlock all 7 reports</h3>
       <p className="text-muted-foreground max-w-md mx-auto mb-6">
         Your full scan is already saved. Become a member and every locked report opens on this
-        exact recording - no need to record again.
+        exact recording — no need to record again.
       </p>
       <Link to="/products">
         <Button className="rounded-full bg-primary text-primary-foreground hover:bg-primary/85 font-semibold" data-testid="public-scan-subscribe-btn">
@@ -58,7 +59,7 @@ function LockedGrid() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="public-locked-reports">
       {LOCKED_REPORTS.map((r) => (
-        <div key={r.title} className="rounded-2xl border border-dashed border-border p-6 text-center relative" data-testid={"locked-report-" + r.title.toLowerCase().replace(/\s+/g, "-")}>
+        <div key={r.title} className="rounded-2xl border border-dashed border-border p-6 text-center relative" data-testid={`locked-report-${r.title.toLowerCase().replace(/\s+/g, "-")}`}>
           <span className="absolute top-4 right-4 text-[10px] px-2 py-0.5 rounded-full bg-secondary text-primary border border-primary/30">Member</span>
           <span className="grid place-items-center h-12 w-12 rounded-full bg-secondary text-primary mx-auto mb-4"><Lock size={20} strokeWidth={1.5} /></span>
           <h4 className="font-serif text-lg mb-1">{r.title}</h4>
@@ -74,7 +75,7 @@ function PhysicalReport({ report, grid }) {
     <div className="space-y-8" data-testid="public-physical-report">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Free Report - Unlocked</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Free Report · Unlocked</p>
           <h2 className="font-serif text-3xl sm:text-4xl tracking-tight">{report.title}</h2>
         </div>
         <div className="text-right">
@@ -94,11 +95,11 @@ function PhysicalReport({ report, grid }) {
           <ScoreRing value={report.balance_score} label="balance" />
         </Panel>
         <Panel title="Frequency spectrum" className="lg:col-span-2">
-          <Spectrum data={report.findings.map((f) => ({ name: f.note, value: STATUS_VAL[f.status] || 0 }))} color="#D4AF37" />
+          <Spectrum data={report.findings.map((f) => ({ name: f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#D4AF37" />
         </Panel>
       </div>
       <Panel title="Note resonance wheel">
-        <NoteWheel data={report.findings.map((f) => ({ note: f.note, value: STATUS_VAL[f.status] || 0 }))} color="#E8C766" />
+        <NoteWheel data={report.findings.map((f) => ({ note: f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#E8C766" />
       </Panel>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -108,7 +109,7 @@ function PhysicalReport({ report, grid }) {
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-sm font-semibold">{f.area}</span>
-                <span className={"text-[10px] px-2 py-0.5 rounded-full " + STATUS_BADGE[f.status]}>{STATUS_LABEL[f.status]}</span>
+                <span className={`text-[10px] px-2 py-0.5 rounded-full ${STATUS_BADGE[f.status]}`}>{STATUS_LABEL[f.status]}</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{f.text}</p>
             </div>
@@ -136,9 +137,9 @@ export default function PublicScan() {
   const checkService = useCallback(async () => {
     setOnline(null);
     try {
-      await axios.get(BACKEND_URL + "/api/", { timeout: 8000 });
+      await axios.get(`${BACKEND_URL}/api/`, { timeout: 8000 });
       setOnline(true);
-    } catch (error) {
+    } catch {
       setOnline(false);
     }
   }, []);
@@ -171,16 +172,22 @@ export default function PublicScan() {
       setPhysical(data.physical_report);
       setGrid(data.grid);
       setStep("results");
-      toast.success("Scan complete - your report is ready and a copy is on its way to your email.");
+      toast.success("Scan complete — your report is ready and a copy is on its way to your email.");
     } catch (err) {
       const status = err.response?.status;
       if (status === 402) {
+        // Expected flow: free scan already used → show locked state, no error toast.
         setStep("locked");
       } else if (status === 429) {
         toast.error("Daily free-scan limit reached for this network. Please try again tomorrow.");
       } else {
         const detail = err.response?.data?.detail;
-        toast.error(typeof detail === "string" ? detail : "Recording unusable, please re-record.");
+        if (Array.isArray(detail)) {
+          const fields = detail.map((d) => d.loc?.[d.loc.length - 1]).filter(Boolean).join(", ");
+          toast.error(`Please check these fields: ${fields || "form"}.`);
+        } else {
+          toast.error(typeof detail === "string" ? detail : "Recording unusable, please re-record.");
+        }
       }
     } finally {
       setBusy(false);
@@ -193,7 +200,7 @@ export default function PublicScan() {
       {step === "form" && (
         <div className="max-w-xl mx-auto">
           <div className="text-center mb-10">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Free Voice Scan - No account needed</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Free Voice Scan · No account needed</p>
             <h1 className="font-serif text-4xl sm:text-5xl tracking-tight mb-3">Try a free voice scan</h1>
             <p className="text-muted-foreground max-w-md mx-auto">Tell us a little about you, then record a 30-second vowel tone. You'll get your Physical Health Mapping instantly.</p>
           </div>
@@ -226,7 +233,7 @@ export default function PublicScan() {
               </div>
               <div className="sm:col-span-2">
                 <Label htmlFor="ps-phone">Phone <span className="text-muted-foreground text-xs">(optional)</span></Label>
-                <Input id="ps-phone" value={form.phone} onChange={set("phone")} placeholder="+91..." className="mt-1.5" data-testid="public-form-phone" />
+                <Input id="ps-phone" value={form.phone} onChange={set("phone")} placeholder="+91 …" className="mt-1.5" data-testid="public-form-phone" />
               </div>
             </div>
 
@@ -253,7 +260,7 @@ export default function PublicScan() {
             )}
 
             <Button onClick={startRecording} disabled={!validForm || online !== true} className="w-full rounded-full h-12 bg-primary text-primary-foreground hover:bg-primary/85 font-semibold" data-testid="public-form-continue-btn">
-              {online === null ? "Checking scan service..." : "Continue to recording"}
+              {online === null ? "Checking scan service…" : "Continue to recording"}
             </Button>
           </div>
         </div>
@@ -261,7 +268,7 @@ export default function PublicScan() {
 
       {step === "record" && (
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Step 2 - Record</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Step 2 · Record</p>
           <h1 className="font-serif text-4xl tracking-tight mb-3">Record your voice</h1>
           <p className="text-muted-foreground mb-10 max-w-md mx-auto">Find a quiet space. Hold a steady vowel tone ("aaah") for up to 30 seconds. Minimum 5 seconds.</p>
           <VoiceRecorder onComplete={handleAudio} busy={busy} />
@@ -273,7 +280,7 @@ export default function PublicScan() {
       {step === "results" && physical && (
         <div className="space-y-12">
           <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary">
-            <ShieldCheck size={14} strokeWidth={1.5} /> Scan saved - {LOCKED_REPORTS.length + 1} reports computed
+            <ShieldCheck size={14} strokeWidth={1.5} /> Scan saved · {LOCKED_REPORTS.length + 1} reports computed
           </div>
           <PhysicalReport report={physical} grid={grid} />
           <div className="space-y-5">

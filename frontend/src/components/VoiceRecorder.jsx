@@ -72,7 +72,7 @@ export default function VoiceRecorder({ onComplete, busy }) {
     }
     try {
       const s = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1, sampleRate: 44100 },
+        audio: { echoCancellation: true, noiseSuppression: false, channelCount: 1, sampleRate: 44100 },
       });
       streamRef.current = s;
       setMicStream(s);

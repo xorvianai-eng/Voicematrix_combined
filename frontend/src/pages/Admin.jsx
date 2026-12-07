@@ -4,6 +4,7 @@ import api, { apiError } from "@/lib/api";
 import { mediaUrl } from "@/lib/media";
 import { useAuth } from "@/context/AuthContext";
 import AppHeader from "@/components/AppHeader";
+import { AdminScanList } from "@/components/AdminScanList";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -55,7 +56,9 @@ export default function Admin() {
         <Tabs defaultValue="products">
           <TabsList className="bg-secondary rounded-full p-1 flex-wrap h-auto">
             {KINDS.map((k) => <TabsTrigger key={k.key} value={k.key} className="rounded-full" data-testid={`admin-tab-${k.key}`}>{k.label}</TabsTrigger>)}
+            <TabsTrigger value="free-scans" className="rounded-full" data-testid="admin-tab-free-scans">Free scans</TabsTrigger>
           </TabsList>
+          <TabsContent value="free-scans" className="pt-8"><AdminScanList /></TabsContent>
           {KINDS.map((k) => (
             <TabsContent key={k.key} value={k.key} className="pt-8"><KindManager kind={k} /></TabsContent>
           ))}
