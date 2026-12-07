@@ -6,7 +6,7 @@ const SITE_KEY = process.env.REACT_APP_TURNSTILE_SITE_KEY;
 const loadScript = () =>
   new Promise((resolve) => {
     if (window.turnstile) return resolve();
-    let s = document.querySelector(script[src="\"]);
+    let s = document.querySelector('script[src="' + SCRIPT_SRC + '"]');
     if (!s) {
       s = document.createElement("script");
       s.src = SCRIPT_SRC;
