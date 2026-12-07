@@ -11,6 +11,7 @@
     heroMap: document.getElementById("hero-family-map"),
     mosaic: document.getElementById("product-mosaic"),
     filters: document.getElementById("family-filters"),
+    statusFilters: document.getElementById("status-filters"),
     familyGrid: document.getElementById("family-grid"),
     search: document.getElementById("product-search"),
     sort: document.getElementById("product-sort"),
@@ -25,6 +26,7 @@
     dialogName: document.getElementById("dialog-product-name"),
     dialogAlias: document.getElementById("dialog-alias"),
     dialogDescription: document.getElementById("dialog-description"),
+    dialogStatus: document.getElementById("dialog-status"),
     dialogShortlist: document.getElementById("dialog-shortlist"),
     related: document.getElementById("related-products"),
     shortlistDialog: document.getElementById("shortlist-dialog"),
@@ -48,6 +50,7 @@
     query: "",
     category: "all",
     sort: "portfolio",
+    status: "all",
     shortlist: loadShortlist()
   };
 
@@ -82,8 +85,9 @@
     const query = state.query.trim().toLowerCase();
     const visible = products.filter(product => {
       const inCategory = state.category === "all" || product.category === state.category;
+      const inStatus = state.status === "all" || product.status === state.status;
       const matchesQuery = !query || productSearchText(product).includes(query);
-      return inCategory && matchesQuery;
+      return inCategory && inStatus && matchesQuery;
     });
 
     if (state.sort === "az") {
@@ -98,87 +102,201 @@
     return visible;
   }
 
+
+  function renderStatusFilters() {
+    if (!elements.statusFilters) return;
+    const statuses = [
+      { id: "all", label: "All products" },
+      { id: "launch", label: "First launch" },
+      { id: "soon", label: "Coming soon" }
+    ];
+    elements.statusFilters.innerHTML = "";
+    statuses.forEach((s) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "filter-button";
+      chip.dataset.statusFilter = s.id;
+      chip.textContent = s.label;
+      chip.setAttribute("aria-pressed", String(state.status === s.id));
+      if (state.status === s.id) chip.classList.add("active");
+      chip.addEventListener("click", () => {
+        state.status = s.id;
+        renderStatusFilters();
+        renderProducts();
+      });
+      elements.statusFilters.append(chip);
+    });
+  }
+
+  function productCard(product) {
+    const family = window.VM_DATA.categories.find((c) => c.id === product.category);
+    const article = document.createElement("article");
+    article.className = "product-card";
+    article.innerHTML = `
+      <div class="product-card-media"><img src="./assets/${product.id}.webp" alt="${product.name} interface concept" loading="lazy" onerror="this.parentElement.classList.add('media-missing')"></div>
+      <div class="product-card-body">
+        <div class="product-card-top">
+          <span class="product-card-name">${product.name}</span>
+          <i class="badge ${product.status === "launch" ? "badge-launch" : "badge-soon"}">${product.status === "launch" ? "First launch" : "Coming soon"}</i>
+        </div>
+        <p class="product-card-desc">${product.description}</p>
+        <div class="product-card-meta">
+          <span class="mono">${family ? family.brand : product.category}</span>
+          <button class="text-link" type="button" data-card-view="${product.id}">View <span aria-hidden="true">→</span></button>
+        </div>
+      </div>`;
+    return article;
+  }
+
+  function renderLaunchGrid() {
+    const grid = document.getElementById("launch-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    window.VM_DATA.firstLaunch.forEach((id) => {
+      const product = window.VM_DATA.products.find((p) => p.id === id);
+      if (product) grid.append(productCard(product));
+    });
+  }
+
+  function renderSoonGrid() {
+    const grid = document.getElementById("soon-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    window.VM_DATA.products
+      .filter((p) => p.status === "soon")
+      .forEach((product) => grid.append(productCard(product)));
+  }
+
+  function renderEcosystem() {
+    const grid = document.getElementById("eco-grid");
+    if (!grid) return;
+    const engines = [
+      { id: "adcraft", role: "Acquisition engine", line: "Supports marketing campaigns, advertising workflows and customer acquisition across the ecosystem." },
+      { id: "omnireachai", role: "Engagement engine", line: "Omnichannel messaging and customer communication workflows that keep audiences connected." },
+      { id: "merchion", role: "Content production engine", line: "AI-powered marketing content production — the creation core of the commercial engine." }
+    ];
+    grid.innerHTML = "";
+    engines.forEach((engine) => {
+      const product = window.VM_DATA.products.find((p) => p.id === engine.id);
+      if (!product) return;
+      const card = document.createElement("article");
+      card.className = "eco-card";
+      card.innerHTML = `
+        <div class="eco-media"><img src="./assets/${product.id}.webp" alt="${product.name} interface concept" loading="lazy" onerror="this.parentElement.classList.add('media-missing')"></div>
+        <p class="micro-label">${engine.role}</p>
+        <h3>${product.name}</h3>
+        <p>${engine.line}</p>
+        <button class="text-link" type="button" data-card-view="${product.id}">View ${product.name} <span aria-hidden="true">→</span></button>`;
+      grid.append(card);
+    });
+  }
+
+  function renderStats() {
+    const total = window.VM_DATA.products.length;
+    const launch = window.VM_DATA.products.filter((p) => p.status === "launch").length;
+    const soon = total - launch;
+    const fams = window.VM_DATA.categories.length;
+    const set = (key, value) => {
+      const el = document.querySelector(`[data-stat="${key}"]`);
+      if (el) el.textContent = value;
+    };
+    set("total", String(total).padStart(2, "0"));
+    set("families", String(fams).padStart(2, "0"));
+    set("launch", String(launch).padStart(2, "0"));
+    set("soon", String(soon).padStart(2, "0"));
+  }
+
+  function setHeroCopy() {
+    const meta = window.VM_DATA.meta || {};
+    const eyebrow = document.getElementById("hero-eyebrow");
+    const kicker = document.getElementById("hero-kicker");
+    const intro = document.getElementById("hero-description");
+    if (eyebrow && meta.heroEyebrow) eyebrow.textContent = meta.heroEyebrow;
+    if (kicker && meta.heroKicker) kicker.textContent = meta.heroKicker;
+    if (intro && meta.heroDescription) intro.textContent = meta.heroDescription;
+  }
+
   function renderHeroMap() {
-    elements.heroMap.innerHTML = categories.map((category, index) => {
+    elements.heroMap.innerHTML = "";
+
+    categories.forEach((category, index) => {
       const count = products.filter(product => product.category === category.id).length;
-      return `<button class="map-row" type="button" data-family-jump="${category.id}" aria-label="View ${category.brand}, ${count} products">
-        <span class="map-number">0${index + 1}</span>
-        <span class="map-name">${category.brand.replace("VoiceMatrix ", "")}</span>
-        <span class="map-count">${String(count).padStart(2, "0")} →</span>
-      </button>`;
-    }).join("");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "map-item";
+      button.dataset.familyJump = category.id;
+      button.setAttribute("aria-label", `${category.brand} — ${count} products. Filter catalogue by ${category.short}.`);
+      button.innerHTML = `
+        <span class="map-index mono">${String(index + 1).padStart(2, "0")}</span>
+        <span class="map-body">
+          <span class="map-name">${category.brand}</span>
+          <span class="map-focus">${category.title}</span>
+        </span>
+        <span class="map-count mono">${count}</span>`;
+      elements.heroMap.append(button);
+    });
   }
 
   function renderMosaic() {
-    const featured = ["biblion", "adcraft", "matrixlive", "retinaiq", "xorcanva", "omnireachai"];
+    const featured = ["biblion", "omnipublish", "matrixlive", "retinaiq", "xorcanva", "audimetrix"];
     elements.mosaic.innerHTML = featured.map((id, index) => {
       const product = productById[id];
-      return `<button class="float-card fc${index + 1}" type="button" data-details="${id}" aria-label="View details for ${product.name}">
-        <img src="./assets/${id}.webp" alt="" width="1200" height="800" decoding="async">
-        <span class="float-caption"><span>${product.name}</span><span>View →</span></span>
+      const category = categoryById[product.category];
+      return `<button class="mosaic-card" type="button" data-details="${product.id}" aria-label="View ${product.name} — ${category.brand}">
+        <img src="./assets/${product.id}.webp" alt="${product.name} interface concept" loading="lazy" decoding="async">
+        <span class="mosaic-caption mono">${String(index + 1).padStart(2, "0")} · ${product.name}</span>
       </button>`;
     }).join("");
   }
 
   function renderFilters() {
-    const filterData = [{ id: "all", brand: "All products" }, ...categories];
-    elements.filters.innerHTML = filterData.map(category => {
-      const count = category.id === "all" ? products.length : products.filter(product => product.category === category.id).length;
-      const label = category.id === "all" ? category.brand : category.brand.replace("VoiceMatrix ", "");
-      return `<button class="filter-button" type="button" data-filter="${category.id}" aria-pressed="${state.category === category.id}">${label}<span>${count}</span></button>`;
-    }).join("");
+    elements.filters.innerHTML = "";
+
+    const allButton = document.createElement("button");
+    allButton.type = "button";
+    allButton.className = "filter-button";
+    allButton.dataset.filter = "all";
+    allButton.textContent = "All families";
+    allButton.setAttribute("aria-pressed", String(state.category === "all"));
+    elements.filters.append(allButton);
+
+    categories.forEach(category => {
+      const count = products.filter(product => product.category === category.id).length;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "filter-button";
+      button.dataset.filter = category.id;
+      button.setAttribute("aria-pressed", String(state.category === category.id));
+      button.innerHTML = `${category.brand} <span class="mono">${count}</span>`;
+      elements.filters.append(button);
+    });
   }
 
   function renderFamilyGrid() {
-    elements.familyGrid.innerHTML = categories.map((category, index) => {
-      const count = products.filter(product => product.category === category.id).length;
-      return `<button class="family-card" type="button" data-family-jump="${category.id}" aria-label="Explore ${category.brand}">
-        <span class="family-card-top"><span>0${index + 1} / 07</span><span>${String(count).padStart(2, "0")} products</span></span>
-        <span><h3>${category.brand}</h3><p>${category.description}</p></span>
-        <span class="family-card-footer"><span>${category.title}</span><span>Explore →</span></span>
-      </button>`;
-    }).join("");
-  }
-
-  function renderProducts() {
-    const visible = getVisibleProducts();
-    const hasFilters = state.category !== "all" || state.query.trim() !== "";
-    elements.count.textContent = `${visible.length} of ${products.length} products`;
-    elements.reset.hidden = !hasFilters;
-    elements.empty.hidden = visible.length !== 0;
-    elements.list.hidden = visible.length === 0;
-
-    elements.filters.querySelectorAll("[data-filter]").forEach(button => {
-      button.setAttribute("aria-pressed", String(button.dataset.filter === state.category));
+    elements.familyGrid.innerHTML = "";
+    categories.forEach(category => {
+      const familyProducts = products.filter(product => product.category === category.id);
+      const names = familyProducts.map(product => product.name);
+      const card = document.createElement("article");
+      card.className = "family-card";
+      card.innerHTML = `
+        <p class="micro-label">${category.brand}</p>
+        <h3>${category.title}</h3>
+        <p>${category.description}</p>
+        <div class="family-products">
+          <span class="mono">${familyProducts.length} products</span>
+          <span class="family-name-list">${names.join(" · ")}</span>
+        </div>`;
+      elements.familyGrid.append(card);
     });
-
-    elements.list.innerHTML = visible.map(product => {
-      const originalIndex = products.indexOf(product) + 1;
-      const category = categoryById[product.category];
-      const saved = state.shortlist.has(product.id);
-      return `<article class="product-row">
-        <span class="product-number">${String(originalIndex).padStart(2, "0")}</span>
-        <button class="product-image-button" type="button" data-details="${product.id}" aria-label="View ${product.name} details">
-          <img class="product-thumbnail" src="./assets/${product.id}.webp" alt="${product.name} interface concept" width="1200" height="800" loading="lazy" decoding="async">
-        </button>
-        <div class="product-name-wrap">
-          <h3 class="product-name">${product.name}</h3>
-          ${product.alias ? `<span class="product-alias">${product.alias}</span>` : ""}
-        </div>
-        <p class="product-description">${product.description}</p>
-        <span class="product-family">${category.brand}</span>
-        <button class="detail-button" type="button" data-details="${product.id}" aria-label="View ${product.name} details">Details <span aria-hidden="true">→</span></button>
-        <button class="save-button" type="button" data-shortlist="${product.id}" aria-pressed="${saved}" aria-label="${saved ? "Remove" : "Add"} ${product.name} ${saved ? "from" : "to"} shortlist" title="${saved ? "Remove from" : "Add to"} shortlist">${bookmarkIcon()}</button>
-      </article>`;
-    }).join("");
   }
 
   function updateShortlistUI() {
-    document.querySelectorAll("[data-shortlist-count]").forEach(element => {
-      element.textContent = state.shortlist.size;
+    document.querySelectorAll("[data-shortlist-count]").forEach(node => {
+      node.textContent = String(state.shortlist.size);
     });
 
-    document.querySelectorAll("button[data-shortlist]").forEach(button => {
+    document.querySelectorAll("[data-shortlist]").forEach(button => {
       const product = productById[button.dataset.shortlist];
       if (!product) return;
       const saved = state.shortlist.has(product.id);
@@ -220,6 +338,7 @@
     elements.dialogImage.alt = `${product.name} interface concept`;
     elements.dialogName.textContent = product.name;
     elements.dialogDescription.textContent = product.description;
+    elements.dialogStatus.textContent = product.status === "launch" ? "First launch" : "Coming soon";
     elements.dialogAlias.hidden = !product.alias;
     elements.dialogAlias.textContent = product.alias ? `Portfolio name: ${product.alias}` : "";
     elements.dialogShortlist.dataset.shortlist = id;
@@ -267,7 +386,10 @@
   function resetFilters() {
     state.query = "";
     state.category = "all";
+    state.status = "all";
     elements.search.value = "";
+    renderStatusFilters();
+    renderFilters();
     renderProducts();
   }
 
@@ -328,14 +450,23 @@
 
   document.addEventListener("click", event => {
     const detailsButton = event.target.closest("[data-details]");
+    const cardViewButton = event.target.closest("[data-card-view]");
     const shortlistButton = event.target.closest("button[data-shortlist]");
     const filterButton = event.target.closest("[data-filter]");
+    const statusButton = event.target.closest("[data-status-filter]");
     const familyJump = event.target.closest("[data-family-jump]");
 
     if (detailsButton) openProduct(detailsButton.dataset.details);
+    else if (cardViewButton) openProduct(cardViewButton.dataset.cardView);
     else if (shortlistButton) toggleShortlist(shortlistButton.dataset.shortlist);
+    else if (statusButton) {
+      state.status = statusButton.dataset.statusFilter;
+      renderStatusFilters();
+      renderProducts();
+    }
     else if (filterButton) {
       state.category = filterButton.dataset.filter;
+      renderFilters();
       renderProducts();
     }
     else if (familyJump) jumpToFamily(familyJump.dataset.familyJump);
@@ -389,7 +520,13 @@
   renderHeroMap();
   renderMosaic();
   renderFilters();
+  renderStatusFilters();
   renderFamilyGrid();
+  renderStats();
+  renderLaunchGrid();
+  renderSoonGrid();
+  renderEcosystem();
+  setHeroCopy();
   renderProducts();
   updateShortlistUI();
 })();
