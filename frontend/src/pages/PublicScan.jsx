@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import VoiceRecorder from "@/components/VoiceRecorder";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import OctaveGrid from "@/components/OctaveGrid";
 import { Panel, ScoreRing, Spectrum, NoteWheel } from "@/components/viz/ReportViz";
 import { Button } from "@/components/ui/button";
@@ -10,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Lock, Sparkles, ArrowRight, ShieldCheck, Loader2 } from "lucide-react";
+import { Lock, Sparkles, ArrowRight, ShieldCheck, Loader2, WifiOff } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const PUBLIC_SCAN_URL = `${BACKEND_URL}/api/public/scan`;
@@ -24,7 +25,6 @@ const STATUS_BADGE = {
 };
 const STATUS_LABEL = { strong: "Strong", normal: "Balanced", weak: "Weak", missing: "Missing" };
 
-// The 6 reports that stay locked for a free (non-member) scan.
 const LOCKED_REPORTS = [
   { title: "Emotional Frequency", text: "Emotional resonance mapped across octave 4." },
   { title: "Blood Biomarkers", text: "Biomarker indicators across octave 6." },
@@ -43,7 +43,7 @@ function Cta() {
       <h3 className="font-serif text-2xl sm:text-3xl mb-3">Subscribe to unlock all 7 reports</h3>
       <p className="text-muted-foreground max-w-md mx-auto mb-6">
         Your full scan is already saved. Become a member and every locked report opens on this
-        exact recording â€” no need to record again.
+        exact recording — no need to record again.
       </p>
       <Link to="/products">
         <Button className="rounded-full bg-primary text-primary-foreground hover:bg-primary/85 font-semibold" data-testid="public-scan-subscribe-btn">
@@ -74,7 +74,7 @@ function PhysicalReport({ report, grid }) {
     <div className="space-y-8" data-testid="public-physical-report">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Free Report Â· Unlocked</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Free Report · Unlocked</p>
           <h2 className="font-serif text-3xl sm:text-4xl tracking-tight">{report.title}</h2>
         </div>
         <div className="text-right">
@@ -129,6 +129,22 @@ export default function PublicScan() {
   const [physical, setPhysical] = useState(null);
   const [grid, setGrid] = useState(null);
 
+  const [botToken, setBotToken] = useState("");
+  const turnstileRef = useRef(null);
+  const [online, setOnline] = useState(null); // null=checking | true | false
+
+  const checkService = useCallback(async () => {
+    setOnline(null);
+    try {
+      await axios.get(`${BACKEND_URL}/api/`, { timeout: 8000 });
+      setOnline(true);
+    } catch {
+      setOnline(false);
+    }
+  }, []);
+
+  useEffect(() => { checkService(); }, [checkService]);
+
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   const validForm =
@@ -148,17 +164,17 @@ export default function PublicScan() {
     fd.append("age", String(form.age));
     fd.append("gender", form.gender);
     if (form.phone.trim()) fd.append("phone", form.phone.trim());
+    if (botToken) fd.append("turnstile_token", botToken);
     fd.append("audio", wavBlob, filename || "recording.wav");
     try {
       const { data } = await axios.post(PUBLIC_SCAN_URL, fd, { headers: { "Content-Type": "multipart/form-data" } });
       setPhysical(data.physical_report);
       setGrid(data.grid);
       setStep("results");
-      toast.success("Scan complete â€” your Physical Health Mapping is ready.");
+      toast.success("Scan complete — your report is ready and a copy is on its way to your email.");
     } catch (err) {
       const status = err.response?.status;
       if (status === 402) {
-        // Expected flow: free scan already used â†’ show locked state, no error toast.
         setStep("locked");
       } else if (status === 429) {
         toast.error("Daily free-scan limit reached for this network. Please try again tomorrow.");
@@ -168,6 +184,7 @@ export default function PublicScan() {
       }
     } finally {
       setBusy(false);
+      turnstileRef.current?.reset();
     }
   };
 
@@ -176,7 +193,7 @@ export default function PublicScan() {
       {step === "form" && (
         <div className="max-w-xl mx-auto">
           <div className="text-center mb-10">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Free Voice Scan Â· No account needed</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Free Voice Scan · No account needed</p>
             <h1 className="font-serif text-4xl sm:text-5xl tracking-tight mb-3">Try a free voice scan</h1>
             <p className="text-muted-foreground max-w-md mx-auto">Tell us a little about you, then record a 30-second vowel tone. You'll get your Physical Health Mapping instantly.</p>
           </div>
@@ -209,7 +226,7 @@ export default function PublicScan() {
               </div>
               <div className="sm:col-span-2">
                 <Label htmlFor="ps-phone">Phone <span className="text-muted-foreground text-xs">(optional)</span></Label>
-                <Input id="ps-phone" value={form.phone} onChange={set("phone")} placeholder="+91 â€¦" className="mt-1.5" data-testid="public-form-phone" />
+                <Input id="ps-phone" value={form.phone} onChange={set("phone")} placeholder="+91 …" className="mt-1.5" data-testid="public-form-phone" />
               </div>
             </div>
 
@@ -224,8 +241,19 @@ export default function PublicScan() {
               </label>
             </div>
 
-            <Button onClick={startRecording} disabled={!validForm} className="w-full rounded-full h-12 bg-primary text-primary-foreground hover:bg-primary/85 font-semibold" data-testid="public-form-continue-btn">
-              Continue to recording
+            {online === false && (
+              <div className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 flex items-start gap-3" data-testid="scan-service-offline">
+                <WifiOff className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
+                <div className="flex-1 text-sm">
+                  <p className="font-semibold text-foreground">Scan service temporarily unavailable</p>
+                  <p className="text-muted-foreground">Please don't start recording yet. Try again in a minute.</p>
+                </div>
+                <Button size="sm" variant="outline" onClick={checkService} className="rounded-full" data-testid="scan-service-retry-btn">Retry</Button>
+              </div>
+            )}
+
+            <Button onClick={startRecording} disabled={!validForm || online !== true} className="w-full rounded-full h-12 bg-primary text-primary-foreground hover:bg-primary/85 font-semibold" data-testid="public-form-continue-btn">
+              {online === null ? "Checking scan service…" : "Continue to recording"}
             </Button>
           </div>
         </div>
@@ -233,17 +261,19 @@ export default function PublicScan() {
 
       {step === "record" && (
         <div className="max-w-2xl mx-auto text-center">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Step 2 Â· Record</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Step 2 · Record</p>
           <h1 className="font-serif text-4xl tracking-tight mb-3">Record your voice</h1>
           <p className="text-muted-foreground mb-10 max-w-md mx-auto">Find a quiet space. Hold a steady vowel tone ("aaah") for up to 30 seconds. Minimum 5 seconds.</p>
           <VoiceRecorder onComplete={handleAudio} busy={busy} />
+          <TurnstileWidget ref={turnstileRef} onToken={setBotToken} />
+          {!botToken && <p className="text-xs text-muted-foreground" data-testid="turnstile-hint">Complete the quick bot check above to submit your scan.</p>}
         </div>
       )}
 
       {step === "results" && physical && (
         <div className="space-y-12">
           <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary">
-            <ShieldCheck size={14} strokeWidth={1.5} /> Scan saved Â· {LOCKED_REPORTS.length + 1} reports computed
+            <ShieldCheck size={14} strokeWidth={1.5} /> Scan saved · {LOCKED_REPORTS.length + 1} reports computed
           </div>
           <PhysicalReport report={physical} grid={grid} />
           <div className="space-y-5">
