@@ -10,7 +10,7 @@
 async function blobToAudioBuffer(blob) {
   const arrayBuffer = await blob.arrayBuffer();
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  const ctx = new AudioCtx();
+  const ctx = new AudioCtx({ sampleRate: 44100 });
   try {
     const audioBuffer = await ctx.decodeAudioData(arrayBuffer.slice(0));
     return audioBuffer;
