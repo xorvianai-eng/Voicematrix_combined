@@ -342,3 +342,59 @@ dialog::backdrop{background:oklch(0.15 0.01 80 / .52);backdrop-filter:blur(5px)}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+
+/* ---------- SaaS Matrix upgrade additions ---------- */
+.badge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.badge-launch{background:#2b2925;color:#fbfbf9}
+.badge-soon{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-strip .stat-item{background:var(--surface-raised);padding:26px var(--gutter);text-align:center}
+.stats-strip strong{display:block;font-size:clamp(30px,4vw,52px);font-weight:800;letter-spacing:-.04em}
+.stats-strip span{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:720px){.stats-strip{grid-template-columns:repeat(2,1fr)}}
+
+.status-filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+.product-table-head .table-status{min-width:110px}
+.table-status{min-width:110px}
+
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:1080px){.cards-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cards-grid{grid-template-columns:1fr}}
+.cards-grid.compact{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1200px){.cards-grid.compact{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.cards-grid.compact{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cards-grid.compact{grid-template-columns:1fr}}
+.product-card{border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.product-card-media{aspect-ratio:3/2;background:var(--surface-raised);overflow:hidden}
+.product-card-media img{width:100%;height:100%;object-fit:cover}
+.media-missing{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,var(--surface-raised),var(--surface-raised) 12px,var(--line) 12px,var(--line) 13px)}
+.media-missing::after{content:"Interface preview coming soon";font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px;text-align:center}
+.product-card-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.product-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.product-card-name{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.product-card-desc{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.product-card-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:11px}
+
+.featured-section{padding:96px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-raised)}
+.featured-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+@media(max-width:920px){.featured-inner{grid-template-columns:1fr}}
+.featured-media{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.featured-media img{width:100%;display:block}
+.featured-copy h2{font-size:clamp(40px,5.4vw,72px);font-weight:800;letter-spacing:-.04em;margin:6px 0 16px}
+.featured-lead{font-size:19px;line-height:1.45;font-weight:600;margin-bottom:14px}
+.featured-copy p:not(.micro-label):not(.featured-lead){color:var(--muted);line-height:1.6;max-width:46ch}
+.featured-actions{margin-top:28px}
+
+.eco-section{padding:96px 0;border-bottom:1px solid var(--line)}
+.eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:920px){.eco-grid{grid-template-columns:1fr}}
+.eco-card{border:1px solid var(--line);border-radius:8px;padding:0 0 22px;background:#fff;overflow:hidden}
+.eco-media{aspect-ratio:3/2;background:var(--surface-raised);overflow:hidden}
+.eco-media img{width:100%;height:100%;object-fit:cover}
+.eco-card .micro-label,.eco-card h3,.eco-card p,.eco-card .text-link{margin-left:22px;margin-right:22px}
+.eco-card h3{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.eco-card p:not(.micro-label){color:var(--muted);font-size:14px;line-height:1.55;margin-top:8px;margin-bottom:18px}
+
+.dialog-status{margin:14px 0 0;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
