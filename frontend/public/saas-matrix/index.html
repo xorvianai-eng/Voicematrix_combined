@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoiceMatrix — AI Software Portfolio</title>
+  <meta name="description" content="Explore 28 VoiceMatrix AI software products across seven focused families: growth, creative, media, intelligence, health, wisdom and platforms.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b2925'/%3E%3Cpath d='M14 18h9l9 27 9-27h9L37 50H27z' fill='%23fbfbf9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./src/data.js" defer></script>
+  <script src="./src/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#portfolio">Skip to product index</a>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="VoiceMatrix home">
+      <span class="brand-mark" aria-hidden="true">IT CELL</span>
+      <span>VOICE MATRIX</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#portfolio">Product index</a>
+      <a href="#families">Seven families</a>
+      <a href="#architecture">Architecture</a>
+    </nav>
+    <button class="shortlist-trigger" type="button" data-open-shortlist aria-label="Open saved shortlist">
+      <span>Shortlist</span>
+      <span class="shortlist-count" data-shortlist-count>0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="micro-label">AI software portfolio · 2026</p>
+        <h1 id="hero-title">Software for<br>every <em>next move.</em></h1>
+        <p class="hero-intro">Explore 28 products across seven focused families—from growth and publishing to clinical intelligence and platform operations.</p>
+        <div class="hero-action">
+          <a class="button button-primary" href="#portfolio">Explore the portfolio <span class="arrow" aria-hidden="true">↗</span></a>
+          <span class="hero-stat"><strong>28</strong> products / <strong>07</strong> families</span>
+        </div>
+      </div>
+
+      <aside class="portfolio-map" aria-label="Portfolio family map">
+        <div class="map-heading">
+          <span class="micro-label">Portfolio map</span>
+          <span class="mono">01—07</span>
+        </div>
+        <div id="hero-family-map"></div>
+        <p class="map-note">Select a family to filter the index.</p>
+      </aside>
+
+      <div class="hero-image-field" id="product-mosaic" aria-label="Featured product interface concepts"></div>
+    </section>
+
+    <section class="portfolio-section shell" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="section-heading">
+        <div>
+          <p class="micro-label">The complete catalogue</p>
+          <h2 id="portfolio-title">Find your product.</h2>
+        </div>
+        <p>Search by name or capability, filter by family, then save the products you want to revisit.</p>
+      </div>
+
+      <div class="catalogue-controls">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>
+          <label class="sr-only" for="product-search">Search products</label>
+          <input id="product-search" type="search" placeholder="Search products or capabilities…" autocomplete="off">
+          <kbd aria-hidden="true">/</kbd>
+        </div>
+        <div class="sort-wrap">
+          <label for="product-sort">Sort</label>
+          <select id="product-sort">
+            <option value="portfolio">Portfolio order</option>
+            <option value="az">Name: A–Z</option>
+            <option value="family">Product family</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="family-filters" id="family-filters" aria-label="Filter by product family"></div>
+
+      <div class="catalogue-meta">
+        <p id="results-count" role="status" aria-live="polite">28 products</p>
+        <button class="text-button" id="reset-filters" type="button" hidden>Reset filters</button>
+      </div>
+
+      <div class="product-table" role="region" aria-label="Product catalogue">
+        <div class="product-table-head" aria-hidden="true">
+          <span>No.</span><span>Visual</span><span>Product</span><span>Core functionality</span><span>Family</span><span></span><span></span>
+        </div>
+        <div id="product-list"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="micro-label">No matching products</p>
+          <h3>Try a broader search.</h3>
+          <p>Search for a capability such as “audio”, “SEO” or “publishing”, or return to the complete portfolio.</p>
+          <button class="button button-primary" type="button" id="empty-reset">Show all 28 products</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="families-section" id="families" aria-labelledby="families-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <p class="micro-label">Portfolio architecture</p>
+            <h2 id="families-title">Seven families.<br><em>Distinct identities.</em></h2>
+          </div>
+          <p>Not a collection of unrelated tools. Each family has a clear role, with specialised products supporting a shared direction.</p>
+        </div>
+        <div class="family-grid" id="family-grid"></div>
+        <p class="architecture-note">These are strategic portfolio groupings. They do not imply that every product is already integrated or production-ready.</p>
+      </div>
+    </section>
+
+    <section class="architecture-section shell" id="architecture" aria-labelledby="architecture-title">
+      <div class="architecture-statement">
+        <p class="micro-label">A clearer portfolio story</p>
+        <h2 id="architecture-title">One name.<br>Many forms of<br><em>intelligence.</em></h2>
+      </div>
+      <div class="architecture-copy">
+        <p class="lead">VoiceMatrix is organised around the work people need to do—not around a wall of disconnected product logos.</p>
+        <p>Growth brings together acquisition and visibility. Media connects books, audio and podcasts. Creative covers visual and presentation production. Intelligence spans voice, audio and avatars.</p>
+        <p>Health, Wisdom and Platforms complete the portfolio with wellness, traditional intelligence, learning, commerce and administration.</p>
+        <button class="text-link" type="button" data-open-shortlist>Review your saved products <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="faq-section shell" aria-labelledby="faq-title">
+      <div class="faq-heading">
+        <p class="micro-label">Useful details</p>
+        <h2 id="faq-title">Before you explore.</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How many products are listed?<span aria-hidden="true"></span></summary>
+          <p>The catalogue contains 28 individually named products across seven categories. This count is based on the supplied product list.</p>
+        </details>
+        <details>
+          <summary>Does a family mean its products are integrated?<span aria-hidden="true"></span></summary>
+          <p>No. The families describe portfolio architecture and positioning. They are not a claim of technical integration or production readiness.</p>
+        </details>
+        <details>
+          <summary>How does the shortlist work?<span aria-hidden="true"></span></summary>
+          <p>Select the bookmark control beside any product. Your shortlist is stored only in this browser; you can copy or download it at any time. Clearing browser data removes it.</p>
+        </details>
+        <details>
+          <summary>Where can I find pricing and availability?<span aria-hidden="true"></span></summary>
+          <p>Pricing, launch status and access were not included in the source portfolio, so this page does not invent them. Use your shortlist as a focused list for individual product enquiries.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="shell closing-inner">
+        <p class="micro-label">Your next move</p>
+        <h2>Start with what<br>you need to <em>make.</em></h2>
+        <a class="button button-light" href="#portfolio">Browse all 28 products <span class="arrow" aria-hidden="true">↑</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div class="footer-wordmark" aria-hidden="true">VOICE MATRIX</div>
+    <div class="footer-row">
+      <span>AI software portfolio · 2026</span>
+      <nav aria-label="Footer navigation">
+        <a href="#portfolio">Index</a>
+        <a href="#families">Families</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-product-name">
+    <div class="dialog-panel">
+      <button class="icon-button dialog-close" type="button" data-close-product aria-label="Close product details">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+      </button>
+      <img class="dialog-product-image" id="dialog-product-image" alt="">
+      <p class="micro-label" id="dialog-family"></p>
+      <h2 id="dialog-product-name"></h2>
+      <p class="dialog-alias" id="dialog-alias" hidden></p>
+      <p class="dialog-description" id="dialog-description"></p>
+      <div class="dialog-actions">
+        <button class="button button-primary" id="dialog-shortlist" type="button" data-shortlist=""></button>
+        <button class="text-button" type="button" data-close-product>Back to the index</button>
+      </div>
+      <div class="related-products">
+        <p class="micro-label">More in this family</p>
+        <div id="related-products"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="shortlist-dialog" id="shortlist-dialog" aria-labelledby="shortlist-title">
+    <div class="shortlist-panel">
+      <div class="shortlist-header">
+        <div>
+          <p class="micro-label">Saved in this browser</p>
+          <h2 id="shortlist-title">Your shortlist</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-shortlist aria-label="Close shortlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div class="shortlist-content" id="shortlist-content"></div>
+      <div class="shortlist-footer">
+        <p>Stored locally on this device. No account or cloud sync.</p>
+        <div class="shortlist-actions">
+          <button class="button button-primary" id="copy-shortlist" type="button">Copy list</button>
+          <button class="button button-outline" id="download-shortlist" type="button">Download .txt</button>
+        </div>
+        <button class="text-button danger-button" id="clear-shortlist" type="button">Clear shortlist</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
