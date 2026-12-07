@@ -3,7 +3,7 @@ window.VM_DATA = {
     portfolioYear: "2026",
     heroEyebrow: "VOICEMATRIX · AI SOFTWARE PORTFOLIO 2026",
     heroTitle: "Intelligence for Every Next Move.",
-    heroKicker: "One Ecosystem. Forty Possibilities.",
+    heroKicker: "One Ecosystem. Thirty Products.",
     heroDescription: "Explore a growing ecosystem of AI-powered software designed to create, publish, market, automate and transform the way businesses operate. From AI-powered publishing and media production to marketing automation, clinical intelligence and business productivity, VoiceMatrix brings specialised software together in one connected ecosystem."
   },
   categories: [
@@ -23,6 +23,7 @@ window.VM_DATA = {
     { id:"ad-intelligence", name:"Ad Intelligence", alias:"Ad_Intelligence", category:"growth", status:"soon", description:"Competitor advertising research, ad analysis and campaign intelligence." },
     { id:"publivio", name:"Publivio", alias:"Article Submitter", category:"growth", status:"soon", description:"Article submission, publishing, syndication and distribution." },
     { id:"linkforgeai", name:"LinkForgeAI", category:"growth", status:"launch", description:"An AI-powered SEO and link-building platform for digital visibility and organic growth." },
+    { id:"virion", name:"VIRION", category:"growth", status:"soon", description:"Your AI business growth team." },
     { id:"omnireachai", name:"OmniReach", category:"growth", status:"launch", description:"The engagement and communications engine of the VoiceMatrix ecosystem. Designed for omnichannel messaging and customer communication workflows." },
 
     { id:"xorcanva", name:"Xorcanva", category:"creative", status:"soon", description:"AI graphic design and visual creative generation." },
@@ -47,6 +48,7 @@ window.VM_DATA = {
 
     { id:"jyotir", name:"Jyotir", category:"wisdom", status:"launch", description:"Astrology and Jyotish interpretation and personalised guidance." },
     { id:"prashna-mitra", name:"Prashna Mitra", alias:"Prashna_Mitra", category:"wisdom", status:"soon", description:"AI-assisted Prashna astrology and question-based guidance." },
+    { id:"swar-pulse", name:"SwarPulse", category:"wisdom", status:"soon", description:"Live astrology intelligence." },
     { id:"nadi-intelligence", name:"Nadi", category:"wisdom", status:"launch", description:"Nadi-based interpretation and personalised intelligence." },
 
     { id:"academy-os", name:"Academy OS", alias:"Academy_OS", category:"platforms", status:"soon", description:"Online academy, course and learning management." },
