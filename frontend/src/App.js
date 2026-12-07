@@ -11,7 +11,6 @@ import ProductsDownloads from "@/pages/ProductsDownloads";
 import AstroRemedies from "@/pages/AstroRemedies";
 import Workshops from "@/pages/Workshops";
 import Testimonials from "@/pages/Testimonials";
-import Meditations from "@/pages/Meditations";
 import Contact from "@/pages/Contact";
 import BookAppointment from "@/pages/BookAppointment";
 import Login from "@/pages/Login";
@@ -52,7 +51,7 @@ function App() {
             <Route path="/remedies" element={<AstroRemedies />} />
             <Route path="/workshops" element={<Workshops />} />
             <Route path="/testimonials" element={<Testimonials />} />
-            <Route path="/meditations" element={<Meditations />} />
+            {/* Meditations Route Removed */}
             <Route path="/contact" element={<Contact />} />
             <Route path="/book" element={<BookAppointment />} />
             <Route path="/privacy" element={<Privacy />} />
