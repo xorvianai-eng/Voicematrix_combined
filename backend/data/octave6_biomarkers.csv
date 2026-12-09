@@ -1,0 +1,204 @@
+category,subcategory,biomarker,note
+Mental Health Biomarkers,Mental Health,Brain-Derived Neurotrophic Factor (BDNF),F#
+Mental Health Biomarkers,Mental Health,Tumour Necrosis Factor-alpha (TNF-α),A#
+Mental Health Biomarkers,Mental Health,C-Reactive Protein (CRP),G
+Mental Health Biomarkers,Mental Health,Cortisol,D#
+Mental Health Biomarkers,Mental Health,Alpha-amylase,F#
+Mental Health Biomarkers,Mental Health,Neurofilament Light Chain (NF-L),G#
+Mental Health Biomarkers,Mental Health,Acetyl-L-carnitine (LAC),F
+Mental Health Biomarkers,Mental Health,Dehydroepiandrosterone sulfate (DHEA-S),D#
+Mental Health Biomarkers,Mental Health,Prolactin,D#
+Mental Health Biomarkers,Mental Health,Oxytocin,A
+Diabetes & Glycaemic Control,Pancreas/Genitalia,Insulin,D#
+Diabetes & Glycaemic Control,Important Biomarkers,HB A1C,A
+Diabetes & Glycaemic Control,Important Biomarkers,TG/HDL ratio,
+Cardiovascular / Heart Health,Heart Health,Troponin I,E
+Cardiovascular / Heart Health,Heart Health,Ck-MB,D
+Cardiovascular / Heart Health,Heart Health,Creatinine Kinase,C#
+Cardiovascular / Heart Health,Heart Health,Myoglobin,A#
+Cardiovascular / Heart Health,Heart Health,Troponin T,B
+Cardiovascular / Heart Health,Heart Health,GDF-15,E
+Cardiovascular / Heart Health,Heart Health,Galectin-3,F
+Cardiovascular / Heart Health,Other,Cholesterol,E
+Cardiovascular / Heart Health,Other,Triglycerides,D#
+Cardiovascular / Heart Health,Other,HDL,E
+Cardiovascular / Heart Health,Other,LDL,E
+Lipid & Metabolic Profile,Fatty Acids,Omega 7 Palmitoleic acid,A
+Lipid & Metabolic Profile,Fatty Acids,?-Linolenic acid,B
+Lipid & Metabolic Profile,Fatty Acids,Stearidonic acid,A#
+Lipid & Metabolic Profile,Fatty Acids,Eicosapentaenoic acid,C
+Lipid & Metabolic Profile,Fatty Acids,Cervonic acid,C#
+Lipid & Metabolic Profile,Fatty Acids,Linoleic acid,B
+Lipid & Metabolic Profile,Fatty Acids,Linolelaidic acid,B
+Lipid & Metabolic Profile,Fatty Acids,?-Linolenic acid,B
+Lipid & Metabolic Profile,Fatty Acids,Arachidonic acid,C
+Lipid & Metabolic Profile,Fatty Acids,Oleic acid,B
+Lipid & Metabolic Profile,Fatty Acids,Elaidic acid,B
+Lipid & Metabolic Profile,Fatty Acids,Nervonic acid,D#
+Lipid & Metabolic Profile,Fatty Acids,Omega 7 Vaccenic acid,B
+Lipid & Metabolic Profile,Fatty Acids,Omega 7 Rumenic acid,B
+Lipid & Metabolic Profile,Fatty Acids,Omega 7 Paullinic acid,C
+Lipid & Metabolic Profile,Fatty Acids,Omega 3 fatty acid,G
+Minerals & Electrolytes,Minerals,Oxygen,A
+Minerals & Electrolytes,Minerals,Sodium,D#
+Minerals & Electrolytes,Minerals,Potassium,C#
+Minerals & Electrolytes,Minerals,Iron,G
+Minerals & Electrolytes,Minerals,Calcium,C#
+Minerals & Electrolytes,Minerals,Phosphorus,A
+Minerals & Electrolytes,Minerals,Magnesium,E
+Minerals & Electrolytes,Minerals,Chromium,F
+Minerals & Electrolytes,Minerals,Copper,A
+Minerals & Electrolytes,Minerals,Zinc,A
+Minerals & Electrolytes,Minerals,Selenium,C#
+Minerals & Electrolytes,Minerals,Chloride ion,B
+Minerals & Electrolytes,Minerals,Ammonium,B
+Minerals & Electrolytes,Minerals,Gold,F
+Minerals & Electrolytes,Minerals,Manganese,F#
+Minerals & Electrolytes,Minerals,Iodide Ion,A
+Neurotransmitters,Neurotransmitters,Acetylcholine,B
+Neurotransmitters,Neurotransmitters,Dopamine,C
+Neurotransmitters,Neurotransmitters,Glutamate,B
+Neurotransmitters,Neurotransmitters,Serotonin,D#
+Neurotransmitters,Neurotransmitters,Norepinephrine,D
+Neurotransmitters,Neurotransmitters,GABA,F
+Neurotransmitters,Neurotransmitters,Enkephalin,B
+Neurotransmitters,Neurotransmitters,Dynorphin A,A#
+Neurotransmitters,Neurotransmitters,Dynorphin B,E
+Neurotransmitters,Neurotransmitters,Neuropeptide Y,A#
+Neurotransmitters,Neurotransmitters,Adenosine,A
+Neurotransmitters,Neurotransmitters,Vasopressin,A#
+Neurotransmitters,Neurotransmitters,Bradykinin,B
+Neurotransmitters,Neurotransmitters,Pipecolic acid,D
+Neurotransmitters,Neurotransmitters,Beta Endorphins,G
+Neurotransmitters,Neurotransmitters,Alpha Endorphins,G
+Neurotransmitters,Neurotransmitters,Epinephrine,D#
+Vitamins & Micronutrients,Vitamins,Vitamin A,B
+Vitamins & Micronutrients,Vitamins,Vitamin D,F
+Vitamins & Micronutrients,Vitamins,Vitamin E,F#
+Vitamins & Micronutrients,Vitamins,Vitamin K,G
+Vitamins & Micronutrients,Vitamins,Vitamin F,B
+Vitamins & Micronutrients,Vitamins,Vitamin C,D#
+Vitamins & Micronutrients,Vitamins,Folic acid,G
+Vitamins & Micronutrients,Vitamins,Vitamin B1,A#
+Vitamins & Micronutrients,Vitamins,Vitamin B2,E
+Vitamins & Micronutrients,Vitamins,Vitamin B3,G#
+Vitamins & Micronutrients,Vitamins,Vitamin B4,B
+Vitamins & Micronutrients,Vitamins,Vitamin B5,F#
+Vitamins & Micronutrients,Vitamins,Vitamin B6,D
+Vitamins & Micronutrients,Vitamins,Vitamin B7,G#
+Vitamins & Micronutrients,Vitamins,Vitamin B8,G#
+Vitamins & Micronutrients,Vitamins,Vitamin B9,G
+Vitamins & Micronutrients,Vitamins,Vitamin B10,A#
+Vitamins & Micronutrients,Vitamins,Vitamin B11,G
+Vitamins & Micronutrients,Vitamins,Vitamin B12,D
+Vitamins & Micronutrients,Vitamins,Vitamin B13,C#
+Vitamins & Micronutrients,Vitamins,Vitamin B14 (Pyrroloquinoline quinone),D
+Vitamins & Micronutrients,Vitamins,Vitamin B15 (Pangamic acid),B
+Vitamins & Micronutrients,Vitamins,Vitamin B16,F
+Vitamins & Micronutrients,Vitamins,Vitamin B17,G
+Vitamins & Micronutrients,Amino Acids,Alanine,D#
+Vitamins & Micronutrients,Amino Acids,Arginine,D
+Vitamins & Micronutrients,Amino Acids,Aspargine,A#
+Vitamins & Micronutrients,Amino Acids,Aspartic acid,A#
+Vitamins & Micronutrients,Amino Acids,Cysteine,G#
+Vitamins & Micronutrients,Amino Acids,Glutamic acid,C
+Vitamins & Micronutrients,Amino Acids,Glutamine,B
+Vitamins & Micronutrients,Amino Acids,Glycine,C
+Vitamins & Micronutrients,Amino Acids,Histidine,C
+Vitamins & Micronutrients,Amino Acids,Histamine,G
+Vitamins & Micronutrients,Amino Acids,Isoleucine,A
+Vitamins & Micronutrients,Amino Acids,Leucine,A
+Vitamins & Micronutrients,Amino Acids,Lysine,B
+Vitamins & Micronutrients,Amino Acids,Methionine,C
+Vitamins & Micronutrients,Amino Acids,Phenyl alanine,C#
+Vitamins & Micronutrients,Amino Acids,Proline,G
+Vitamins & Micronutrients,Amino Acids,Serine,F#
+Vitamins & Micronutrients,Amino Acids,Threonine,G
+Vitamins & Micronutrients,Amino Acids,Tryptophan,F
+Vitamins & Micronutrients,Amino Acids,Tyrosine,D#
+Vitamins & Micronutrients,Amino Acids,Valine,G#
+Hormonal Health (Endocrine only),Hypothalamus,Calcitonin,F#
+Hormonal Health (Endocrine only),Hypothalamus,Corticotrophin-releasing hormone,G#
+Hormonal Health (Endocrine only),Hypothalamus,Gonadotrophin-releasing hormone,C
+Hormonal Health (Endocrine only),Hypothalamus,Growth hormone-releasing hormone,F#
+Hormonal Health (Endocrine only),Hypothalamus,Somatostatin,F
+Hormonal Health (Endocrine only),Hypothalamus,Thyrotropin-releasing hormone,D#
+Hormonal Health (Endocrine only),Pituitary,Adrenocorticotropic hormone (ACTH),B
+Hormonal Health (Endocrine only),Pituitary,Follicle-stimulating hormone (FSH),F#
+Hormonal Health (Endocrine only),Pituitary,Luteinizing hormone (LH),C#
+Hormonal Health (Endocrine only),Pituitary,Prolactin,G
+Hormonal Health (Endocrine only),Pituitary,Antidiuretic hormone (ADH),A
+Hormonal Health (Endocrine only),Adrenal,Cortisol,D#
+Hormonal Health (Endocrine only),Adrenal,Aldosterone,D#
+Hormonal Health (Endocrine only),Adrenal,DHEA,B
+Hormonal Health (Endocrine only),Adrenal,Adrenaline,D#
+Hormonal Health (Endocrine only),Adrenal,Noradrenaline,D
+Hormonal Health (Endocrine only),Pancreas/Genitalia,Insulin,D#
+Hormonal Health (Endocrine only),Pancreas/Genitalia,Glucagon,F#
+Hormonal Health (Endocrine only),Pancreas/Genitalia,Oestrogen,A#
+Hormonal Health (Endocrine only),Pancreas/Genitalia,Progesterone,C#
+Hormonal Health (Endocrine only),Pancreas/Genitalia,Testosterone,B
+Hormonal Health (Endocrine only),Adipose Tissue,Leptin,A
+Hormonal Health (Endocrine only),Adipose Tissue,Adiponectin,
+Hormonal Health (Endocrine only),Adipose Tissue,Plasminogen activator inhibitor-1,
+Hormonal Health (Endocrine only),Adipose Tissue,Angiotensin,A
+Hormonal Health (Endocrine only),Kidneys,Erythropoietin,G#
+Hormonal Health (Endocrine only),Kidneys,Renin,B
+Hormonal Health (Endocrine only),Kidneys,Calcitriol,F#
+Hormonal Health (Endocrine only),Kidneys,Urodilatin,A
+Hormonal Health (Endocrine only),Kidneys,Angiotensin I,C#
+Hormonal Health (Endocrine only),Kidneys,Angiotensin II,A
+Hormonal Health (Endocrine only),Other,Insulin-like growth factor 1 (IGF-1),G#
+Hormonal Health (Endocrine only),Other,Angiotensinogen,F#
+Hormonal Health (Endocrine only),Other,Dexamethasone,E
+Hormonal Health (Endocrine only),Other,Fludrocortisone,E
+Hormonal Health (Endocrine only),Other,Leuco-triene A4,C#
+Hormonal Health (Endocrine only),Other,Pregnenolone,C#
+Hormonal Health (Endocrine only),Other,Prednisolone,D#
+Hormonal Health (Endocrine only),Other,PG E1,D#
+Hormonal Health (Endocrine only),Other,PG E2,D#
+Hormonal Health (Endocrine only),Other,PG F2A,D#
+Hormonal Health (Endocrine only),Other,Insulin-like growth factor 2 (IGF-2),G
+Hormonal Health (Endocrine only),Other,Thrombopoietin,C
+Hormonal Health (Endocrine only),Other,Hepcidin,D
+Hormonal Health (Endocrine only),Other,25-hydroxyvitamin D,F
+Thyroid Health,Thyroid/Parathyroid,Thyroxine (T4),E
+Thyroid Health,Thyroid/Parathyroid,Triiodothyronine (T3),C#
+Thyroid Health,Thyroid/Parathyroid,Reverse triiodothyronine (RT3),C#
+Thyroid Health,Thyroid/Parathyroid,Calcitonin (thyroid),F#
+Thyroid Health,Thyroid/Parathyroid,Parathyroid hormone (PTH),F#
+Thyroid Health,Pituitary,Thyroid-stimulating hormone (TSH),C#
+Kidney Health,Kidney Function,Urea,G#
+Kidney Health,Kidney Function,Uric acid,D
+Kidney Health,Kidney Function,Creatinine,G
+Liver Health,Liver Function,Bilirubin,B
+Liver Health,Liver Function,Alanine transaminase,F#
+Liver Health,Liver Function,Aspartate transaminase,D#
+Liver Health,Liver Function,Alkaline phosphatase,A
+Liver Health,Liver Function,Albumin,D
+Liver Health,Liver Function,Alpha Globulin,D#
+Liver Health,Liver Function,Beta Globulin,D#
+Liver Health,Liver Function,Gamma Globulin,C#
+Liver Health,Liver Function,Gamma-Glutamyl transferase,A#
+Liver Health,Liver Function,L-lactate dehydrogenase,A#
+Blood & Immune Elements,Blood Elements,Neutrophils,E
+Blood & Immune Elements,Blood Elements,Eosinophils,C
+Blood & Immune Elements,Blood Elements,Basophils,E
+Blood & Immune Elements,Blood Elements,Leucocytes,G#
+Blood & Immune Elements,Blood Elements,B-Lymphocytes,C
+Blood & Immune Elements,Blood Elements,T-Lymphocytes,C
+Blood & Immune Elements,Blood Elements,RBC,E
+Blood & Immune Elements,Blood Elements,Hemoglobin,E
+Blood & Immune Elements,Blood Elements,Platelets,G#
+Blood & Immune Elements,Blood Elements,Monocytes,C
+Blood & Immune Elements,Blood Elements,IgA,C#
+Blood & Immune Elements,Blood Elements,IgG,C
+Blood & Immune Elements,Blood Elements,IgE,D#
+Blood & Immune Elements,Blood Elements,IgM,G#
+Blood & Immune Elements,Blood Elements,IgD,D#
+Blood & Immune Elements,Important Biomarkers,C-Reactive Protein (CRP),G
+Blood & Immune Elements,Important Biomarkers,Interleukin I,A
+Blood & Immune Elements,Important Biomarkers,Interleukin II,G#
+Blood & Immune Elements,Important Biomarkers,Interleukin 6 (IL-6),C#
+Blood & Immune Elements,Important Biomarkers,Interleukin-6 (IL-6),C#
+Blood & Immune Elements,Important Biomarkers,Tumour Necrosis Factor-alpha (TNF-α),A#

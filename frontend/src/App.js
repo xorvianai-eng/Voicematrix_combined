@@ -1,5 +1,6 @@
 import "@/App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import RealtimeDashboard from './components/RealtimeDashboard';
 import ProtectedRoute from "@/components/ProtectedRoute";
 import MarketingLayout from "@/components/MarketingLayout";
 import Home from "@/pages/Home";
@@ -42,6 +43,7 @@ function App() {
           <Route element={<MarketingLayout />}>
             <Route path="/" element={<Home />} />
             <Route path="/scan" element={<PublicScan />} />
+            <Route path="/realtime" element={<RealtimeDashboard />} />
             <Route path="/team" element={<Team />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/health" element={<ProductsHealth />} />

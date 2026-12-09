@@ -1,34 +1,74 @@
-"""Voice pitch analysis. Deterministic, no fabricated results.
+voice_analysis.py
+"""VoiceMatrix voice analysis engine, scoring v3 ("V2 Engine Logic" spec).
 
-Detects the vocal fundamental across real octaves 2-4 (librosa pyin) and presents
-them as display octaves 4/5/6 (the JvScan convention):
-    real octave 2 -> display 4 (Emotional)
-    real octave 3 -> display 5 (Physical, free)
-    real octave 4 -> display 6 (Blood Biomarkers)
+Deterministic, no fabricated results. Same audio -> same result.
 
-Fixes applied vs. the legacy pipeline:
- 1. No random fallback. If pitch detection finds nothing usable, we raise
-    UnusableRecording instead of inventing a note distribution.
- 2. No randomness anywhere. Same audio -> same result.
- 3. Hits are normalised to a 30-second window so a 20s or 60s upload does not
-    shift the thresholds.
+Spec (VoiceMatrix: Voice Analysis Engine Logic V2):
+  * Pitch: librosa.pyin, fmin=250 Hz, fmax=2000 Hz.
+  * Only scientific octaves 4, 5 and 6 are analysed and shown as display octaves 4/5/6:
+        Octave 4 (SMG O+0)  261.63-493.88 Hz  C4-B4  Emotional Health & Nakshatra
+        Octave 5 (SMG O+1)  523.25-987.77 Hz  C5-B5  Physical Health
+        Octave 6 (SMG O+2) 1046.50-1975.53 Hz C6-B6  Blood Biomarkers
+    Anything below C4 (octaves 2 and 3) is ignored.
+  * Raw hits: a hit is one voiced pitch frame on that note. No 30/duration scaling.
+  * Each octave is classified on its own 12 notes only:
+        total = sum of 12 notes, average = total / 12,
+        hyperactive threshold = average x 1.5,
+        SD = population standard deviation of the 12 notes,
+        normal band = average - SD .. average + SD.
+    Rule hierarchy (first match wins, no overlap):
+        1 missing      0 hits
+        2 weak         1-9 hits (absolute)
+        3 hyperactive  hits > average x 1.5
+        4 normal       average - SD <= hits <= average + SD
+        5 low          below the band (and not weak)
+        6 high         above the band (and not hyperactive)
+
+Choices the spec left open, fixed here and recorded in every result's "scoring":
+  * SD is the population SD (divide by 12). Band edges are inclusive.
+  * Frame grid: sr 22050 Hz, frame_length 2048, hop 512 (~23.2 ms, ~43 frames/s).
+  * A frame counts as voiced when pYIN's voicing probability is >= 0.5.
+  * At most the first 35 s are analysed (CPU bound). Hit counts therefore depend on
+    recording length; the protocol asks for 20-30 s.
+
+The legacy v1 / v2 engines (real octaves 2-4, 30 s normalisation, 100 ms hit units,
+SwiftF0 / shadow mode) are retired by this version. Stored v1/v2 scans keep their own
+grids and "scoring.version"; nothing here re-scores them.
 """
 import math
-import tempfile
 import os
-import numpy as np
+import tempfile
+
 import librosa
+import numpy as np
 from pydub import AudioSegment
 
 NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
-# real octave -> display octave (report bucket)
-REAL_TO_DISPLAY = {2: 4, 3: 5, 4: 6}
+# scientific octave -> display octave (identity in v3; kept as a map for callers)
+REAL_TO_DISPLAY = {4: 4, 5: 5, 6: 6}
 DISPLAY_OCTAVES = [4, 5, 6]
+SMG_LINE = {4: "O+0", 5: "O+1", 6: "O+2"}
+REPORT_SECTION = {4: "emotional", 5: "physical", 6: "blood"}
 
-FMIN = 62.0   # ~ B1
-FMAX = 520.0  # ~ C5
-TARGET_SECONDS = 30.0
+SCORING_VERSION = 3
+PITCH_ENGINE = "pyin"
+FMIN = 250.0
+FMAX = 2000.0
+SR = 22050
+FRAME_LENGTH = 2048
+HOP_LENGTH = 512
+FRAME_SEC = HOP_LENGTH / SR          # ~23.2 ms
+VOICED_PROB_MIN = 0.5
+MIN_SECONDS = 5.0
+MAX_ANALYSE_SECONDS = 35.0
+
+WEAK_MAX_HITS = 9                    # 1-9 hits -> weak (absolute)
+HYPERACTIVE_FACTOR = 1.5             # > average x 1.5 -> hyperactive
+SD_DDOF = 0                          # population SD
+C4_HZ = 261.63
+
+STATUSES = ["hyperactive", "high", "normal", "low", "weak", "missing"]
 
 
 class UnusableRecording(Exception):
@@ -38,90 +78,181 @@ class UnusableRecording(Exception):
 def _load_audio(path: str):
     """Decode any container via pydub/ffmpeg, then hand a wav to librosa."""
     try:
-        seg = AudioSegment.from_file(path)
-        seg = seg.set_channels(1)
+        seg = AudioSegment.from_file(path).set_channels(1)
         with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
             wav_path = tmp.name
         seg.export(wav_path, format="wav")
-        y, sr = librosa.load(wav_path, sr=22050, mono=True)
+        y, sr = librosa.load(wav_path, sr=SR, mono=True)
         os.unlink(wav_path)
         return y, sr
     except Exception:
-        # last resort: let librosa/soundfile try directly
-        return librosa.load(path, sr=22050, mono=True)
+        return librosa.load(path, sr=SR, mono=True)
 
 
 def _freq_to_note(freq: float):
+    """Nearest equal-tempered note (A4 = 440 Hz) -> (name, scientific octave)."""
     midi = int(round(69 + 12 * math.log2(freq / 440.0)))
-    note = NOTE_NAMES[midi % 12]
-    octave = midi // 12 - 1
-    return note, octave
+    return NOTE_NAMES[midi % 12], midi // 12 - 1
+
+
+def octave_stats(hits):
+    """Per-octave statistics from the octave's own 12 note counts."""
+    h = np.asarray(hits, dtype=float)
+    total = float(h.sum())
+    avg = total / 12.0
+    sd = float(h.std(ddof=SD_DDOF))
+    return {
+        "total_hits": int(total),
+        "average": avg,
+        "hyperactive_threshold": avg * HYPERACTIVE_FACTOR,
+        "sd": sd,
+        "normal_low": avg - sd,
+        "normal_high": avg + sd,
+    }
+
+
+def classify(hits: int, stats: dict) -> str:
+    """Spec rule hierarchy; first match wins."""
+    if hits <= 0:
+        return "missing"
+    if hits <= WEAK_MAX_HITS:
+        return "weak"
+    if hits > stats["hyperactive_threshold"]:
+        return "hyperactive"
+    if stats["normal_low"] <= hits <= stats["normal_high"]:
+        return "normal"
+    if hits < stats["normal_low"]:
+        return "low"
+    return "high"
+
+
+def classify_octave(hits):
+    """12 raw hit counts -> (stats, [status per note])."""
+    if len(hits) != 12:
+        raise ValueError("an octave has exactly 12 notes")
+    stats = octave_stats(hits)
+    return stats, [classify(int(n), stats) for n in hits]
+
+
+def track_pitch(y, sr):
+    """pYIN fundamental per frame; NaN where unvoiced or below the voicing threshold."""
+    f0, _flag, prob = librosa.pyin(
+        y, fmin=FMIN, fmax=FMAX, sr=sr, frame_length=FRAME_LENGTH, hop_length=HOP_LENGTH)
+    freqs = np.array(f0, dtype=float)
+    if prob is not None:
+        freqs[np.asarray(prob) < VOICED_PROB_MIN] = np.nan
+    return freqs
+
+
+def count_hits(freqs):
+    """{scientific octave: [12 raw frame counts]} for octaves 4-6, plus voiced frame count."""
+    counts = {o: [0] * 12 for o in REAL_TO_DISPLAY}
+    voiced = 0
+    for f in freqs:
+        if f is None or np.isnan(f):
+            continue
+        voiced += 1
+        name, octave = _freq_to_note(float(f))
+        if octave in counts:
+            counts[octave][NOTE_NAMES.index(name)] += 1
+    return counts, voiced
+
+
+def voice_profile(freqs) -> dict:
+    """Diagnostics only (never shown, never scored): where the detected pitch sat."""
+    v = np.asarray([f for f in freqs if f is not None and not np.isnan(f)], dtype=float)
+    if v.size == 0:
+        return {"median_hz": None, "p10_hz": None, "p90_hz": None,
+                "octave_share": {str(d): 0.0 for d in DISPLAY_OCTAVES}, "below_c4_share": None}
+    sci = np.floor(69 + 12 * np.log2(v / 440.0) + 0.5).astype(int) // 12 - 1
+    return {
+        "median_hz": round(float(np.median(v)), 1),
+        "p10_hz": round(float(np.percentile(v, 10)), 1),
+        "p90_hz": round(float(np.percentile(v, 90)), 1),
+        "octave_share": {str(d): round(float(np.mean(sci == r)), 3) for r, d in REAL_TO_DISPLAY.items()},
+        "below_c4_share": round(float(np.mean(v < C4_HZ - 1e-6)), 3),
+    }
+
+
+def build_result(counts, duration, voiced_frames, frame_total, freqs=None) -> dict:
+    """Grid, per-octave statistics and summary from raw counts (pure; unit-testable)."""
+    grid, octaves, summary = {}, {}, {}
+    for sci, disp in REAL_TO_DISPLAY.items():
+        raw = counts[sci]
+        stats, statuses = classify_octave(raw)
+        notes = [{"note": NOTE_NAMES[i], "hits": int(raw[i]), "status": statuses[i],
+                  "raw_frames": int(raw[i])} for i in range(12)]
+        key = str(disp)
+        grid[key] = notes
+        octaves[key] = {
+            "smg_line": SMG_LINE[disp],
+            "section": REPORT_SECTION[disp],
+            "total_hits": stats["total_hits"],
+            "average": round(stats["average"], 2),
+            "hyperactive_threshold": round(stats["hyperactive_threshold"], 2),
+            "sd": round(stats["sd"], 2),
+            "normal_band": [round(stats["normal_low"], 2), round(stats["normal_high"], 2)],
+            "notes": [{"note": n["note"], "hits": n["hits"], "status": n["status"]} for n in notes],
+        }
+        summary[key] = {s: statuses.count(s) for s in STATUSES}
+    return {
+        "duration": round(duration, 2),
+        "voiced_ratio": round(voiced_frames / (frame_total or 1), 3),
+        "grid": grid,
+        "octaves": octaves,
+        "summary": summary,
+        "voice_profile": voice_profile(freqs if freqs is not None else []),
+        "scoring": scoring_meta(),
+    }
+
+
+def scoring_meta() -> dict:
+    return {
+        "version": SCORING_VERSION, "pitch_engine": PITCH_ENGINE,
+        "fmin_hz": FMIN, "fmax_hz": FMAX, "sr": SR,
+        "frame_length": FRAME_LENGTH, "hop_length": HOP_LENGTH,
+        "frame_ms": round(FRAME_SEC * 1000, 2), "voiced_prob_min": VOICED_PROB_MIN,
+        "hit_unit": "frame", "normalised_to_s": None, "max_analysed_s": MAX_ANALYSE_SECONDS,
+        "octaves": {str(d): SMG_LINE[d] for d in DISPLAY_OCTAVES},
+        "rules": {
+            "missing": "hits == 0",
+            "weak": f"1 <= hits <= {WEAK_MAX_HITS}",
+            "hyperactive": f"hits > average x {HYPERACTIVE_FACTOR}",
+            "normal": "average - sd <= hits <= average + sd",
+            "low": "below normal band, not weak",
+            "high": "above normal band, not hyperactive",
+            "sd": "population (ddof=0), per octave, 12 notes",
+        },
+    }
 
 
 def analyze(path: str) -> dict:
     y, sr = _load_audio(path)
+    y = y[: int(MAX_ANALYSE_SECONDS * sr)]
     duration = len(y) / sr if sr else 0.0
-    if duration < 5.0:
-        raise UnusableRecording("Recording too short. Please record at least a few seconds of steady tone.")
+    if duration < MIN_SECONDS:
+        raise UnusableRecording("Recording too short. Please record at least a few seconds of your 'aaah' glide.")
 
-    # trim leading/trailing silence for the ratio check
-    f0, voiced_flag, voiced_prob = librosa.pyin(y, fmin=FMIN, fmax=FMAX, sr=sr)
-    total_frames = int(np.sum(~np.isnan(f0))) if f0 is not None else 0
-    voiced_frames = 0
+    freqs = track_pitch(y, sr)
+    counts, voiced = count_hits(freqs)
+    frame_total = len(freqs) or 1
+    in_range = sum(sum(c) for c in counts.values())
 
-    counts = {2: [0] * 12, 3: [0] * 12, 4: [0] * 12}
-    for i, freq in enumerate(f0):
-        if freq is None or np.isnan(freq):
-            continue
-        if voiced_prob is not None and voiced_prob[i] < 0.5:
-            continue
-        voiced_frames += 1
-        note, octave = _freq_to_note(float(freq))
-        if octave in counts:
-            counts[octave][NOTE_NAMES.index(note)] += 1
-
-    total_hits = sum(sum(c) for c in counts.values())
-    frame_total = len(f0) if f0 is not None else 1
-    voiced_ratio = voiced_frames / frame_total if frame_total else 0.0
-
-    if voiced_frames < 25 or voiced_ratio < 0.08 or total_hits < 20:
+    # Usability gate (unchanged thresholds, in pYIN frames): >=25 voiced frames,
+    # voiced ratio >=0.08, >=20 frames inside octaves 4-6.
+    if voiced < 25 or voiced / frame_total < 0.08 or in_range < 20:
         raise UnusableRecording(
-            "Recording unusable — we could not detect a clear, sustained vocal tone. "
-            "Please re-record in a quiet space, hold a steady 'aaah' toward the mic, and try again."
+            "Recording unusable — we could not detect a clear vocal tone between 250 Hz and 2000 Hz. "
+            "Please re-record in a quiet space with a slow 'aaah' glide up and back down, and try again."
         )
+    return build_result(counts, duration, voiced, frame_total, freqs)
 
-    scale = TARGET_SECONDS / duration
-    grid = {}
-    octave_summary = {}
-    for real_oct, display_oct in REAL_TO_DISPLAY.items():
-        raw = counts[real_oct]
-        norm = [c * scale for c in raw]
-        avg = sum(norm) / 12.0
-        notes = []
-        strong = normal = weak = missing = 0
-        for idx, name in enumerate(NOTE_NAMES):
-            n = norm[idx]
-            if n == 0:
-                status = "missing"
-                missing += 1
-            elif avg > 0 and n > 1.5 * avg:
-                status = "strong"
-                strong += 1
-            elif avg > 0 and n <= 0.5 * avg:
-                status = "weak"
-                weak += 1
-            else:
-                status = "normal"
-                normal += 1
-            notes.append({"note": name, "hits": round(n, 1), "status": status})
-        grid[str(display_oct)] = notes
-        octave_summary[str(display_oct)] = {
-            "strong": strong, "normal": normal, "weak": weak, "missing": missing,
-        }
 
-    return {
-        "duration": round(duration, 2),
-        "voiced_ratio": round(voiced_ratio, 3),
-        "grid": grid,
-        "summary": octave_summary,
-    }
+def warmup():
+    """Pre-compile pyin's JIT paths so the first real scan is not slow."""
+    t = np.arange(SR) / SR
+    librosa.pyin((0.3 * np.sin(2 * np.pi * 440 * t)).astype(np.float32), fmin=FMIN, fmax=FMAX, sr=SR,
+                 frame_length=FRAME_LENGTH, hop_length=HOP_LENGTH)
+
+voice_analysis.py
+Download

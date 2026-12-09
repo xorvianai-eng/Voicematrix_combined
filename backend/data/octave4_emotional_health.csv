@@ -1,0 +1,45 @@
+note,base_freq_hz,stage,chakra,element,emotion_category,emotions
+C,32.70,1,Root,,Root Cause,Abandonment;Physical neglect;Poor physical bonding with mother;Malnourishment;Feeding difficulties;Major illness or surgery;Physical abuse or violent relationship;Poverty Conditions
+C#,34.65,1,Heart,,Root Cause,Lack of Harmony;DNA Damage
+D,36.71,1,Sacral,,Root Cause,Neglect & or Rejection;Sexual abuse;Emotional abuse;Volatile situations;Coldness;Denial of child's feelings;Lack of mirroring;Enmeshment;Emotional manipulation;Religious or moral severity;Physical abuse;Alcoholic families
+D#,38.89,1,Third Eye,,Root Cause,Gloom & Severe Depression
+E,41.20,1,Solar Plexus,,Root Cause,Repression;Criticism
+F,43.65,1,Heart,,Root Cause,Shame;Humiliation;Authoritarianism;Volatile situations;Domination of will;Physical abuse;Dangerous environment;Fear of punishment;Age inappropriate responsibilities
+F#,46.25,1,Sacral,,Root Cause,Lack of Success
+G,49.0,1,Throat,,Root Cause,"Excessive Criticism;Lies;Verbal abuse;Constant yelling;Secrets (threats for telling);Authoritarianism (you don't talk back);Alcoholic, chemical dependent family or cults (when you don't talk, don't trust, don't feel);Blasphemy: Criticism of God;Gossiping;Sarcasm or angry words;Display of hatred;Gossiping"
+G#,51.91,1,Solar Plexus,,Root Cause,Resentment
+A#,58.27,1,Root,,Root Cause,Emotional Outbursts
+B,61.73,1,Crown,,Root Cause,Withheld information;Forced religiosity;Invalidation of one's beliefs;Education that suppressed curiosity;Blind obedience;Misinformation;Lies;Spiritual abuse
+C,65.41,2,,,Primary Emotions,Insecurity
+C#,69.30,2,,Air,Primary Emotions,Regret;Lack of joy;Sexual tension;Jealousy
+D,73.42,2,,Water,Primary Emotions,Loss of Self Esteem;Loss of Morality;Guilt
+D#,77.78,2,,Earth,Primary Emotions,Lack of Inner Strength
+E,82.41,2,,Fire,Primary Emotions,Loss of will power;Loss of Control
+F,87.31,2,,Air,Primary Emotions,Loss of love;Loss of compassion;Loss of hope
+F#,92.50,2,,Water,Primary Emotions,Difficult Situations
+G,98.0,2,,Space,Primary Emotions,Loss of Creativity;Loss Of Expression
+G#,103.83,2,,Fire,Primary Emotions,Lack of Energy
+A#,116.54,2,,Earth,Primary Emotions,Anger and Pain
+B,123.47,2,,Ether,Primary Emotions,Loss of Enlightenment
+C,130.81,3,,,Secondary Emotions,Inability to relax;Worries;Confusion;Withdrawn state;Poor focus;Poor discipline;Suspicious;Inability to achieve goals;Financial difficulties;Suicidal tendencies
+C#,138.59,3,,,Secondary Emotions,Stubbornness;Unrest;fear;pronounced grief
+D,146.83,3,,,Secondary Emotions,Emotional Numbness;Lack of excitement/Passion;Intimacy Issues (both giving and receiving) with Relationship challenges;Lack of vitality;Lack of Energy;Rigidity in body and attitude;Self negating
+D#,155.56,3,,,Secondary Emotions,Irritability;Nervousness;Insomnia;Depression;Impatience;Intense Activity
+E,164.81,3,,,Secondary Emotions,Indecisiveness;Lack of clarity;Lack of judgement;Lack of self worth;Inferiority complex;Anger;Blaming;Fragile determination;Shrinking courage;Inner void
+F,174.61,3,,,Secondary Emotions,Low energy;Anxiety;Despair;Sorrow;Grief;Social stress;Attraction towards stimulants
+F#,185.0,3,,,Secondary Emotions,Emotionally Indecisive;Resentment;Discontent;Low Sex Drive
+G,196.0,3,,,Secondary Emotions,Shy and Timid;Introvert;Quiet;Have a small weak voice;Fear of speaking;Inconsistent approach;Unreliable;Loss of expression;Difficulty in putting feelings into words;Doubt;Fear;Uncertainty;Habitual lying
+G#,207.65,3,,,Secondary Emotions,Uneasiness;Worry about a failed scheme;Bad-tempered gnashing of teeth;Resentment and dislike
+A#,233.08,3,,,Secondary Emotions,Lack of joy;Lack of will power;Lack of Determination;Loss of confidence;Lack of serenity;Loss of simplicity
+B,246.94,3,,,Secondary Emotions,Aimlessness;Lack of inspiration;Lack of purpose;Over intellectualism;Dissociation/cut off from reality;Senility;Hesitation to serve;Live in great fear;Spiritual ignorance;No spark of joy;Frustration;Regret;Sexual tension;Jealousy;Stubbornness;Lack of joy
+C,261.63,4,,Earth,Tertiary Emotions,Identity crisis;Drug addictions;Dependent personality;Weak ego structure;Jumping into survival mode;Accident prone
+C#,277.18,4,,,Tertiary Emotions,Psychological disturbances;Manic excitement;Being in a state of delirium;Concentration disturbances;Sleeplessness
+D,293.66,4,,,Tertiary Emotions,Fear of change;Poor social SKILLS;Aloofness;Depression;Eating Disorder leading to multiple vitamin deficiencies;Alcohol & or drug addiction;Sexual addiction leading to multiple partners
+D#,311.13,4,,,Tertiary Emotions,Anxiety;Deepest Distress;Gloom;Deepest Depression;Decreased tolerance (quick to anger);Decreased clarity of thought;Poor memory and memory retrieval
+E,329.63,4,,,Tertiary Emotions,Stress;Anxiety;Panic attacks;Sleep problems;Associated with communication problems
+F,349.23,4,,,Tertiary Emotions,Feeling of alienation;Self destructive/Sabotage;Inner void;Lack of bonding with self and others;Suicidal tendencies
+F#,370.0,4,,,Tertiary Emotions,Basic negative attitude;Pessimistic;Gloomy;Distrustful;Cynical;Poor focus;Craving for sweets & starches;Inability to sleep;Low Esteem;Indifference to situations you typically would care deeply about;Excessive worrying;Feeling worse and agitated during bad/dark weather
+G,392.0,4,,,Tertiary Emotions,Stuttering;Non stop verbal chatter;Poor auditory memory;Lack of Creativity;Lack of Inspiration;Need to criticize;Lack of authority;Indecisiveness;Learning disabilities
+G#,415.30,4,,,Tertiary Emotions,Disgust;Bitterness;Disappointment;Greed;Emptiness;Privation;Nausea;Hunger;Substance abuse
+A#,466.16,4,,,Tertiary Emotions,Inability to speak for yourself;Fear of conflict;Confusion;Depression;Realistic fears of the future;Obsessiveness;Self doubt;Regret;Remorse;Excessive Thinking;Pensiveness
+B,493.88,4,,,Tertiary Emotions,Depression;Delusions;Amnesia;Stress and worry;Nightmares;Chronic exhaustion

@@ -23,37 +23,19 @@ from .career_data import (
     CALCULATION_METHOD,
     COMPLETE_MAPPING
 )
+from .data_loader import load_nakshatra_map
 from datetime import datetime
 from collections import defaultdict
-import sys
 
 # ==================== INTERNAL MAPPING ====================
-NAKSHATRA_NOTE_MAP = {
-    "Ashwini": "A",
-    "Bharani": "A#",
-    "Krittika": "B",
-    "Rohini": "C",
-    "Magha": "C#",
-    "Uttara Phalguni": "D",
-    "Pushya": "D#",
-    "Ashlesha": "E",
-    "Dhanishta": "F",
-    "Shravana": "F#",
-    "Uttara Bhadrapada": "G",
-    "Revati": "G#"
-}
+# One nakshatra = one note, globally: taken from the master map in data_loader.py.
+NAKSHATRA_NOTE_MAP = {nak: row["note"] for nak, row in load_nakshatra_map().items()}
 
 def career_nakshatra(hit_counts_octave4, client_info=None):
     """
     Generates Career Nakshatra Frequency Analysis report using REAL VBS scoring logic.
     """
     
-    # ===== DEBUG =====
-    print("="*50)
-    print("💼 CAREER NAKSHATRA FUNCTION CALLED")
-    print(f"hit_counts_octave4: {hit_counts_octave4}")
-    sys.stdout.flush()
-    # ===== END DEBUG =====
     
     if client_info is None:
         client_info = {
@@ -76,7 +58,7 @@ def career_nakshatra(hit_counts_octave4, client_info=None):
     naks_hits = {}
     
     for nak in all_career_naks:
-        note = NAKSHATRA_NOTE_MAP.get(nak, "C")
+        note = NAKSHATRA_NOTE_MAP[nak]  # every report nakshatra must be mapped; no silent "C" fallback
         hits = hit_counts_octave4.get(note, 0)
         naks_hits[nak] = hits
         total_hits += hits
@@ -302,9 +284,4 @@ def career_nakshatra(hit_counts_octave4, client_info=None):
         }
     }
     
-    print("="*50)
-    print("📤 CAREER REPORT KEYS:", list(report.keys()))
-    print("📤 SECTION NAMES:", [k for k in report.keys() if k.startswith('section')])
-    print("="*50)
-    sys.stdout.flush()
     return report

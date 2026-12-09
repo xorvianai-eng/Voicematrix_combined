@@ -18,21 +18,13 @@ from .money_data import (
     TRANSFORMATION_TIMELINE,
     SUCCESS_INDICATORS
 )
+from .data_loader import load_nakshatra_map
 from datetime import datetime
 from collections import defaultdict
-import sys
 
 # ==================== INTERNAL MAPPING ====================
-NAKSHATRA_NOTE_MAP = {
-    "Pushya": "G",
-    "Rohini": "D#",
-    "Hasta": "F#",
-    "Purva Phalguni": "D",
-    "Uttara Phalguni": "E",
-    "Chitra": "C#",
-    "Revati": "F",
-    "Dhanishta": "G#"
-}
+# One nakshatra = one note, globally: taken from the master map in data_loader.py.
+NAKSHATRA_NOTE_MAP = {nak: row["note"] for nak, row in load_nakshatra_map().items()}
 
 def money_nakshatra(hit_counts_octave4, client_info=None):
     """
@@ -40,13 +32,6 @@ def money_nakshatra(hit_counts_octave4, client_info=None):
     Follows same calculation method as full_nakshatra.py
     """
     
-    # ===== DEBUG =====
-    print("="*50)
-    print("💰 MONEY NAKSHATRA FUNCTION CALLED")
-    print(f"hit_counts_octave4 type: {type(hit_counts_octave4)}")
-    print(f"hit_counts_octave4: {hit_counts_octave4}")
-    sys.stdout.flush()
-    # ===== END DEBUG =====
     
     if client_info is None:
         client_info = {
@@ -61,7 +46,7 @@ def money_nakshatra(hit_counts_octave4, client_info=None):
     naks_hits = {}
     
     for nak in MONEY_NAKSHATRAS:
-        note = NAKSHATRA_NOTE_MAP.get(nak, "C")
+        note = NAKSHATRA_NOTE_MAP[nak]  # every report nakshatra must be mapped; no silent "C" fallback
         hits = hit_counts_octave4.get(note, 0)
         naks_hits[nak] = hits
         total_hits += hits

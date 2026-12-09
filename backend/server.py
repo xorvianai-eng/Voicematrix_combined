@@ -6,6 +6,9 @@ from fastapi import APIRouter, FastAPI
 from starlette.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field
 
+from api.realtime import router as realtime_router
+app.include_router(realtime_router)
+
 from db import db
 from auth import router as auth_router, seed_admin
 from reports import router as reports_router

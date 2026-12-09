@@ -23,6 +23,7 @@ from .relationship_data import (
     CALCULATION_METHOD,
     COMPLETE_MAPPING
 )
+from .data_loader import load_nakshatra_map
 from datetime import datetime
 from collections import defaultdict
 import sys
@@ -56,20 +57,8 @@ RELATIONSHIP_REPORT_MAPPING = [
 ]
 
 # ==================== INTERNAL MAPPING ====================
-NAKSHATRA_NOTE_MAP = {
-    "Ashwini": "A",
-    "Rohini": "A#",
-    "Purva Phalguni": "B",
-    "Mrigashirsha": "C",
-    "Shravana": "C#",
-    "Ardra": "D",
-    "Bharani": "D#",
-    "Uttara Phalguni": "E",
-    "Purva Ashadha": "F",
-    "Revati": "F#",
-    "Punarvasu": "G",
-    "Uttara Ashadha": "G#",
-}
+# One nakshatra = one note, globally: taken from the master map in data_loader.py.
+NAKSHATRA_NOTE_MAP = {nak: row["note"] for nak, row in load_nakshatra_map().items()}
 
 
 def relationship_nakshatra(hit_counts_octave4, client_info=None):
