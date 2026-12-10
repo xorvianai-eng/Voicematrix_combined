@@ -1,13 +1,11 @@
-﻿import logging
+import logging
 import os
 from datetime import datetime, timezone
+from analyze_v2 import router as analyze_v2_router
 
 from fastapi import APIRouter, FastAPI
 from starlette.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field
-
-from api.realtime import router as realtime_router
-app.include_router(realtime_router)
 
 from db import db
 from auth import router as auth_router, seed_admin
@@ -79,6 +77,10 @@ api_router.include_router(remedies_router)
 api_router.include_router(public_scan_router)
 api_router.include_router(razorpay_router)
 api_router.include_router(voice_sessions_router)
+
+# --- ADDED: Register the live 3D scan route ---
+api_router.include_router(analyze_v2_router)
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -114,6 +116,7 @@ async def on_startup():
     except Exception as e:
         logger.error(f"Storage init failed: {e}")
     logger.info("VoiceMatrix AI API started.")
+
 
 
 @app.on_event("shutdown")
