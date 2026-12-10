@@ -36,6 +36,82 @@ function records(array, count, path) {
 function validateLegacyReport(report, expectedId) {
   assert(report && typeof report === 'object', 'root must be an object');
   assert(report.schemaVersion === 1, 'schemaVersion must be 1');
+<<<<<<< HEAD
+=======
+  const { meta, profile } = report;
+  assert(meta && profile, 'meta and profile are required');
+  text(meta.title, 'meta.title', 160);
+  text(meta.date, 'meta.date', 40);
+  text(meta.scanDate, 'meta.scanDate', 40);
+  score(meta.overall, 'meta.overall');
+  text(meta.source, 'meta.source', 200);
+  integer(meta.mapped, 'meta.mapped', 1, 100);
+  text(profile.reportId, 'profile.reportId', 64);
+  assert(REPORT_ID_PATTERN.test(profile.reportId), 'profile.reportId has an invalid format');
+  text(profile.name, 'profile.name', 100);
+  text(profile.ageGender, 'profile.ageGender', 40);
+
+  assert(report.statusColors && typeof report.statusColors === 'object', 'statusColors is required');
+  STATUS_KEYS.forEach((key) => color(report.statusColors[key], `statusColors.${key}`));
+
+  const nakshatras = records(report.nakshatras, 12, 'nakshatras');
+  nakshatras.forEach((item, index) => {
+    const path = `nakshatras[${index}]`;
+    text(item.name, `${path}.name`, 80);
+    text(item.category, `${path}.category`, 40);
+    text(item.planet, `${path}.planet`, 40);
+    score(item.score, `${path}.score`);
+    assert(STATUS_KEYS.includes(item.status), `${path}.status is invalid`);
+    text(item.archetype, `${path}.archetype`, 120);
+    text(item.expression, `${path}.expression`, 500);
+  });
+
+  records(report.categories, 5, 'categories').forEach((item, index) => {
+    const path = `categories[${index}]`;
+    text(item.name, `${path}.name`, 100);
+    text(item.short, `${path}.short`, 40);
+    score(item.score, `${path}.score`);
+    color(item.color, `${path}.color`);
+    text(item.interpretation, `${path}.interpretation`, 700);
+  });
+
+  const statuses = records(report.statuses, 5, 'statuses');
+  statuses.forEach((item, index) => {
+    const path = `statuses[${index}]`;
+    assert(item.key === STATUS_KEYS[index], `${path}.key is out of sequence`);
+    text(item.name, `${path}.name`, 40);
+    integer(item.count, `${path}.count`, 0, meta.mapped);
+  });
+
+  records(report.careers, 7, 'careers').forEach((item, index) => {
+    text(item.name, `careers[${index}].name`, 120);
+    text(item.field, `careers[${index}].field`, 80);
+    score(item.match, `careers[${index}].match`);
+  });
+
+  const timeline = records(report.timeline, 7, 'timeline');
+  timeline.forEach((item, index) => {
+    const path = `timeline[${index}]`;
+    text(item.range, `${path}.range`, 40);
+    integer(item.start, `${path}.start`, 1, 90);
+    integer(item.end, `${path}.end`, item.start, 90);
+    text(item.title, `${path}.title`, 80);
+    text(item.expectation, `${path}.expectation`, 300);
+    text(item.milestone, `${path}.milestone`, 300);
+  });
+
+  ['strengths', 'opportunities'].forEach((key) => {
+    records(report[key], 3, key).forEach((item, index) => {
+      const path = `${key}[${index}]`;
+      text(item.name, `${path}.name`, 80);
+      score(item.score, `${path}.score`);
+      assert(STATUS_KEYS.includes(item.status), `${path}.status is invalid`);
+      text(item.text, `${path}.text`, 700);
+      text(item.source, `${path}.source`, 250);
+    });
+  });
+
+>>>>>>> f0a20879c066da70e68f59c99f0cc1606a7c0551
   return report;
 }
 
@@ -49,7 +125,31 @@ function nullableScore(value, path) {
 }
 
 function validateCommonReport(report, expectedId) {
+<<<<<<< HEAD
   assert(report.schemaVersion === 2, 'schemaVersion must be 2');
+=======
+  assert(report.schemaVersion === 2, 'schemaVersion must be 1 or 2');
+  const { meta, profile, presentation } = report;
+  assert(meta && profile && presentation, 'meta, profile and presentation are required');
+  ['title', 'date', 'scanDate', 'source', 'overallBasis', 'disclaimer'].forEach((key) => text(meta[key], `meta.${key}`, key === 'disclaimer' ? 1200 : 240));
+  nullableScore(meta.overall, 'meta.overall');
+  integer(meta.mapped, 'meta.mapped', 1, 100);
+  text(profile.reportId, 'profile.reportId', 64);
+  if (expectedId) assert(profile.reportId === expectedId, 'profile.reportId does not match the requested report');
+  
+  const signals = list(report.signals, 'signals', 100, false);
+  signals.forEach((item, index) => {
+    const path = `signals[${index}]`;
+    text(item.id, `${path}.id`, 100);
+    text(item.name, `${path}.name`, 120);
+    score(item.score, `${path}.score`);
+    text(item.status, `${path}.status`, 40);
+  });
+
+  const statuses = list(report.statuses, 'statuses', 30, false);
+  assert(statuses.reduce((sum, item) => sum + item.count, 0) === meta.mapped, 'status counts must sum to meta.mapped');
+
+>>>>>>> f0a20879c066da70e68f59c99f0cc1606a7c0551
   return {
     ...report,
     nakshatras: report.signals,
@@ -81,8 +181,12 @@ export async function loadReport() {
       formData.append('file', file);
 
       try {
+<<<<<<< HEAD
         // UPDATED ROUTE HERE: /api/analyze_v2
         const response = await fetch('https://jvscan-recorder.emergent.host/api/analyze_v2', {
+=======
+        const response = await fetch('https://jvscan-recorder.emergent.host/api/analyze', {
+>>>>>>> f0a20879c066da70e68f59c99f0cc1606a7c0551
           method: 'POST',
           body: formData
         });
@@ -91,9 +195,21 @@ export async function loadReport() {
         const data = await response.json();
         
         const mappedSignals = data.section4_analysis.status_map.map((n, i) => ({
+<<<<<<< HEAD
           id: `sig-${i}`, name: n.nakshatra, categoryLabel: n.category || "Career",
           score: n.score, status: n.status, rawHits: n.hits || 0, displayValue: `${n.score}%`,
           archetype: n.archetype || "", expression: n.interpretation || ""
+=======
+          id: `sig-${i}`,
+          name: n.nakshatra,
+          categoryLabel: n.category || "Career",
+          score: n.score,
+          status: n.status,
+          rawHits: n.hits || 0,
+          displayValue: `${n.score}%`,
+          archetype: n.archetype || "",
+          expression: n.interpretation || ""
+>>>>>>> f0a20879c066da70e68f59c99f0cc1606a7c0551
         }));
 
         const v2Report = {
