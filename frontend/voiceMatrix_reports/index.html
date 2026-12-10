@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d0c">
+  <meta name="description" content="An interactive three-dimensional review of the Career Nakshatra Frequency Analysis report.">
+  <title>Career Frequency Observatory — VoiceMatrix 3D Report</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report</a>
+  <div class="print-masthead"><strong>VoiceMatrix AI · Nakshatra Mitra</strong><span id="print-report-id"></span></div>
+  <header class="report-header">
+    <nav class="nav shell" aria-label="Report navigation">
+      <a class="brand" href="#top" aria-label="VoiceMatrix career report home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span><strong>VoiceMatrix <em>AI</em></strong><small>NAKSHATRA MITRA · 3D REPORT</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation"><span></span><span></span></button>
+      <div class="nav-links" id="nav-links">
+        <a href="#frequency">Frequencies</a><a href="#careers" id="nav-rankings">Career matches</a><a href="#progress" id="nav-progress">90-day path</a><a href="#data-notes">Data notes</a>
+      </div>
+      <span class="report-edition" id="report-edition"><i></i> REPORT 01 · REVIEW</span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="report-hero" id="top" aria-labelledby="report-title">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow">CAREER NAKSHATRA · FREQUENCY ANALYSIS</p>
+          <h1 id="report-title">Career frequency,<br><em>made visible.</em></h1>
+          <p class="hero-intro" id="hero-intro">Explore the professional patterns in your report as an interactive field of frequencies, categories and career alignments.</p>
+          <div class="profile-line" aria-label="Customer report profile"><span id="profile-name">Loading profile…</span><span id="profile-detail"></span><span id="profile-report-id"></span></div>
+          <div class="score-lockup">
+            <div class="score-orbit" id="overall-orbit" aria-label="Overall career score, as printed in the source report">
+              <svg viewBox="0 0 132 132" aria-hidden="true"><circle cx="66" cy="66" r="57"></circle><circle class="score-progress" id="overall-progress" cx="66" cy="66" r="57" pathLength="100"></circle></svg>
+              <span><strong id="overall-score">—</strong><b id="overall-percent">%</b><small id="overall-label">OVERALL SCORE</small></span>
+            </div>
+            <div class="score-context"><span id="overall-basis">AS PRINTED IN REPORT</span><p id="mapped-summary"><span id="mapped-count">12</span> mapped frequencies<br><span id="category-count">5</span> professional categories</p><small><i></i> Static review · <span id="report-date">—</span></small></div>
+          </div>
+          <div class="hero-actions"><a class="button" href="#frequency">Explore the full analysis <span aria-hidden="true">↓</span></a><button class="text-button" id="open-notes" type="button">View data notes <span aria-hidden="true">↗</span></button></div>
+          <div class="utility-actions" aria-label="Report export and sharing"><a class="utility-button" id="download-pdf" href="#" download>Download PDF</a><button class="utility-button" id="print-report" type="button">Print report</button><button class="utility-button" id="share-report" type="button">Share report URL</button></div>
+        </div>
+
+        <div class="observatory" id="observatory" aria-label="Interactive career frequency visualization">
+          <div class="stage-topline"><span><i></i> INTERACTIVE 3D MAP</span><span id="view-counter">12 NAKSHATRAS</span></div>
+          <div class="mode-switch" aria-label="Choose 3D visualization">
+            <button type="button" data-mode="nakshatras" id="mode-nakshatras" aria-pressed="true">Nakshatras</button>
+            <button type="button" data-mode="categories" id="mode-categories" aria-pressed="false">Categories</button>
+            <button type="button" data-mode="status" aria-pressed="false">Status</button>
+          </div>
+          <div class="visual-stage" id="visual-stage">
+            <div class="scene-fallback" aria-hidden="true"><div class="fallback-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>3D FREQUENCY FIELD</span></div>
+            <div id="scene-mount" aria-hidden="true"></div>
+            <div class="stage-reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <div class="scene-tooltip" id="scene-tooltip" aria-hidden="true"></div>
+            <div class="stage-loading" id="stage-loading">Constructing frequency field…</div>
+          </div>
+          <div class="selection-panel" aria-live="polite">
+            <div><span id="selection-kicker">HIGHEST FREQUENCY · EXALTED</span><h2 id="selection-name">Dhanishta</h2><p id="selection-description">The Fame Achiever · Mars</p></div>
+            <strong id="selection-value">92<small>%</small></strong>
+          </div>
+          <p class="selection-expression" id="selection-expression">Music, entertainment, sports and team-based success.</p>
+          <div class="stage-footer"><p>Drag rotate · Right-drag / Shift-drag pan · Pinch or scroll zoom · Tap select</p><div><button id="motion-toggle" type="button" aria-pressed="false"><span class="pause-icon" aria-hidden="true"></span><span id="motion-label">Pause motion</span></button><button id="reset-view" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M20 20v-6h-6M5.5 15a7 7 0 0 0 12 2M18.5 9a7 7 0 0 0-12-2"/></svg>Reset view</button></div></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#frequency"><span>Decode the pattern</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <section class="report-section frequency-section" id="frequency" aria-labelledby="frequency-title">
+      <div class="shell">
+        <div class="section-heading split-heading"><div><p class="eyebrow" id="frequency-eyebrow">THE FREQUENCY FIELD</p><h2 id="frequency-title">Twelve signals.<br><em>One professional pattern.</em></h2></div><p id="frequency-intro">Each score represents the activation displayed in the source report. Select any row to locate it in the 3D field and inspect its career expression.</p></div>
+        <div class="category-strip" id="category-bars" aria-label="Career category scores"></div>
+        <div class="frequency-layout">
+          <div class="nakshatra-table" id="signal-table" role="table" aria-label="Twelve Nakshatra frequency scores">
+            <div class="table-head" role="row"><span role="columnheader" id="signal-column">Nakshatra / archetype</span><span role="columnheader" id="group-column">Category</span><span role="columnheader" id="value-column">Score</span><span role="columnheader">Status</span></div>
+            <div id="nakshatra-list"></div>
+          </div>
+          <aside class="pattern-note"><span class="note-index">PATTERN / 01</span><h3 id="pattern-title">Initiation leads.<br>Completion needs care.</h3><p id="pattern-summary">The report’s strongest mapped signal is Dhanishta at 92%, followed by Magha at 88% and Ashwini at 85%. Revati and Ashlesha are the two signals below 50%.</p><div class="mini-axis"><span id="pattern-lowest">38%<small>LOWEST</small></span><i></i><span id="pattern-highest">92%<small>HIGHEST</small></span></div><button class="text-button" id="show-status" type="button">Open status distribution <span aria-hidden="true">↗</span></button></aside>
+        </div>
+        <div class="insight-grid" id="insight-grid">
+          <article class="insight-panel" id="strength-panel"><span class="insight-label" id="strength-label">ASTROLOGICAL INTERPRETATION · SOURCE SECTION 7</span><h3 id="strength-title">Strengths to work with</h3><div id="strength-list"></div></article>
+          <article class="insight-panel" id="opportunity-panel"><span class="insight-label" id="opportunity-label">ASTROLOGICAL INTERPRETATION · SOURCE SECTION 6</span><h3 id="opportunity-title">Opportunities for reflection</h3><div id="opportunity-list"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-section career-section" id="careers" aria-labelledby="career-title">
+      <div class="shell career-layout">
+        <div class="career-intro"><p class="eyebrow" id="ranking-eyebrow">CAREER ALIGNMENT</p><h2 id="career-title">Where your strongest signals <em>meet opportunity.</em></h2><p id="ranking-intro">Ranked career matches reproduced from the report’s primary recommendation: Technology &amp; Innovation.</p><p class="recommendation-note" id="ranking-note">Career recommendations · interpretive suggestions, not guaranteed outcomes or scientifically validated aptitude measurements.</p><div class="status-legend" id="status-legend" aria-label="Nakshatra status counts"></div></div>
+        <div class="career-ranking" id="career-ranking"></div>
+      </div>
+    </section>
+
+    <section class="report-section progress-section" id="progress" aria-labelledby="progress-title">
+      <div class="shell">
+        <div class="section-heading split-heading"><div><p class="eyebrow" id="timeline-eyebrow">90-DAY TRANSFORMATION</p><h2 id="progress-title">From awareness<br><em>to integration.</em></h2></div><p id="timeline-intro">Move through the report’s seven-stage career activation timeline. This is a suggested reflection plan, not a record of completed progress or a guarantee that milestones will occur.</p></div>
+        <div class="timeline-console">
+          <div class="timeline-readout"><span id="day-range">DAYS 1–7</span><strong>Day <b id="day-number">1</b><small>/ <span id="day-total">90</span></small></strong><span>REVIEW TIMELINE</span></div>
+          <div class="range-wrap"><input id="day-slider" type="range" min="1" max="90" value="1" step="1" aria-label="Review a day in the 90-day career transformation timeline"><div class="range-ticks" id="range-ticks" aria-hidden="true"><span>01</span><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span><span>90</span></div></div>
+          <div class="timeline-detail" aria-live="polite"><div><span id="phase-number">PHASE 01 / 07</span><h3 id="phase-title">Awareness</h3></div><p id="phase-expectation">Notice your career patterns.</p><p><small id="milestone-label">CAREER MILESTONE</small><strong id="phase-milestone">First awareness of professional blocks</strong></p></div>
+          <div class="timeline-phases" id="timeline-phases" aria-label="Select a transformation phase"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-section notes-section" id="data-notes" aria-labelledby="notes-title">
+      <div class="shell notes-layout">
+        <div><p class="eyebrow">SOURCE &amp; DATA INTEGRITY</p><h2 id="notes-title">A clear view needs<br><em>clear provenance.</em></h2></div>
+        <div class="notes-content">
+          <details id="notes-disclosure" open><summary>Review basis and source discrepancies<span aria-hidden="true"></span></summary><div class="notes-body"><p id="source-basis">This experience visualizes static values from <strong>Career nakshatra report final (1).pdf</strong>. It is not connected to a live scan, API or user account. Customer contact details from the cover page are intentionally not reproduced.</p><div id="integrity-list" class="integrity-list"></div><p id="integrity-note">The original PDF remains the source of truth. No discrepancy has been silently reconciled; final calculation behavior requires the clarifications above before live integration.</p></div></details>
+          <details open><summary>Interpretation and ethical use<span aria-hidden="true"></span></summary><div class="notes-body methodology-grid" id="methodology-grid"><p><strong>Astrological interpretation</strong>Nakshatra archetypes, status meanings and reflective prompts come from the source report’s interpretive framework.</p><p><strong>Calculated scores</strong>Percentages are numerical outputs reproduced as printed. They are not scientifically validated career aptitude measurements.</p><p><strong>Career recommendations</strong>Rankings are suggestions for exploration, not guarantees of career success, employment, income or financial outcomes.</p><p><strong>Suggested timeline</strong>The 90-day path is a reflective plan, not a prediction that opportunities or milestones will occur on schedule.</p></div></details>
+          <details open><summary>Report access and sharing<span aria-hidden="true"></span></summary><div class="notes-body"><p>Report-ID URLs select separate JSON reports on static hosting. This supports reusable previews, but an unguessable URL is not authentication. Public static files cannot protect confidential customer reports.</p><p>For production customer data, serve report JSON and PDFs through the authenticated backend, enforce report ownership on every request, use HTTPS, and keep credentials in server-side secrets. The supplied backend already scopes report lookups by authenticated user ID; this frontend prototype does not replace that control.</p></div></details>
+          <div class="source-line"><span>SOURCE</span><strong id="source-title">Career Nakshatra Frequency Analysis</strong><span id="source-detail">23-PAGE PDF</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="report-footer"><div class="shell"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong>VoiceMatrix <em>AI</em></strong><small id="footer-report-type">CAREER FREQUENCY OBSERVATORY</small></span></a><p>Interactive 3D report concept · Review version 02</p><a class="text-button" href="#top">Back to the observatory <span aria-hidden="true">↑</span></a></div></footer>
+  <dialog class="share-dialog" id="share-dialog" aria-labelledby="share-title"><form method="dialog"><button class="dialog-close" aria-label="Close share dialog">×</button></form><p class="eyebrow">REPORT URL</p><h2 id="share-title">Share this review</h2><p>Anyone who can reach this static deployment and has the report ID may be able to open the report. Use authenticated delivery for confidential customer data.</p><label for="share-url">Shareable report URL</label><input id="share-url" readonly><div class="dialog-actions"><button class="button" id="copy-share-url" type="button">Copy URL</button><form method="dialog"><button class="utility-button" type="submit">Close</button></form></div><p class="copy-status" id="copy-status" role="status"></p></dialog>
+  <div class="report-error" id="report-error" role="alert" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
