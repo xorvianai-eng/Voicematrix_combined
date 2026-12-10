@@ -1,4 +1,4 @@
-import logging
+﻿import logging
 import os
 from datetime import datetime, timezone
 
@@ -48,7 +48,7 @@ async def contact(input: ContactInput):
         "subject": input.subject, "message": input.message,
         "created_at": datetime.now(timezone.utc).isoformat(),
     })
-    return {"success": True, "message": "Thanks — we've received your message."}
+    return {"success": True, "message": "Thanks â€” we've received your message."}
 
 
 @api_router.get("/pricing")
@@ -57,7 +57,7 @@ async def pricing():
         "currency": "INR",
         "plans": [
             {"id": "free", "name": "Free Scan", "price": 0, "period": "one-time",
-             "features": ["One voice scan", "Physical Health Mapping report", "Text · PDF · audio"]},
+             "features": ["One voice scan", "Physical Health Mapping report", "Text Â· PDF Â· audio"]},
             {"id": "plan_30", "name": "30 Days", "price": 5555, "period": "30 days",
              "features": ["All health reports", "11-day scan cycle", "Sound frequency prescription"]},
             {"id": "plan_60", "name": "60 Days", "price": 9999, "period": "60 days",
@@ -84,7 +84,7 @@ app.include_router(api_router)
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(","),
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
