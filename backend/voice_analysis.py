@@ -1,4 +1,3 @@
-voice_analysis.py
 """VoiceMatrix voice analysis engine, scoring v3 ("V2 Engine Logic" spec).
 
 Deterministic, no fabricated results. Same audio -> same result.
@@ -242,7 +241,7 @@ def analyze(path: str) -> dict:
     # voiced ratio >=0.08, >=20 frames inside octaves 4-6.
     if voiced < 25 or voiced / frame_total < 0.08 or in_range < 20:
         raise UnusableRecording(
-            "Recording unusable — we could not detect a clear vocal tone between 250 Hz and 2000 Hz. "
+            "Recording unusable ??? we could not detect a clear vocal tone between 250 Hz and 2000 Hz. "
             "Please re-record in a quiet space with a slow 'aaah' glide up and back down, and try again."
         )
     return build_result(counts, duration, voiced, frame_total, freqs)
@@ -253,6 +252,3 @@ def warmup():
     t = np.arange(SR) / SR
     librosa.pyin((0.3 * np.sin(2 * np.pi * 440 * t)).astype(np.float32), fmin=FMIN, fmax=FMAX, sr=SR,
                  frame_length=FRAME_LENGTH, hop_length=HOP_LENGTH)
-
-voice_analysis.py
-Download
