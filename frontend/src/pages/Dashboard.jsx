@@ -77,17 +77,38 @@ export default function Dashboard() {
             </div>
           </div>
         </section>
-<div className="flex items-center justify-between mb-5">
-          <h2 className="font-serif text-2xl">Your scan history</h2>
-          <Link to="/app/purchases"><Button variant="outline" className="rounded-full border-border" data-testid="my-purchases-btn"><ShoppingBag size={16} strokeWidth={1.5} /> My purchases</Button></Link>
-        </div>
+        <section className="mb-12">
+          <h2 className="font-serif text-2xl mb-5">Reports</h2>
+          <div className="rounded-2xl border border-border bg-card divide-y divide-border">
+            {REPORTS.map((r) => (
+              <div key={r.n} className="flex items-center justify-between gap-4 px-5 py-4">
+                <div className="flex items-start gap-4 min-w-0">
+                  <span className="grid place-items-center h-8 w-8 rounded-full bg-secondary text-primary text-sm font-semibold shrink-0">
+                    {r.n}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium">{r.title}</p>
+                    <p className="text-xs text-muted-foreground">{r.desc}</p>
+                  </div>
+                </div>
+                <Link to="/app/scan" className="shrink-0">
+                  <Button size="sm" variant="outline" className="rounded-full border-border">
+                    Take a scan <ArrowRight size={14} strokeWidth={1.5} />
+                  </Button>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <h2 className="font-serif text-2xl mb-5">Scan history</h2>
 
         {scans === null ? (
           <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>
         ) : scans.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-border p-12 text-center text-muted-foreground" data-testid="history-empty">
             <FileAudio className="mx-auto mb-4 text-muted-foreground/60" strokeWidth={1.5} />
-            No scans yet. Take your first scan to see all 7 reports here.
+            No scans yet. Click "Take a scan" above to record your voice.
           </div>
         ) : (
           <div className="space-y-3" data-testid="history-list">
@@ -101,7 +122,7 @@ export default function Dashboard() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 border border-primary/30 px-3 py-1.5 text-xs text-primary font-medium group-hover:bg-primary/20 transition-colors">View all 7 reports <ArrowRight size={13} strokeWidth={1.5} /></span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 border border-primary/30 px-3 py-1.5 text-xs text-primary font-medium group-hover:bg-primary/20 transition-colors">Open <ArrowRight size={13} strokeWidth={1.5} /></span>
                 </div>
               </Link>
             ))}
