@@ -78,6 +78,7 @@ export default function Scan() {
     const existing = params.get("scan");
     if (!existing) return;
     loadAllReports(existing);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params]);
 
   const handleAudio = async (blob, filename) => {
