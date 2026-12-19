@@ -43,7 +43,7 @@ export default function Dashboard() {
               </span>
               <h2 className="font-serif text-2xl mb-2">New voice scan</h2>
               <p className="text-muted-foreground text-sm max-w-md">
-                Record a steady 30-second vowel tone. Your voice frequency profile will be generated instantly.
+                Speak in your normal voice without pauses for 30 seconds. Your voice frequency profile will be generated instantly.
               </p>
             </div>
             <span className="mt-6 inline-flex items-center gap-2 text-primary text-sm font-semibold">
