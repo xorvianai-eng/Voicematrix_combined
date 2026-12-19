@@ -31,8 +31,8 @@ const fade = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }
 
 const healthReports = [
   { icon: Activity, title: "Physical Health Mapping", tag: "Free", text: "Body-system frequencies across octave 5." },
-  { icon: HeartPulse, title: "Emotional Frequency", tag: "Member", text: "Emotional resonance across octave 4." },
-  { icon: Droplets, title: "Blood Biomarkers", tag: "Member", text: "Biomarker indicators across octave 6." },
+  { icon: HeartPulse, title: "Emotional Frequency", tag: "Free", text: "Emotional resonance across octave 4." },
+  { icon: Droplets, title: "Blood Biomarkers", tag: "Free", text: "Biomarker indicators across octave 6." },
 ];
 
 const astroReports = [
@@ -72,10 +72,10 @@ const plans = [
 ];
 
 const astroPlans = [
-  { icon: Orbit, title: "Planetary", desc: "Full Astro-Planet frequency analysis — nine-planet vitality & karmic blueprint.", price: "₹1,599", regular: "₹3,100", href: "https://rzp.io/l/astrofreqpackage" },
-  { icon: Coins, title: "Money Nakshatra", desc: "Targeted wealth, abundance and financial-flow frequency analysis.", price: "₹2,499", regular: "₹5,001", href: "https://rzp.io/l/moneynakshatra" },
-  { icon: Briefcase, title: "Career Nakshatra", desc: "Professional growth, direction and career frequency analysis.", price: "₹2,099", regular: "₹4,100", href: "https://rzp.io/l/voicecareer" },
-  { icon: Heart, title: "Relationship Nakshatra", desc: "Love, connection & harmony frequencies for partnerships.", price: "₹2,499", regular: "₹5,001", href: "https://rzp.io/rzp/relnakshatra" },
+  { icon: Orbit, title: "Planetary", desc: "Full Astro-Planet frequency analysis — nine-planet vitality & karmic blueprint.", price: "Free", regular: "", href: "/astro-scan" },
+  { icon: Coins, title: "Money Nakshatra", desc: "Targeted wealth, abundance and financial-flow frequency analysis.", price: "Free", regular: "", href: "/astro-scan" },
+  { icon: Briefcase, title: "Career Nakshatra", desc: "Professional growth, direction and career frequency analysis.", price: "Free", regular: "", href: "/astro-scan" },
+  { icon: Heart, title: "Relationship Nakshatra", desc: "Love, connection & harmony frequencies for partnerships.", price: "Free", regular: "", href: "/astro-scan" },
 ];
 
 export default function Home() {
@@ -190,7 +190,7 @@ export default function Home() {
               </div>
               <div className="space-y-3">
                 {healthReports.map((r) => (
-                  <Link to={r.tag === "Free" ? "/scan" : "/products"} key={r.title} className="flex items-start gap-3.5 rounded-xl border border-border bg-background/40 p-4 hover:border-primary/40 transition-colors">
+                  <Link to="/scan" key={r.title} className="flex items-start gap-3.5 rounded-xl border border-border bg-background/40 p-4 hover:border-primary/40 transition-colors">
                     <span className="grid place-items-center h-10 w-10 rounded-lg bg-secondary text-primary shrink-0"><r.icon strokeWidth={1.5} size={19} /></span>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
@@ -210,7 +210,7 @@ export default function Home() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 {astroReports.map((r) => (
-                  <Link to="/products" key={r.title} className="block rounded-xl border border-border bg-background/40 p-4 hover:border-primary/40 transition-colors">
+                  <Link to="/astro-scan" key={r.title} className="block rounded-xl border border-border bg-background/40 p-4 hover:border-primary/40 transition-colors">
                     <span className="grid place-items-center h-10 w-10 rounded-lg bg-primary/15 text-primary mb-3"><r.icon strokeWidth={1.5} size={19} /></span>
                     <h4 className="font-medium text-sm">{r.title}</h4>
                     <p className="text-xs text-muted-foreground mt-1">{r.text}</p>
@@ -339,7 +339,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-24">
           <motion.div {...fade} className="max-w-2xl mb-16">
             <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary"><Sparkles size={13} strokeWidth={1.5} /> Nakshatra Mitra · Astro Reports</span>
-            <h2 className="font-serif text-3xl sm:text-4xl tracking-tight mt-3">Buy astro reports individually.</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl tracking-tight mt-3">Explore astro reports.</h2>
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
             {astroPlans.map((r, i) => (

@@ -13,7 +13,7 @@ const tracks = [
       {
         name: "Prarambh",
         duration: "30 Days",
-        price: "₹4,999",
+        price: "₹0",
         theme: "The Foundation & Sound Healing",
         href: "https://rzp.io/rzp/astroelite",
         image: "/products/astro-planet-30.jpg",
@@ -30,7 +30,7 @@ const tracks = [
       {
         name: "Shakti",
         duration: "60 Days",
-        price: "₹8,999",
+        price: "₹0",
         theme: "The Lifestyle & Aroma Reset",
         href: "https://rzp.io/rzp/Shaktielite",
         image: "/products/astro-planet-60.jpg",
@@ -69,7 +69,7 @@ const tracks = [
     subtitle: "Nakshatra Resonance Activation — Voice-guided protocol",
     tiers: [
       {
-        name: "Prarambh", duration: "30 days", price: "₹5,999",
+        name: "Prarambh", duration: "30 days", price: "₹0",
         href: "https://rzp.io/rzp/nakshatraprarambh", image: "/products/astro-nakshatra-30.jpg",
         features: [
           "Focus: 1-9 Weak/Missing Nakshatras",
@@ -79,7 +79,7 @@ const tracks = [
         ]
       },
       {
-        name: "Shakti", duration: "60 days", price: "₹10,999",
+        name: "Shakti", duration: "60 days", price: "₹0",
         href: "https://rzp.io/rzp/nakshatrashakti", image: "/products/astro-nakshatra-60.jpg", popular: true,
         features: [
           "Focus: 10-18 Weak/Missing Nakshatras",
@@ -89,7 +89,7 @@ const tracks = [
         ]
       },
       {
-        name: "Siddhi", duration: "90 days", price: "₹14,999",
+        name: "Siddhi", duration: "90 days", price: "₹0",
         href: "https://rzp.io/rzp/nakshatrasiddhi", image: "/products/astro-nakshatra-90.jpg",
         features: [
           "Focus: 18+ Weak/Missing Nakshatras",
@@ -105,7 +105,7 @@ const tracks = [
     subtitle: "Money Nakshatra + Planetary activation",
     tiers: [
       {
-        name: "Prarambh", duration: "30 days", price: "₹4,999",
+        name: "Prarambh", duration: "30 days", price: "₹0",
         href: "https://rzp.io/rzp/wealthprarambh", image: "/products/astro-wealth-30.jpg",
         features: [
           "Focus: 1-4 Weak/Missing Money Nakshatras",
@@ -116,7 +116,7 @@ const tracks = [
         ]
       },
       {
-        name: "Shakti", duration: "60 days", price: "₹8,999",
+        name: "Shakti", duration: "60 days", price: "₹0",
         href: "https://rzp.io/rzp/wealthshakti", image: "/products/astro-wealth-60.jpg", popular: true,
         features: [
           "Focus: 5-9 Weak/Missing Money Nakshatras",
@@ -144,7 +144,7 @@ const tracks = [
     subtitle: "Career Nakshatra activation protocol",
     tiers: [
       {
-        name: "Prarambh", duration: "30 days", price: "₹4,999",
+        name: "Prarambh", duration: "30 days", price: "₹0",
         href: "https://rzp.io/rzp/careerprarambh", image: "/products/astro-career-30.jpg",
         features: [
           "Focus: 1-3 Weak/Missing Career Nakshatras",
@@ -154,7 +154,7 @@ const tracks = [
         ]
       },
       {
-        name: "Shakti", duration: "60 days", price: "₹8,999",
+        name: "Shakti", duration: "60 days", price: "₹0",
         href: "https://rzp.io/rzp/careershakti", image: "/products/astro-career-60.jpg", popular: true,
         features: [
           "Focus: 4-7 Weak/Missing Career Nakshatras",
@@ -180,7 +180,7 @@ const tracks = [
     subtitle: "Relationship Nakshatra activation protocol",
     tiers: [
       {
-        name: "Prarambh", duration: "30 days", price: "₹4,999",
+        name: "Prarambh", duration: "30 days", price: "₹0",
         href: "https://rzp.io/rzp/relationshipprarambh", image: "/products/astro-relationship-30.jpg",
         features: [
           "Focus: 1-3 Weak/Missing Relationship Nakshatras",
@@ -190,7 +190,7 @@ const tracks = [
         ]
       },
       {
-        name: "Shakti", duration: "60 days", price: "₹8,999",
+        name: "Shakti", duration: "60 days", price: "₹0",
         href: "https://rzp.io/rzp/relationshipshakti", image: "/products/astro-relationship-60.jpg", popular: true,
         features: [
           "Focus: 4-7 Weak/Missing Relationship Nakshatras",
@@ -214,10 +214,10 @@ const tracks = [
 ];
 
 const reports = [
-  { title: "Planetary Report", price: "₹1,599", href: "https://rzp.io/l/astrofreqpackage", image: "/products/report-planetary.jpg", description: "Nine-planet vitality & karmic blueprint." },
-  { title: "Money Nakshatra Report", price: "₹2,499", href: "https://rzp.io/l/moneynakshatra", image: "/products/report-money.jpg", description: "Wealth & abundance frequency analysis." },
-  { title: "Career Nakshatra Report", price: "₹2,099", href: "https://rzp.io/l/voicecareer", image: "/products/report-career.jpg", description: "Professional growth & direction map." },
-  { title: "Relationship Nakshatra Report", price: "₹2,499", href: "https://rzp.io/rzp/relnakshatra", image: "/products/report-relationship.jpg", description: "Love, connection & harmony frequencies." },
+  { title: "Planetary Report", price: "₹0", href: "https://rzp.io/l/astrofreqpackage", image: "/products/report-planetary.jpg", description: "Nine-planet vitality & karmic blueprint." },
+  { title: "Money Nakshatra Report", price: "₹0", href: "https://rzp.io/l/moneynakshatra", image: "/products/report-money.jpg", description: "Wealth & abundance frequency analysis." },
+  { title: "Career Nakshatra Report", price: "₹0", href: "https://rzp.io/l/voicecareer", image: "/products/report-career.jpg", description: "Professional growth & direction map." },
+  { title: "Relationship Nakshatra Report", price: "₹0", href: "https://rzp.io/rzp/relnakshatra", image: "/products/report-relationship.jpg", description: "Love, connection & harmony frequencies." },
 ];
 
 export default function ProductsAstro() {
