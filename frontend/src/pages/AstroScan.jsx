@@ -53,7 +53,7 @@ export default function AstroScan() {
     }
   };
 
-  if (user && !user.email_verified) {
+  if (false) {
     return (
       <div className="min-h-screen bg-background"><AppHeader />
         <div className="max-w-xl mx-auto px-5 py-20 text-center">

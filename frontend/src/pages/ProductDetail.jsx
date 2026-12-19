@@ -131,7 +131,7 @@ function AudioLibrary({ kind, user }) {
   return (
     <div className="space-y-3">
       {tracks.map((t, i) => {
-        const unlocked = i === 0 || member;
+        const unlocked = true;
         return (
           <div key={t.id} className="rounded-xl border border-border bg-card p-4 flex items-center gap-4" data-testid={`track-${i}`}>
             <span className="grid place-items-center h-11 w-11 rounded-lg bg-secondary text-primary shrink-0">{unlocked ? <Play size={18} strokeWidth={1.5} /> : <Lock size={18} strokeWidth={1.5} />}</span>

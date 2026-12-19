@@ -1,8 +1,7 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import VoiceRecorder from "@/components/VoiceRecorder";
-import { TurnstileWidget } from "@/components/TurnstileWidget";
 import OctaveGrid from "@/components/OctaveGrid";
 import ReportView from "@/components/ReportView";
 import AstroReportPlanetary from "@/components/AstroReportPlanetary";
@@ -14,10 +13,20 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { Lock, Sparkles, ArrowRight, ShieldCheck, Loader2, WifiOff } from "lucide-react";
+import { ShieldCheck, Loader2, WifiOff } from "lucide-react";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const PUBLIC_SCAN_URL = `${BACKEND_URL}/api/public/scan`;
+
+const TABS = [
+  { key: "physical", label: "Physical" },
+  { key: "emotional", label: "Emotional" },
+  { key: "blood", label: "Blood" },
+  { key: "planetary", label: "Planetary" },
+  { key: "money", label: "Money" },
+  { key: "career", label: "Career" },
+  { key: "relationship", label: "Relationship" },
+];
 
 const STATUS_VAL = { strong: 100, normal: 72, weak: 35, missing: 0 };
 const STATUS_BADGE = {
@@ -28,57 +37,12 @@ const STATUS_BADGE = {
 };
 const STATUS_LABEL = { strong: "Strong", normal: "Balanced", weak: "Weak", missing: "Missing" };
 
-// The 6 reports that stay locked for a free (non-member) scan.
-const LOCKED_REPORTS = [
-  { title: "Emotional Frequency", text: "Emotional resonance mapped across octave 4." },
-  { title: "Blood Biomarkers", text: "Biomarker indicators across octave 6." },
-  { title: "Nakshatra Mitra", text: "Planetary frequency archetypes from your voice." },
-  { title: "Money Nakshatra", text: "Your wealth & abundance frequency blueprint." },
-  { title: "Career Nakshatra", text: "Your professional destiny frequency profile." },
-  { title: "Relationship Nakshatra", text: "Love, connection & harmony frequencies." },
-];
-
-function Cta() {
-  return (
-    <div className="rounded-2xl border border-primary/20 bg-primary/5 p-8 text-center" data-testid="public-scan-cta">
-      <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary mb-3">
-        <Sparkles size={14} strokeWidth={1.5} /> Membership
-      </span>
-      <h3 className="font-serif text-2xl sm:text-3xl mb-3">Subscribe to unlock all 7 reports</h3>
-      <p className="text-muted-foreground max-w-md mx-auto mb-6">
-        Your full scan is already saved. Become a member and every locked report opens on this
-        exact recording — no need to record again.
-      </p>
-      <Link to="/products">
-        <Button className="rounded-full bg-primary text-primary-foreground hover:bg-primary/85 font-semibold" data-testid="public-scan-subscribe-btn">
-          Subscribe to unlock all 7 reports <ArrowRight size={16} strokeWidth={1.5} className="ml-1" />
-        </Button>
-      </Link>
-    </div>
-  );
-}
-
-function LockedGrid() {
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" data-testid="public-locked-reports">
-      {LOCKED_REPORTS.map((r) => (
-        <div key={r.title} className="rounded-2xl border border-dashed border-border p-6 text-center relative" data-testid={`locked-report-${r.title.toLowerCase().replace(/\s+/g, "-")}`}>
-          <span className="absolute top-4 right-4 text-[10px] px-2 py-0.5 rounded-full bg-secondary text-primary border border-primary/30">Member</span>
-          <span className="grid place-items-center h-12 w-12 rounded-full bg-secondary text-primary mx-auto mb-4"><Lock size={20} strokeWidth={1.5} /></span>
-          <h4 className="font-serif text-lg mb-1">{r.title}</h4>
-          <p className="text-xs text-muted-foreground leading-relaxed">{r.text}</p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function PhysicalReport({ report, grid }) {
   return (
     <div className="space-y-8" data-testid="public-physical-report">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
         <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Free Report · Unlocked</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Health Report</p>
           <h2 className="font-serif text-3xl sm:text-4xl tracking-tight">{report.title}</h2>
         </div>
         <div className="text-right">
@@ -86,13 +50,8 @@ function PhysicalReport({ report, grid }) {
           <span className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Balance / 100</span>
         </div>
       </div>
-
       <p className="text-secondary-foreground text-base leading-relaxed max-w-2xl">{report.summary}</p>
-
-      {grid && (
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8"><OctaveGrid grid={grid} /></div>
-      )}
-
+      {grid && <div className="rounded-2xl border border-border bg-card p-6 sm:p-8"><OctaveGrid grid={grid} /></div>}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Panel title="Balance score" className="flex items-center justify-center">
           <ScoreRing value={report.balance_score} label="balance" />
@@ -104,7 +63,6 @@ function PhysicalReport({ report, grid }) {
       <Panel title="Note resonance wheel">
         <NoteWheel data={report.findings.map((f) => ({ note: f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#E8C766" />
       </Panel>
-
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {report.findings.map((f) => (
           <div key={f.note} className="rounded-xl border border-border bg-card p-4 flex gap-3">
@@ -119,26 +77,23 @@ function PhysicalReport({ report, grid }) {
           </div>
         ))}
       </div>
-
       <p className="text-xs text-muted-foreground leading-relaxed border-t border-border pt-6">{report.disclaimer}</p>
     </div>
   );
 }
 
 export default function PublicScan() {
-  const [step, setStep] = useState("form"); // form | record | results | locked
+  const [step, setStep] = useState("form");
   const [form, setForm] = useState({ name: "", email: "", age: "", gender: "", phone: "" });
   const [consent, setConsent] = useState({ privacy: false, disclaimer: false });
   const [busy, setBusy] = useState(false);
   const [physical, setPhysical] = useState(null);
-  const [health, setHealth] = useState(null);
-  const [astro, setAstro] = useState(null);
-  const [scanId, setScanId] = useState(null);
+  const [health, setHealth] = useState({});
+  const [astro, setAstro] = useState({});
   const [grid, setGrid] = useState(null);
-
-  const [botToken, setBotToken] = useState("");
-  const turnstileRef = useRef(null);
-  const [online, setOnline] = useState(null); // null=checking | true | false
+  const [scanId, setScanId] = useState(null);
+  const [active, setActive] = useState("physical");
+  const [online, setOnline] = useState(null);
 
   const checkService = useCallback(async () => {
     setOnline(null);
@@ -171,24 +126,21 @@ export default function PublicScan() {
     fd.append("age", String(form.age));
     fd.append("gender", form.gender);
     if (form.phone.trim()) fd.append("phone", form.phone.trim());
-    if (botToken) fd.append("turnstile_token", botToken);
     fd.append("audio", wavBlob, filename || "recording.wav");
     try {
       const { data } = await axios.post(PUBLIC_SCAN_URL, fd, { headers: { "Content-Type": "multipart/form-data" } });
       setPhysical(data.physical_report);
+      setHealth(data.health_reports || {});
+      setAstro(data.astro_reports || {});
       setGrid(data.grid);
-      setHealth(data.health_reports || null);
-      setAstro(data.astro_reports || null);
       setScanId(data.scan_id);
+      setActive("physical");
       setStep("results");
-      toast.success("Scan complete — your report is ready and a copy is on its way to your email.");
+      toast.success("Scan complete — all 7 reports are ready.");
     } catch (err) {
       const status = err.response?.status;
-      if (status === 402) {
-        // Expected flow: free scan already used → show locked state, no error toast.
-        setStep("locked");
-      } else if (status === 429) {
-        toast.error("Daily free-scan limit reached for this network. Please try again tomorrow.");
+      if (status === 429) {
+        toast.error("Daily scan limit reached. Please try again tomorrow.");
       } else {
         const detail = err.response?.data?.detail;
         if (Array.isArray(detail)) {
@@ -200,8 +152,27 @@ export default function PublicScan() {
       }
     } finally {
       setBusy(false);
-      turnstileRef.current?.reset();
     }
+  };
+
+  const renderActive = () => {
+    if (active === "physical") return physical ? <PhysicalReport report={physical} grid={grid} /> : null;
+    if (active === "emotional") {
+      const rep = health?.emotional;
+      return rep ? <ReportView report={rep} /> : <div className="py-12 text-center text-muted-foreground">Report unavailable.</div>;
+    }
+    if (active === "blood") {
+      const rep = health?.blood;
+      return rep ? <ReportView report={rep} /> : <div className="py-12 text-center text-muted-foreground">Report unavailable.</div>;
+    }
+    if (active === "planetary") {
+      return astro?.planetary ? <AstroReportPlanetary scanId={scanId} report={astro.planetary} grid={grid} /> : <div className="py-12 text-center text-muted-foreground">Report unavailable.</div>;
+    }
+    if (["money", "career", "relationship"].includes(active)) {
+      const rep = astro?.[active];
+      return rep ? <AstroReportNakshatra scanId={scanId} type={active} report={rep} grid={grid} /> : <div className="py-12 text-center text-muted-foreground">Report unavailable.</div>;
+    }
+    return null;
   };
 
   return (
@@ -211,7 +182,7 @@ export default function PublicScan() {
           <div className="text-center mb-10">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Free Voice Scan · No account needed</p>
             <h1 className="font-serif text-4xl sm:text-5xl tracking-tight mb-3">Try a free voice scan</h1>
-            <p className="text-muted-foreground max-w-md mx-auto">Tell us a little about you, then record a 30-second vowel tone. You'll get your Physical Health Mapping instantly.</p>
+            <p className="text-muted-foreground max-w-md mx-auto">Tell us a little about you, then record a 30-second vowel tone. You'll get all 7 reports instantly.</p>
           </div>
 
           <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-5">
@@ -281,35 +252,23 @@ export default function PublicScan() {
           <h1 className="font-serif text-4xl tracking-tight mb-3">Record your voice</h1>
           <p className="text-muted-foreground mb-10 max-w-md mx-auto">Find a quiet space. Hold a steady vowel tone ("aaah") for up to 30 seconds. Minimum 5 seconds.</p>
           <VoiceRecorder onComplete={handleAudio} busy={busy} />
-          <TurnstileWidget ref={turnstileRef} onToken={setBotToken} />
-          {!botToken && <p className="text-xs text-muted-foreground" data-testid="turnstile-hint">Complete the quick bot check above to submit your scan.</p>}
         </div>
       )}
 
       {step === "results" && physical && (
-        <div className="space-y-12">
+        <div className="space-y-8">
           <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary">
-            <ShieldCheck size={14} strokeWidth={1.5} /> Scan saved · {LOCKED_REPORTS.length + 1} reports computed
+            <ShieldCheck size={14} strokeWidth={1.5} /> Scan saved · 7 reports ready
           </div>
-          <PhysicalReport report={physical} grid={grid} />
-          {health?.emotional && <ReportView report={health.emotional} />}
-          {health?.blood && <ReportView report={health.blood} />}
-          {astro?.planetary && <AstroReportPlanetary scanId={scanId} report={astro.planetary} grid={grid} />}
-          {astro?.money && <AstroReportNakshatra scanId={scanId} type="money" report={astro.money} grid={grid} />}
-          {astro?.career && <AstroReportNakshatra scanId={scanId} type="career" report={astro.career} grid={grid} />}
-          {astro?.relationship && <AstroReportNakshatra scanId={scanId} type="relationship" report={astro.relationship} grid={grid} />}
-        </div>
-      )}
-
-      {step === "locked" && (
-        <div className="max-w-4xl mx-auto space-y-10">
-          <div className="text-center">
-            <span className="grid place-items-center h-14 w-14 rounded-full bg-secondary text-primary mx-auto mb-5"><Lock strokeWidth={1.5} /></span>
-            <h1 className="font-serif text-4xl tracking-tight mb-3">Your reports are ready to unlock</h1>
-            <p className="text-muted-foreground max-w-lg mx-auto">You've already used your free scan for this email. Become a member to open all 7 reports on your existing scan.</p>
+          <div className="flex gap-2 flex-wrap border-b border-border pb-3">
+            {TABS.map((t) => (
+              <button key={t.key} onClick={() => setActive(t.key)}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors ${active === t.key ? "bg-primary text-primary-foreground font-semibold" : "border border-border text-muted-foreground hover:border-primary/40"}`}>
+                {t.label}
+              </button>
+            ))}
           </div>
-          <LockedGrid />
-          <Cta />
+          <div>{renderActive()}</div>
         </div>
       )}
     </div>

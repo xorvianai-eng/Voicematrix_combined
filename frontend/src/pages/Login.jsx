@@ -48,10 +48,8 @@ export default function Login() {
           {loading && <Loader2 size={16} className="animate-spin" />} Log in
         </Button>
       </form>
-            <p className="text-sm text-muted-foreground mt-6 text-center">
-        No account? <Link to="/register" className="text-primary hover:underline font-medium">Create an account</Link>
-        {" · "}
-        <Link to="/scan" className="text-primary hover:underline">Take a free scan</Link>
+                  <p className="text-sm text-muted-foreground mt-6 text-center">
+        No account? <Link to="/register" className="text-primary hover:underline font-medium">Create an account</Link> · <Link to="/scan" className="text-primary hover:underline">Take a free scan</Link>
       </p>
     </AuthLayout>
   );

@@ -72,10 +72,10 @@ const plans = [
 ];
 
 const astroPlans = [
-  { icon: Orbit, title: "Planetary", desc: "Full Astro-Planet frequency analysis — nine-planet vitality & karmic blueprint.", price: "Free", regular: "", href: "/astro-scan" },
-  { icon: Coins, title: "Money Nakshatra", desc: "Targeted wealth, abundance and financial-flow frequency analysis.", price: "Free", regular: "", href: "/astro-scan" },
-  { icon: Briefcase, title: "Career Nakshatra", desc: "Professional growth, direction and career frequency analysis.", price: "Free", regular: "", href: "/astro-scan" },
-  { icon: Heart, title: "Relationship Nakshatra", desc: "Love, connection & harmony frequencies for partnerships.", price: "Free", regular: "", href: "/astro-scan" },
+  { icon: Orbit, title: "Planetary", desc: "Full Astro-Planet frequency analysis — nine-planet vitality & karmic blueprint.", price: "Free", regular: "", href: "/scan" },
+  { icon: Coins, title: "Money Nakshatra", desc: "Targeted wealth, abundance and financial-flow frequency analysis.", price: "Free", regular: "", href: "/scan" },
+  { icon: Briefcase, title: "Career Nakshatra", desc: "Professional growth, direction and career frequency analysis.", price: "Free", regular: "", href: "/scan" },
+  { icon: Heart, title: "Relationship Nakshatra", desc: "Love, connection & harmony frequencies for partnerships.", price: "Free", regular: "", href: "/scan" },
 ];
 
 export default function Home() {
@@ -371,7 +371,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-background/85" />
         <div className="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 py-24 text-center">
           <h2 className="font-serif text-3xl sm:text-4xl tracking-tight mb-4">Hear what your voice has to say.</h2>
-          <p className="text-muted-foreground max-w-lg mx-auto mb-8">Your first scan and Physical Health Mapping are free. No card required.</p>
+          <p className="text-muted-foreground max-w-lg mx-auto mb-8">All 7 reports are free during testing. No card required.</p>
           <Link to="/scan"><Button size="lg" className="rounded-full bg-primary text-primary-foreground hover:bg-primary/85 font-semibold h-12 px-8">Start your free scan</Button></Link>
         </div>
       </section>
