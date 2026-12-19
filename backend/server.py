@@ -83,10 +83,27 @@ api_router.include_router(analyze_v2_router)
 
 app.include_router(api_router)
 
+_cors_raw = os.environ.get("CORS_ORIGINS", "")
+_default_origins = [
+    "https://voicematrix.in",
+    "https://www.voicematrix.in",
+    "https://voicematrix-combined.pages.dev",
+    "http://localhost:3000",
+    "http://localhost:8001",
+]
+_cors_origins = [
+    o.strip().rstrip("/")
+    for o in _cors_raw.split(",")
+    if o.strip() and o.strip() != "*"
+]
+if not _cors_origins:
+    _cors_origins = _default_origins
+
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=["*"],
+    allow_origins=_cors_origins,
+    allow_origin_regex=r"https://([a-z0-9-]+\.)?voicematrix-combined\.pages\.dev",
     allow_methods=["*"],
     allow_headers=["*"],
 )
