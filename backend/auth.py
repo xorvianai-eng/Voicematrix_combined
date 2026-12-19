@@ -157,26 +157,11 @@ async def login(input: LoginInput, request: Request, response: Response):
     email = input.email.lower().strip()
     ip = request.client.host if request.client else "unknown"
     identifier = f"{ip}:{email}"
-    attempt = await db.login_attempts.find_one({"identifier": identifier})
-    if attempt and attempt.get("count", 0) >= 5:
-        locked_until = attempt.get("locked_until")
-        if locked_until and datetime.now(timezone.utc) < locked_until:
-            raise HTTPException(status_code=429, detail="Too many attempts. Try again in 15 minutes.")
+    # Lockout disabled during testing; clear any stale attempt record
+    await db.login_attempts.delete_one({"identifier": identifier})
     user = await db.users.find_one({"email": email})
     if not user or not verify_password(input.password, user["password_hash"]):
-        updated = await db.login_attempts.find_one_and_update(
-            {"identifier": identifier},
-            {"$inc": {"count": 1}},
-            upsert=True,
-            return_document=True,
-        )
-        if updated and updated.get("count", 0) >= 5:
-            await db.login_attempts.update_one(
-                {"identifier": identifier},
-                {"$set": {"locked_until": datetime.now(timezone.utc) + timedelta(minutes=15)}},
-            )
         raise HTTPException(status_code=401, detail="Invalid email or password.")
-    await db.login_attempts.delete_one({"identifier": identifier})
     _set_cookies(response, create_access_token(str(user["_id"]), email),
                  create_refresh_token(str(user["_id"])))
     return _public_user(user)

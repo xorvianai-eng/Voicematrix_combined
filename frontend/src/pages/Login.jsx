@@ -23,7 +23,7 @@ export default function Login() {
       await login(email, password);
       navigate("/app");
     } catch (err) {
-      setError(apiError(err.response?.data?.detail) || err.message);
+      setError(err.response?.data?.detail ? apiError(err.response.data.detail) : (err.message || "Something went wrong. Please try again."));
     } finally {
       setLoading(false);
     }
