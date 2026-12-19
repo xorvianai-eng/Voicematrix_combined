@@ -48,7 +48,7 @@ const tracks = [
       {
         name: "Siddhi",
         duration: "90 Days",
-        price: "₹12,999",
+        price: "₹0",
         theme: "The Complete 360° Cosmic Alignment",
         href: "https://rzp.io/rzp/siddhielite",
         image: "/products/astro-planet-90.jpg",
@@ -127,7 +127,7 @@ const tracks = [
         ]
       },
       {
-        name: "Siddhi", duration: "90 days", price: "₹12,999",
+        name: "Siddhi", duration: "90 days", price: "₹0",
         href: "https://rzp.io/rzp/wealthsiddhi", image: "/products/astro-wealth-90.jpg",
         features: [
           "Focus: 10+ Weak/Missing Money Nakshatras",
@@ -164,7 +164,7 @@ const tracks = [
         ]
       },
       {
-        name: "Siddhi", duration: "90 days", price: "₹12,999",
+        name: "Siddhi", duration: "90 days", price: "₹0",
         href: "https://rzp.io/rzp/careersiddhi", image: "/products/astro-career-90.jpg",
         features: [
           "Focus: 8+ Weak/Missing Career Nakshatras",
@@ -200,7 +200,7 @@ const tracks = [
         ]
       },
       {
-        name: "Siddhi", duration: "90 days", price: "₹12,999",
+        name: "Siddhi", duration: "90 days", price: "₹0",
         href: "https://rzp.io/rzp/relationshipsiddhi", image: "/products/astro-relationship-90.jpg",
         features: [
           "Focus: 8+ Weak/Missing Relationship Nakshatras",

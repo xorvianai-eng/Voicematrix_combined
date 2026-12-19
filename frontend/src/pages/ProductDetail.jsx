@@ -20,9 +20,9 @@ const REG = {
 };
 
 const TIERS = [
-  { key: "membership_30", name: "30 Days", price: "₹5,555", benefits: ["Unlimited scans for 30 days", "All health reports (Emotional, Blood)", "Daily frequency prescription", "Email support"] },
-  { key: "membership_60", name: "60 Days", price: "₹9,999", highlight: true, benefits: ["Everything in 30 days", "Inner Genie meditations", "Digital Healings library", "Priority support"] },
-  { key: "membership_90", name: "90 Days", price: "₹12,999", benefits: ["Everything in 60 days", "20-minute prescriptions", "Scan history & comparison", "Priority 1:1 support"] },
+  { key: "membership_30", name: "30 Days", price: "₹0", benefits: ["Unlimited scans for 30 days", "All health reports (Emotional, Blood)", "Daily frequency prescription", "Email support"] },
+  { key: "membership_60", name: "60 Days", price: "₹0", highlight: true, benefits: ["Everything in 30 days", "Inner Genie meditations", "Digital Healings library", "Priority support"] },
+  { key: "membership_90", name: "90 Days", price: "₹0", benefits: ["Everything in 60 days", "20-minute prescriptions", "Scan history & comparison", "Priority 1:1 support"] },
 ];
 
 export default function ProductDetail() {

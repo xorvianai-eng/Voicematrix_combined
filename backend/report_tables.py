@@ -57,9 +57,9 @@ REPORT_META = {
     "physical": {"table": PHYSICAL, "octave": "5", "title": "Physical Health Mapping",
                  "free": True},
     "emotional": {"table": EMOTIONAL, "octave": "4", "title": "Emotional Frequency Mapping",
-                  "free": False},
+                  "free": True},
     "blood": {"table": BLOOD, "octave": "6", "title": "Blood Biomarker Indicators",
-              "free": False},
+              "free": True},
 }
 
 DISCLAIMER = (

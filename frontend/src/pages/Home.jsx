@@ -66,9 +66,9 @@ const faqs = [
 
 const plans = [
   { name: "Free Scan", price: "₹0", period: "one-time", features: ["One voice scan", "Physical Health Mapping", "Text · PDF · audio"], cta: "Start free", to: "/scan", highlight: false },
-  { name: "30 Days", price: "₹5,555", period: "30 days", features: ["All health reports", "11-day scan cycle", "Sound prescription"], cta: "Choose plan", to: "/products", highlight: false },
-  { name: "60 Days", price: "₹9,999", period: "60 days", features: ["Everything in 30 days", "Inner Genie meditations", "Extended prescriptions"], cta: "Choose plan", to: "/products", highlight: true },
-  { name: "90 Days", price: "₹12,999", period: "90 days", features: ["Everything in 60 days", "20-min prescriptions", "Priority support"], cta: "Choose plan", to: "/products", highlight: false },
+  { name: "30 Days", price: "₹0", period: "30 days", features: ["All health reports", "11-day scan cycle", "Sound prescription"], cta: "Choose plan", to: "/products", highlight: false },
+  { name: "60 Days", price: "₹0", period: "60 days", features: ["Everything in 30 days", "Inner Genie meditations", "Extended prescriptions"], cta: "Choose plan", to: "/products", highlight: true },
+  { name: "90 Days", price: "₹0", period: "90 days", features: ["Everything in 60 days", "20-min prescriptions", "Priority support"], cta: "Choose plan", to: "/products", highlight: false },
 ];
 
 const astroPlans = [

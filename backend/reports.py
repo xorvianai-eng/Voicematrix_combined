@@ -145,7 +145,7 @@ async def generate_report(payload: GenerateReportInput, user: dict = Depends(req
     if not scan:
         raise HTTPException(status_code=404, detail="Scan not found")
 
-    if not REPORT_META[report_type]["free"]:
+    if False and not REPORT_META[report_type]["free"]:
         membership = await db.memberships.find_one({
             "user_id": str(user["_id"]), "status": "active"})
         if not membership:

@@ -4,6 +4,9 @@ import axios from "axios";
 import VoiceRecorder from "@/components/VoiceRecorder";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import OctaveGrid from "@/components/OctaveGrid";
+import ReportView from "@/components/ReportView";
+import AstroReportPlanetary from "@/components/AstroReportPlanetary";
+import AstroReportNakshatra from "@/components/AstroReportNakshatra";
 import { Panel, ScoreRing, Spectrum, NoteWheel } from "@/components/viz/ReportViz";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -128,6 +131,9 @@ export default function PublicScan() {
   const [consent, setConsent] = useState({ privacy: false, disclaimer: false });
   const [busy, setBusy] = useState(false);
   const [physical, setPhysical] = useState(null);
+  const [health, setHealth] = useState(null);
+  const [astro, setAstro] = useState(null);
+  const [scanId, setScanId] = useState(null);
   const [grid, setGrid] = useState(null);
 
   const [botToken, setBotToken] = useState("");
@@ -171,6 +177,9 @@ export default function PublicScan() {
       const { data } = await axios.post(PUBLIC_SCAN_URL, fd, { headers: { "Content-Type": "multipart/form-data" } });
       setPhysical(data.physical_report);
       setGrid(data.grid);
+      setHealth(data.health_reports || null);
+      setAstro(data.astro_reports || null);
+      setScanId(data.scan_id);
       setStep("results");
       toast.success("Scan complete — your report is ready and a copy is on its way to your email.");
     } catch (err) {
@@ -283,11 +292,12 @@ export default function PublicScan() {
             <ShieldCheck size={14} strokeWidth={1.5} /> Scan saved · {LOCKED_REPORTS.length + 1} reports computed
           </div>
           <PhysicalReport report={physical} grid={grid} />
-          <div className="space-y-5">
-            <h3 className="font-serif text-2xl tracking-tight">6 more reports on this scan</h3>
-            <LockedGrid />
-          </div>
-          <Cta />
+          {health?.emotional && <ReportView report={health.emotional} />}
+          {health?.blood && <ReportView report={health.blood} />}
+          {astro?.planetary && <AstroReportPlanetary scanId={scanId} report={astro.planetary} grid={grid} />}
+          {astro?.money && <AstroReportNakshatra scanId={scanId} type="money" report={astro.money} grid={grid} />}
+          {astro?.career && <AstroReportNakshatra scanId={scanId} type="career" report={astro.career} grid={grid} />}
+          {astro?.relationship && <AstroReportNakshatra scanId={scanId} type="relationship" report={astro.relationship} grid={grid} />}
         </div>
       )}
 

@@ -56,14 +56,14 @@ async def pricing():
         "plans": [
             {"id": "free", "name": "Free Scan", "price": 0, "period": "one-time",
              "features": ["One voice scan", "Physical Health Mapping report", "Text Â· PDF Â· audio"]},
-            {"id": "plan_30", "name": "30 Days", "price": 5555, "period": "30 days",
+            {"id": "plan_30", "name": "30 Days", "price": 0, "period": "30 days",
              "features": ["All health reports", "11-day scan cycle", "Sound frequency prescription"]},
-            {"id": "plan_60", "name": "60 Days", "price": 9999, "period": "60 days",
+            {"id": "plan_60", "name": "60 Days", "price": 0, "period": "60 days",
              "features": ["Everything in 30 days", "Extended prescriptions", "Inner Genie meditations"]},
-            {"id": "plan_90", "name": "90 Days", "price": 12999, "period": "90 days",
+            {"id": "plan_90", "name": "90 Days", "price": 0, "period": "90 days",
              "features": ["Everything in 60 days", "20-minute prescriptions", "Priority support"]},
         ],
-        "workshops_price": 79000,
+        "workshops_price": 0,
     }
 
 

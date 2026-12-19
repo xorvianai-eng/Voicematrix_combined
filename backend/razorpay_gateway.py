@@ -18,30 +18,30 @@ router = APIRouter(prefix="/razorpay", tags=["razorpay"])
 # amount is in paise (₹4999 = 499900)
 PRODUCT_CATALOG = {
     # Astro Planet Activation
-    "astro-planet-prarambh": {"name": "Astro Planet — Prarambh", "amount": 499900, "currency": "INR", "category": "astro-planet", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
-    "astro-planet-shakti":   {"name": "Astro Planet — Shakti",   "amount": 899900, "currency": "INR", "category": "astro-planet", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
-    "astro-planet-siddhi":   {"name": "Astro Planet — Siddhi",   "amount": 1299900,"currency": "INR", "category": "astro-planet", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
+    "astro-planet-prarambh": {"name": "Astro Planet — Prarambh", "amount": 0, "currency": "INR", "category": "astro-planet", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
+    "astro-planet-shakti":   {"name": "Astro Planet — Shakti",   "amount": 0, "currency": "INR", "category": "astro-planet", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
+    "astro-planet-siddhi":   {"name": "Astro Planet — Siddhi",   "amount": 0,"currency": "INR", "category": "astro-planet", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
     # Nakshatra Prime
-    "nakshatra-prarambh": {"name": "Nakshatra Prime — Prarambh", "amount": 599900, "currency": "INR", "category": "nakshatra", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
-    "nakshatra-shakti":   {"name": "Nakshatra Prime — Shakti",   "amount": 1099900,"currency": "INR", "category": "nakshatra", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
-    "nakshatra-siddhi":   {"name": "Nakshatra Prime — Siddhi",   "amount": 1499900,"currency": "INR", "category": "nakshatra", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
+    "nakshatra-prarambh": {"name": "Nakshatra Prime — Prarambh", "amount": 0, "currency": "INR", "category": "nakshatra", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
+    "nakshatra-shakti":   {"name": "Nakshatra Prime — Shakti",   "amount": 0,"currency": "INR", "category": "nakshatra", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
+    "nakshatra-siddhi":   {"name": "Nakshatra Prime — Siddhi",   "amount": 0,"currency": "INR", "category": "nakshatra", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
     # Wealth Flow
-    "wealth-prarambh": {"name": "Wealth Flow — Prarambh", "amount": 499900, "currency": "INR", "category": "wealth", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
-    "wealth-shakti":   {"name": "Wealth Flow — Shakti",   "amount": 899900, "currency": "INR", "category": "wealth", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
-    "wealth-siddhi":   {"name": "Wealth Flow — Siddhi",   "amount": 1299900,"currency": "INR", "category": "wealth", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
+    "wealth-prarambh": {"name": "Wealth Flow — Prarambh", "amount": 0, "currency": "INR", "category": "wealth", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
+    "wealth-shakti":   {"name": "Wealth Flow — Shakti",   "amount": 0, "currency": "INR", "category": "wealth", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
+    "wealth-siddhi":   {"name": "Wealth Flow — Siddhi",   "amount": 0,"currency": "INR", "category": "wealth", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
     # Career Acceleration
-    "career-prarambh": {"name": "Career Acceleration — Prarambh", "amount": 499900, "currency": "INR", "category": "career", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
-    "career-shakti":   {"name": "Career Acceleration — Shakti",   "amount": 899900, "currency": "INR", "category": "career", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
-    "career-siddhi":   {"name": "Career Acceleration — Siddhi",   "amount": 1299900,"currency": "INR", "category": "career", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
+    "career-prarambh": {"name": "Career Acceleration — Prarambh", "amount": 0, "currency": "INR", "category": "career", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
+    "career-shakti":   {"name": "Career Acceleration — Shakti",   "amount": 0, "currency": "INR", "category": "career", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
+    "career-siddhi":   {"name": "Career Acceleration — Siddhi",   "amount": 0,"currency": "INR", "category": "career", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
     # Relationship Harmony
-    "relationship-prarambh": {"name": "Relationship Harmony — Prarambh", "amount": 499900, "currency": "INR", "category": "relationship", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
-    "relationship-shakti":   {"name": "Relationship Harmony — Shakti",   "amount": 899900, "currency": "INR", "category": "relationship", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
-    "relationship-siddhi":   {"name": "Relationship Harmony — Siddhi",   "amount": 1299900,"currency": "INR", "category": "relationship", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
+    "relationship-prarambh": {"name": "Relationship Harmony — Prarambh", "amount": 0, "currency": "INR", "category": "relationship", "tier": "prarambh", "plan_days": 30, "checkin_days": [15], "max_minutes": 10},
+    "relationship-shakti":   {"name": "Relationship Harmony — Shakti",   "amount": 0, "currency": "INR", "category": "relationship", "tier": "shakti",   "plan_days": 60, "checkin_days": [15, 45], "max_minutes": 15},
+    "relationship-siddhi":   {"name": "Relationship Harmony — Siddhi",   "amount": 0,"currency": "INR", "category": "relationship", "tier": "siddhi",   "plan_days": 90, "checkin_days": [15, 45, 75], "max_minutes": 20},
     # Individual Reports — one-off, no windows
-    "report-planetary":    {"name": "Planetary Report",              "amount": 159900, "currency": "INR", "category": "report", "tier": "planetary",    "plan_days": 0, "checkin_days": [], "max_minutes": 0},
-    "report-money":        {"name": "Money Nakshatra Report",        "amount": 249900, "currency": "INR", "category": "report", "tier": "money",        "plan_days": 0, "checkin_days": [], "max_minutes": 0},
-    "report-career":       {"name": "Career Nakshatra Report",       "amount": 209900, "currency": "INR", "category": "report", "tier": "career",       "plan_days": 0, "checkin_days": [], "max_minutes": 0},
-    "report-relationship": {"name": "Relationship Nakshatra Report", "amount": 249900, "currency": "INR", "category": "report", "tier": "relationship", "plan_days": 0, "checkin_days": [], "max_minutes": 0},
+    "report-planetary":    {"name": "Planetary Report",              "amount": 0, "currency": "INR", "category": "report", "tier": "planetary",    "plan_days": 0, "checkin_days": [], "max_minutes": 0},
+    "report-money":        {"name": "Money Nakshatra Report",        "amount": 0, "currency": "INR", "category": "report", "tier": "money",        "plan_days": 0, "checkin_days": [], "max_minutes": 0},
+    "report-career":       {"name": "Career Nakshatra Report",       "amount": 0, "currency": "INR", "category": "report", "tier": "career",       "plan_days": 0, "checkin_days": [], "max_minutes": 0},
+    "report-relationship": {"name": "Relationship Nakshatra Report", "amount": 0, "currency": "INR", "category": "report", "tier": "relationship", "plan_days": 0, "checkin_days": [], "max_minutes": 0},
 }
 
 

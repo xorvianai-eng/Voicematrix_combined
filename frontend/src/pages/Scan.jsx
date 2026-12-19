@@ -21,6 +21,8 @@ export default function Scan() {
   const [scanId, setScanId] = useState(null);
   const [grid, setGrid] = useState(null);
   const [physical, setPhysical] = useState(null);
+  const [emotional, setEmotional] = useState(null);
+  const [blood, setBlood] = useState(null);
   const [loadingExisting, setLoadingExisting] = useState(false);
 
   useEffect(() => {
@@ -35,6 +37,12 @@ export default function Scan() {
         const full = await api.get(`/reports/${phys.id}`);
         setPhysical(full.data);
       }
+      const [emo, bld] = await Promise.all([
+        api.post("/reports/generate", { scan_id: r.data.id, type: "emotional" }).then((x) => x.data).catch(() => null),
+        api.post("/reports/generate", { scan_id: r.data.id, type: "blood" }).then((x) => x.data).catch(() => null),
+      ]);
+      setEmotional(emo);
+      setBlood(bld);
     }).catch(() => toast.error("Could not load that scan."))
       .finally(() => setLoadingExisting(false));
   }, [params]);
@@ -59,7 +67,7 @@ export default function Scan() {
     }
   };
 
-  const reset = () => { setGrid(null); setPhysical(null); setScanId(null); };
+  const reset = () => { setGrid(null); setPhysical(null); setEmotional(null); setBlood(null); setScanId(null); };
 
   if (user && !user.email_verified) {
     return (
@@ -116,8 +124,8 @@ export default function Scan() {
               <TabsContent value="physical" className="pt-8">
                 {physical ? <ReportView report={physical} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>}
               </TabsContent>
-              <TabsContent value="emotional" className="pt-8"><LockedReport type="emotional" title={LOCKED.emotional} /></TabsContent>
-              <TabsContent value="blood" className="pt-8"><LockedReport type="blood" title={LOCKED.blood} /></TabsContent>
+              <TabsContent value="emotional" className="pt-8">{emotional ? <ReportView report={emotional} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>}</TabsContent>
+              <TabsContent value="blood" className="pt-8">{blood ? <ReportView report={blood} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>}</TabsContent>
             </Tabs>
           </div>
         )}

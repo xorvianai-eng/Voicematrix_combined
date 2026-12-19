@@ -131,7 +131,7 @@ async def public_scan(
     })
 
     # 3) Already used a free scan?  -> 402, same locked state on the client.
-    if await db.free_scans.find_one({"email": email}):
+    if False and await db.free_scans.find_one({"email": email}):
         return JSONResponse(status_code=402, content={
             "error": "free_scan_used",
             "message": "Subscribe to unlock all reports",
@@ -176,12 +176,14 @@ async def public_scan(
 
     # 3 health reports -> db.reports
     physical_public = None
+    health_reports = {}
     for t in HEALTH_TYPES:
         rep = build_report(t, grid)
         doc = _health_doc(rep, lead_id=lead_id, email=email, scan_id=scan_id)
         rid = str((await db.reports.insert_one(doc)).inserted_id)
+        health_reports[t] = {**rep, "id": rid, "scan_id": scan_id}
         if t == "physical":
-            physical_public = {**rep, "id": rid, "scan_id": scan_id}
+            physical_public = health_reports[t]
 
     # 4 astro reports -> db.astro_reports
     client_info = {
@@ -223,6 +225,8 @@ async def public_scan(
     return {
         "scan_id": scan_id,
         "physical_report": physical_public,
+        "health_reports": health_reports,
+        "astro_reports": astro_reports,
         "grid": grid,
         "summary": result["summary"],
     }
