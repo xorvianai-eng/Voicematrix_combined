@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 from db import db
 from auth import get_current_user
 from voice_analysis import analyze, UnusableRecording
-from report_tables import build_report
+from v3_adapter import build_v3_report
 from astro import _planet_hits, _octave4_hits
 from report_generator.full_planet import full_planet
 from report_generator.money_nakshatra import money_nakshatra
@@ -77,6 +77,8 @@ def _health_doc(rep: dict, *, lead_id: str, email: str, scan_id: str) -> dict:
         "findings": rep["findings"],
         "priority_areas": rep["priority_areas"],
         "disclaimer": rep["disclaimer"],
+        "v3": rep.get("v3"),
+        "v3": rep.get("v3"),
         "created_at": _now_iso(),
         "audio_id": None,
     }
@@ -169,7 +171,7 @@ async def public_scan(
     scan_doc = {
         "user_id": None, "lead_id": lead_id, "email": email, "source": "public_scan",
         "duration": result["duration"], "voiced_ratio": result["voiced_ratio"],
-        "grid": grid, "summary": result["summary"], "created_at": _now_iso(),
+        "grid": grid, "summary": result["summary"], "voice_profile": result.get("voice_profile"), "created_at": _now_iso(),
     }
     scan_id = str((await db.scans.insert_one(scan_doc)).inserted_id)
     await db.leads.update_one({"_id": ObjectId(lead_id)}, {"$set": {"scan_id": scan_id}})
@@ -178,7 +180,7 @@ async def public_scan(
     physical_public = None
     health_reports = {}
     for t in HEALTH_TYPES:
-        rep = build_report(t, grid)
+        rep = build_v3_report(t, grid, result.get("voice_profile"), {"gender": gender})
         doc = _health_doc(rep, lead_id=lead_id, email=email, scan_id=scan_id)
         rid = str((await db.reports.insert_one(doc)).inserted_id)
         health_reports[t] = {**rep, "id": rid, "scan_id": scan_id}
