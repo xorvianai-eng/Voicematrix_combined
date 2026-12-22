@@ -50,10 +50,10 @@ DISPLAY_OCTAVES = [4, 5, 6]
 SMG_LINE = {4: "O+0", 5: "O+1", 6: "O+2"}
 REPORT_SECTION = {4: "emotional", 5: "physical", 6: "blood"}
 
-SCORING_VERSION = 4
-PITCH_ENGINE = "stft-smg"
+SCORING_VERSION = 3
+PITCH_ENGINE = "pyin"
 FMIN = 100.0
-FMAX = 1975.53
+FMAX = 2000.0
 PITCH_SHIFT = 1  # testing: real octaves 3-5 map to display 4-6
 SR = 22050
 FRAME_LENGTH = 2048
@@ -61,7 +61,7 @@ HOP_LENGTH = 512
 FRAME_SEC = HOP_LENGTH / SR          # ~23.2 ms
 VOICED_PROB_MIN = 0.5
 MIN_SECONDS = 5.0
-MAX_ANALYSE_SECONDS = 30.0
+MAX_ANALYSE_SECONDS = 35.0
 
 WEAK_MAX_HITS = 9                    # 1-9 hits -> weak (absolute)
 HYPERACTIVE_FACTOR = 1.5             # > average x 1.5 -> hyperactive
@@ -134,70 +134,18 @@ def classify_octave(hits):
     return stats, [classify(int(n), stats) for n in hits]
 
 
-def _compute_stft(y, sr):
-    return np.abs(librosa.stft(y, n_fft=FRAME_LENGTH, hop_length=HOP_LENGTH))
-
-
-def _active_mask_from_stft(S, sr):
-    freqs = np.linspace(0.0, sr / 2.0, S.shape[0])
-    mask = (freqs >= 80.0) & (freqs <= 4000.0)
-    energy = S[mask, :].mean(axis=0) if np.any(mask) else S.mean(axis=0)
-    if energy.size == 0:
-        return np.zeros(S.shape[1], dtype=bool)
-    p15 = float(np.percentile(energy, 15))
-    med = float(np.median(energy))
-    thresh = max(p15 * 2.0, med * 0.2, 1e-9)
-    active = energy >= thresh
-    if active.sum() < 10:
-        active = energy >= float(np.percentile(energy, 25))
-    return active
-
-
-def _dominant_freqs(S, sr, active_mask):
-    freqs = np.linspace(0.0, sr / 2.0, S.shape[0])
-    valid = (freqs >= 80.0) & (freqs <= 2000.0)
-    sub = S[valid, :]
-    sub_freqs = freqs[valid]
-    dom_idx = np.argmax(sub, axis=0) if sub.size else np.zeros(S.shape[1], dtype=int)
-    dom_freqs = sub_freqs[dom_idx] if sub_freqs.size else np.zeros(S.shape[1], dtype=float)
-    dom_freqs = np.asarray(dom_freqs, dtype=float)
-    dom_freqs[~active_mask] = np.nan
-    return dom_freqs
-
-
-def _band_hits_per_octave(S, sr, active_mask):
-    counts = {o: [0] * 12 for o in REAL_TO_DISPLAY}
-    active_indices = np.where(active_mask)[0]
-    if active_indices.size == 0:
-        return counts, 0
-    freqs = np.linspace(0.0, sr / 2.0, S.shape[0])
-    df = (freqs[1] - freqs[0]) if len(freqs) > 1 else 1.0
-    for octave in REAL_TO_DISPLAY:
-        bands = np.zeros((12, active_indices.size), dtype=float)
-        for i in range(12):
-            midi = 12 * (octave + 1) + i
-            f0 = 440.0 * (2.0 ** ((midi - 69) / 12.0))
-            f_lo = f0 * (2.0 ** (-0.5 / 12.0))
-            f_hi = f0 * (2.0 ** (0.5 / 12.0))
-            k_lo = max(1, int(np.floor(f_lo / df)))
-            k_hi = min(S.shape[0] - 1, int(np.ceil(f_hi / df)))
-            if k_lo <= k_hi:
-                bands[i, :] = S[k_lo:k_hi + 1, :][:, active_indices].max(axis=0)
-        dom_notes = np.argmax(bands, axis=0)
-        max_band = bands.max(axis=0)
-        octave_active = max_band > 1e-10
-        for idx in dom_notes[octave_active]:
-            counts[octave][int(idx)] += 1
-    return counts, int(active_indices.size)
-
-
 def track_pitch(y, sr):
-    S = _compute_stft(y, sr)
-    active = _active_mask_from_stft(S, sr)
-    return _dominant_freqs(S, sr, active)
+    """pYIN fundamental per frame; NaN where unvoiced or below the voicing threshold."""
+    f0, _flag, prob = librosa.pyin(
+        y, fmin=FMIN, fmax=FMAX, sr=sr, frame_length=FRAME_LENGTH, hop_length=HOP_LENGTH)
+    freqs = np.array(f0, dtype=float)
+    if prob is not None:
+        freqs[np.asarray(prob) < VOICED_PROB_MIN] = np.nan
+    return freqs
 
 
 def count_hits(freqs):
+    """{scientific octave: [12 raw frame counts]} for octaves 4-6, plus voiced frame count."""
     counts = {o: [0] * 12 for o in REAL_TO_DISPLAY}
     voiced = 0
     for f in freqs:
@@ -211,11 +159,12 @@ def count_hits(freqs):
 
 
 def voice_profile(freqs) -> dict:
+    """Diagnostics only (never shown, never scored): where the detected pitch sat."""
     v = np.asarray([f for f in freqs if f is not None and not np.isnan(f)], dtype=float)
     if v.size == 0:
         return {"median_hz": None, "p10_hz": None, "p90_hz": None,
                 "octave_share": {str(d): 0.0 for d in DISPLAY_OCTAVES}, "below_c4_share": None}
-    sci = np.floor(69 + 12 * np.log2(v / 440.0) + 0.5).astype(int) // 12 - 1
+    sci = np.floor(69 + 12 * np.log2(v / 440.0) + 0.5).astype(int) // 12 - 1 + PITCH_SHIFT
     return {
         "median_hz": round(float(np.median(v)), 1),
         "p10_hz": round(float(np.percentile(v, 10)), 1),
@@ -226,6 +175,7 @@ def voice_profile(freqs) -> dict:
 
 
 def build_result(counts, duration, voiced_frames, frame_total, freqs=None) -> dict:
+    """Grid, per-octave statistics and summary from raw counts (pure; unit-testable)."""
     grid, octaves, summary = {}, {}, {}
     for sci, disp in REAL_TO_DISPLAY.items():
         raw = counts[sci]
@@ -262,7 +212,7 @@ def scoring_meta() -> dict:
         "fmin_hz": FMIN, "fmax_hz": FMAX, "sr": SR,
         "frame_length": FRAME_LENGTH, "hop_length": HOP_LENGTH,
         "frame_ms": round(FRAME_SEC * 1000, 2), "voiced_prob_min": VOICED_PROB_MIN,
-        "hit_unit": "spectral_frame_peak", "normalised_to_s": None, "max_analysed_s": MAX_ANALYSE_SECONDS,
+        "hit_unit": "frame", "normalised_to_s": None, "max_analysed_s": MAX_ANALYSE_SECONDS,
         "octaves": {str(d): SMG_LINE[d] for d in DISPLAY_OCTAVES},
         "rules": {
             "missing": "hits == 0",
@@ -281,25 +231,25 @@ def analyze(path: str) -> dict:
     y = y[: int(MAX_ANALYSE_SECONDS * sr)]
     duration = len(y) / sr if sr else 0.0
     if duration < MIN_SECONDS:
-        raise UnusableRecording("Recording too short. Please record at least 5 seconds speaking in your normal voice without pauses.")
+        raise UnusableRecording("Recording too short. Please record at least a few seconds of your 'aaah' glide.")
 
-    S = _compute_stft(y, sr)
-    active_mask = _active_mask_from_stft(S, sr)
-    active_count = int(active_mask.sum())
-    counts, voiced = _band_hits_per_octave(S, sr, active_mask)
-    dom_freqs = _dominant_freqs(S, sr, active_mask)
-    frame_total = int(S.shape[1]) or 1
+    freqs = track_pitch(y, sr)
+    counts, voiced = count_hits(freqs)
+    frame_total = len(freqs) or 1
     in_range = sum(sum(c) for c in counts.values())
 
-    if active_count < 15 or in_range < 45:
+    # Usability gate (unchanged thresholds, in pYIN frames): >=25 voiced frames,
+    # voiced ratio >=0.08, >=20 frames inside octaves 4-6.
+    if voiced < 25 or voiced / frame_total < 0.08 or in_range < 20:
         raise UnusableRecording(
-            "Recording unusable — we could not detect enough voice in your recording. "
-            "Please record again in a quiet space speaking in your normal voice without pauses for 30 seconds."
+            "Recording unusable ??? we could not detect a clear vocal tone "
+            "Please re-record in a quiet space with a slow 'aaah' glide up and back down, and try again."
         )
-    return build_result(counts, duration, voiced, frame_total, dom_freqs)
+    return build_result(counts, duration, voiced, frame_total, freqs)
 
 
 def warmup():
+    """Pre-compile pyin's JIT paths so the first real scan is not slow."""
     t = np.arange(SR) / SR
-    y = (0.2 * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
-    _compute_stft(y, SR)
+    librosa.pyin((0.3 * np.sin(2 * np.pi * 440 * t)).astype(np.float32), fmin=FMIN, fmax=FMAX, sr=SR,
+                 frame_length=FRAME_LENGTH, hop_length=HOP_LENGTH)

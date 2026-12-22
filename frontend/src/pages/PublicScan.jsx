@@ -182,7 +182,7 @@ export default function PublicScan() {
           <div className="text-center mb-10">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Free Voice Scan · No account needed</p>
             <h1 className="font-serif text-4xl sm:text-5xl tracking-tight mb-3">Try a free voice scan</h1>
-            <p className="text-muted-foreground max-w-md mx-auto">Tell us a little about you, then speak in your normal voice without pauses for 30 seconds. You'll get all 7 reports instantly.</p>
+            <p className="text-muted-foreground max-w-md mx-auto">Tell us a little about you, then record a 30-second vowel tone. You'll get all 7 reports instantly.</p>
           </div>
 
           <div className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-5">
@@ -250,7 +250,7 @@ export default function PublicScan() {
         <div className="max-w-2xl mx-auto text-center">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Step 2 · Record</p>
           <h1 className="font-serif text-4xl tracking-tight mb-3">Record your voice</h1>
-          <p className="text-muted-foreground mb-10 max-w-md mx-auto">Speak in your normal voice without pauses for 30 seconds. Minimum 5 seconds.</p>
+          <p className="text-muted-foreground mb-10 max-w-md mx-auto">Find a quiet space. Hold a steady vowel tone ("aaah") for up to 30 seconds. Minimum 5 seconds.</p>
           <VoiceRecorder onComplete={handleAudio} busy={busy} />
         </div>
       )}

@@ -140,7 +140,7 @@ export default function Scan() {
           <div className="max-w-2xl mx-auto text-center">
             <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-3">Voice Scan</p>
             <h1 className="font-serif text-4xl tracking-tight mb-3">Record your voice</h1>
-            <p className="text-muted-foreground mb-12 max-w-md mx-auto">Speak in your normal voice without pauses for 30 seconds. One scan generates all 7 reports.</p>
+            <p className="text-muted-foreground mb-12 max-w-md mx-auto">Find a quiet space. Hold a steady vowel tone for up to 30 seconds. One scan generates all 7 reports.</p>
             <VoiceRecorder onComplete={handleAudio} busy={busy} />
           </div>
         )}

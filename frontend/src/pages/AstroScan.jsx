@@ -77,7 +77,7 @@ export default function AstroScan() {
           <div className="max-w-2xl mx-auto text-center">
             <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-primary mb-3"><Sparkles size={14} strokeWidth={1.5} /> Nakshatra Mitra</span>
             <h1 className="font-serif text-4xl tracking-tight mb-3">One voice, four astro reports</h1>
-            <p className="text-muted-foreground mb-8 max-w-md mx-auto">Speak in your normal voice without pauses for 30 seconds. This single recording reveals your Planetary, Money, Career and Relationship frequencies — as live charts and downloadable PDFs.</p>
+            <p className="text-muted-foreground mb-8 max-w-md mx-auto">A single 30-second recording reveals your Planetary, Money, Career and Relationship frequencies — as live charts and downloadable PDFs.</p>
             <div className="flex items-center justify-center gap-4 mb-10 flex-wrap">
               {TABS.map((t) => (
                 <div key={t.key} className="flex items-center gap-2 text-xs text-muted-foreground">
