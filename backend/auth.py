@@ -149,7 +149,9 @@ async def register(input: RegisterInput, response: Response):
     await _create_verification(str(result.inserted_id), email, doc["name"])
     _set_cookies(response, create_access_token(str(result.inserted_id), email),
                  create_refresh_token(str(result.inserted_id)))
-    return _public_user(doc)
+    data = _public_user(doc)
+    data["access_token"] = create_access_token(str(result.inserted_id), email)
+    return data
 
 
 @router.post("/login")
@@ -164,7 +166,9 @@ async def login(input: LoginInput, request: Request, response: Response):
         raise HTTPException(status_code=401, detail="Invalid email or password.")
     _set_cookies(response, create_access_token(str(user["_id"]), email),
                  create_refresh_token(str(user["_id"])))
-    return _public_user(user)
+    data = _public_user(user)
+    data["access_token"] = create_access_token(str(user["_id"]), email)
+    return data
 
 
 @router.post("/logout")
