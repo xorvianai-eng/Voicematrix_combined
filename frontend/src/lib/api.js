@@ -5,18 +5,6 @@ const api = axios.create({
   withCredentials: true,
 });
 
-
-api.interceptors.request.use((config) => {
-  try {
-    const token = localStorage.getItem("vm_access_token");
-    if (token) {
-      config.headers = config.headers || {};
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-  } catch (e) {}
-  return config;
-});
-
 export function apiError(detail) {
   if (detail == null) return "Something went wrong. Please try again.";
   if (typeof detail === "string") return detail;
