@@ -6,15 +6,6 @@ import AppHeader from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
 import { Mic, Loader2, FileAudio, ArrowRight, Sparkles, CalendarHeart, ShoppingBag } from "lucide-react";
 
-const REPORTS = [
-  { n: 1, title: "Physical Health Mapping", desc: "Body-system frequency map across octave 5." },
-  { n: 2, title: "Emotional Frequency", desc: "Emotional resonance across octave 4." },
-  { n: 3, title: "Blood Biomarkers", desc: "Biomarker indicators across octave 6." },
-  { n: 4, title: "Planetary", desc: "Nine-planet vitality & karmic blueprint." },
-  { n: 5, title: "Money Nakshatra", desc: "Wealth & abundance frequency profile." },
-  { n: 6, title: "Career Nakshatra", desc: "Professional direction frequency profile." },
-  { n: 7, title: "Relationship Nakshatra", desc: "Connection & harmony frequency profile." },
-];
 export default function Dashboard() {
   const { user } = useAuth();
   const [scans, setScans] = useState(null);
@@ -32,52 +23,24 @@ export default function Dashboard() {
         <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Dashboard</p>
         <h1 className="font-serif text-4xl tracking-tight mb-8">Hello, {user?.name?.split(" ")[0]}</h1>
 
-                <section className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
-          <Link
-            to="/app/scan"
-            className="md:col-span-2 group rounded-2xl border border-border bg-card p-7 hover:border-primary/40 transition-colors flex flex-col justify-between"
-          >
-            <div>
-              <span className="grid place-items-center h-11 w-11 rounded-full bg-primary/15 text-primary mb-5">
-                <Mic strokeWidth={1.5} size={20} />
-              </span>
-              <h2 className="font-serif text-2xl mb-2">New voice scan</h2>
-              <p className="text-muted-foreground text-sm max-w-md">
-                Record a steady 30-second vowel tone. Your voice frequency profile will be generated instantly.
-              </p>
-            </div>
-            <span className="mt-6 inline-flex items-center gap-2 text-primary text-sm font-semibold">
-              Start scan <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" strokeWidth={1.5} />
-            </span>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          <Link to="/app/scan" className="md:col-span-2 group rounded-2xl border border-border bg-card p-8 hover:border-primary/40 transition-colors" data-testid="new-scan-card">
+            <span className="grid place-items-center h-12 w-12 rounded-full bg-primary/15 text-primary mb-5"><Mic strokeWidth={1.5} /></span>
+            <h2 className="font-serif text-2xl mb-2">Take a new voice scan</h2>
+            <p className="text-muted-foreground text-sm max-w-md mb-5">30 seconds of steady voice generates all 7 reports — Physical, Emotional, Blood, Planetary, Money, Career and Relationship.</p>
+            <span className="inline-flex items-center gap-2 text-primary text-sm font-semibold">Start scan <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" strokeWidth={1.5} /></span>
           </Link>
-          <div className="rounded-2xl border border-border bg-card p-7 flex flex-col justify-between gap-6">
+          <div className="rounded-2xl border border-border bg-card p-8 flex flex-col justify-between">
             <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-2">Account</p>
-              <p className="text-sm text-secondary-foreground mb-1 truncate">{user?.email}</p>
-              <p className="text-3xl font-serif text-primary mt-4">
-                {scans === null ? "—" : scans.length}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {scans?.length === 1 ? "saved scan" : "saved scans"}
-              </p>
+              <span className="grid place-items-center h-12 w-12 rounded-full bg-accent/20 text-accent-foreground mb-5"><Sparkles strokeWidth={1.5} /></span>
+              <h3 className="font-serif text-xl mb-2">All 7 reports included</h3>
+              <p className="text-muted-foreground text-sm">3 Health reports (Physical, Emotional, Blood) + 4 Astro reports (Planetary, Money, Career, Relationship) from one scan.</p>
             </div>
-            <div className="space-y-2">
-              <Link to="/app/purchases" className="block">
-                <Button variant="outline" className="w-full rounded-full border-border justify-center">
-                  <ShoppingBag size={15} strokeWidth={1.5} /> My purchases
-                </Button>
-              </Link>
-              {calendly && (
-                <a href={calendly} target="_blank" rel="noopener noreferrer" className="block">
-                  <Button variant="ghost" className="w-full rounded-full justify-center text-muted-foreground hover:text-primary">
-                    <CalendarHeart size={15} strokeWidth={1.5} /> Book a 1:1 session
-                  </Button>
-                </a>
-              )}
-            </div>
+            {calendly && <a href={calendly} target="_blank" rel="noopener noreferrer" className="mt-5"><Button variant="outline" className="w-full rounded-full border-border"><CalendarHeart size={16} strokeWidth={1.5} /> Book a 1:1 session</Button></a>}
           </div>
-        </section>
-<div className="flex items-center justify-between mb-5">
+        </div>
+
+        <div className="flex items-center justify-between mb-5">
           <h2 className="font-serif text-2xl">Your scan history</h2>
           <Link to="/app/purchases"><Button variant="outline" className="rounded-full border-border" data-testid="my-purchases-btn"><ShoppingBag size={16} strokeWidth={1.5} /> My purchases</Button></Link>
         </div>
