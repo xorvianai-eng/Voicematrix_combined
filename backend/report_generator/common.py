@@ -13,7 +13,7 @@ from pathlib import Path
 
 from voice_analysis import NOTE_NAMES, classify_octave
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "jvscan"
 NOTES = list(NOTE_NAMES)
 
 # A note that was never sung because the voice does not go that high.

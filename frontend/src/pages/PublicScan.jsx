@@ -4,7 +4,6 @@ import axios from "axios";
 import VoiceRecorder from "@/components/VoiceRecorder";
 import OctaveGrid from "@/components/OctaveGrid";
 import ReportView from "@/components/ReportView";
-import HealthReportV3 from "@/components/HealthReportV3";
 import AstroReportPlanetary from "@/components/AstroReportPlanetary";
 import AstroReportNakshatra from "@/components/AstroReportNakshatra";
 import { Panel, ScoreRing, Spectrum, NoteWheel } from "@/components/viz/ReportViz";
@@ -39,7 +38,6 @@ const STATUS_BADGE = {
 const STATUS_LABEL = { strong: "Strong", normal: "Balanced", weak: "Weak", missing: "Missing" };
 
 function PhysicalReport({ report, grid }) {
-  if (report?.v3) return <HealthReportV3 report={report} />;
   return (
     <div className="space-y-8" data-testid="public-physical-report">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
@@ -59,16 +57,16 @@ function PhysicalReport({ report, grid }) {
           <ScoreRing value={report.balance_score} label="balance" />
         </Panel>
         <Panel title="Frequency spectrum" className="lg:col-span-2">
-          <Spectrum data={report.findings.map((f) => ({ name: f.area || f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#D4AF37" />
+          <Spectrum data={report.findings.map((f) => ({ name: f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#D4AF37" />
         </Panel>
       </div>
       <Panel title="Note resonance wheel">
-        <NoteWheel data={report.findings.map((f) => ({ note: f.area || f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#E8C766" />
+        <NoteWheel data={report.findings.map((f) => ({ note: f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#E8C766" />
       </Panel>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {report.findings.map((f) => (
-          <div key={f.area || f.note} className="rounded-xl border border-border bg-card p-4 flex gap-3">
-            <span className="grid place-items-center h-9 w-9 shrink-0 rounded-lg bg-secondary text-primary font-semibold text-sm">{(f.area || "•").slice(0, 1)}</span>
+          <div key={f.note} className="rounded-xl border border-border bg-card p-4 flex gap-3">
+            <span className="grid place-items-center h-9 w-9 shrink-0 rounded-lg bg-secondary text-primary font-semibold text-sm">{f.note}</span>
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-sm font-semibold">{f.area}</span>
