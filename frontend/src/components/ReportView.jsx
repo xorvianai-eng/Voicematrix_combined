@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Volume2, Download, Loader2, Pause, CalendarHeart } from "lucide-react";
 import { Panel, ScoreRing, Spectrum, NoteWheel } from "@/components/viz/ReportViz";
+import HealthReportV3 from "@/components/HealthReportV3";
 
 const STATUS_VAL = { strong: 100, normal: 72, weak: 35, missing: 0 };
 
@@ -66,6 +67,8 @@ export default function ReportView({ report }) {
     }
   };
 
+  if (report?.v3) return <HealthReportV3 report={report} />;
+
   return (
     <div className="space-y-8" data-testid={`report-view-${report.type}`}>
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-6">
@@ -99,17 +102,17 @@ export default function ReportView({ report }) {
           <ScoreRing value={report.balance_score} label="balance" />
         </Panel>
         <Panel title="Frequency spectrum" className="lg:col-span-2">
-          <Spectrum data={report.findings.map((f) => ({ name: f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#22D3EE" />
+          <Spectrum data={report.findings.map((f) => ({ name: f.area || f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#22D3EE" />
         </Panel>
       </div>
       <Panel title="Note resonance wheel">
-        <NoteWheel data={report.findings.map((f) => ({ note: f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#8B5CF6" />
+        <NoteWheel data={report.findings.map((f) => ({ note: f.area || f.note, value: STATUS_VAL[f.status] ?? 0 }))} color="#8B5CF6" />
       </Panel>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {report.findings.map((f) => (
-          <div key={f.note} className="rounded-xl border border-border bg-card p-4 flex gap-3">
-            <span className="grid place-items-center h-9 w-9 shrink-0 rounded-lg bg-secondary text-primary font-semibold text-sm">{f.note}</span>
+          <div key={f.area || f.note} className="rounded-xl border border-border bg-card p-4 flex gap-3">
+            <span className="grid place-items-center h-9 w-9 shrink-0 rounded-lg bg-secondary text-primary font-semibold text-sm">{(f.area || "•").slice(0, 1)}</span>
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-sm font-semibold">{f.area}</span>

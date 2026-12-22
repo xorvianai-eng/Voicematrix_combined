@@ -13,7 +13,8 @@ from dotenv import load_dotenv
 from db import db, fs_bucket
 from auth import get_current_user, require_verified
 from voice_analysis import analyze, UnusableRecording
-from report_tables import REPORT_META, build_report, report_to_text
+from report_tables import REPORT_META, report_to_text
+from v3_adapter import build_v3_report
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.units import mm
@@ -36,8 +37,8 @@ async def _require_consent(user: dict):
         raise HTTPException(status_code=403, detail="Please accept the consent agreement first.")
 
 
-async def _generate_and_store_report(user_id: str, scan: dict, report_type: str) -> dict:
-    report = build_report(report_type, scan["grid"])
+async def _generate_and_store_report(user_id: str, scan: dict, report_type: str, client_info: dict = None) -> dict:
+    report = build_v3_report(report_type, scan.get("grid", {}), scan.get("voice_profile"), client_info)
     doc = {
         "user_id": user_id,
         "scan_id": str(scan["_id"]),
@@ -49,6 +50,7 @@ async def _generate_and_store_report(user_id: str, scan: dict, report_type: str)
         "findings": report["findings"],
         "priority_areas": report["priority_areas"],
         "disclaimer": report["disclaimer"],
+        "v3": report.get("v3"),
         "created_at": datetime.now(timezone.utc).isoformat(),
         "audio_id": None,
     }
@@ -83,6 +85,7 @@ async def create_scan(file: UploadFile = File(...), user: dict = Depends(require
 
     scan_doc = {
         "user_id": str(user["_id"]),
+        "voice_profile": result.get("voice_profile"),
         "duration": result["duration"],
         "voiced_ratio": result["voiced_ratio"],
         "grid": result["grid"],
@@ -92,7 +95,7 @@ async def create_scan(file: UploadFile = File(...), user: dict = Depends(require
     inserted = await db.scans.insert_one(scan_doc)
     scan_doc["_id"] = inserted.inserted_id
 
-    physical = await _generate_and_store_report(str(user["_id"]), scan_doc, "physical")
+    physical = await _generate_and_store_report(str(user["_id"]), scan_doc, "physical", {"gender": user.get("gender") or ""})
     return {
         "scan_id": str(inserted.inserted_id),
         "duration": result["duration"],
@@ -158,7 +161,7 @@ async def generate_report(payload: GenerateReportInput, user: dict = Depends(req
     if existing:
         existing["id"] = str(existing.pop("_id"))
         return existing
-    return await _generate_and_store_report(str(user["_id"]), scan, report_type)
+    return await _generate_and_store_report(str(user["_id"]), scan, report_type, {"gender": user.get("gender") or ""})
 
 
 @router.get("/reports/{report_id}")
@@ -244,11 +247,11 @@ async def report_pdf(report_id: str, user: dict = Depends(get_current_user)):
             Spacer(1, 12)]
     try:
         from astro_charts import gauge, spectrum
-        _val = {"strong": 100, "normal": 72, "weak": 35, "missing": 0}
+        _val = {"strong": 100, "normal": 72, "weak": 35, "missing": 0, "high": 100, "low": 50, "hyperactive": 80, "not_reached": 0, "supported": 100, "monitor": 50}
         g = gauge(report["balance_score"]); g.hAlign = "CENTER"
         flow.append(g); flow.append(Spacer(1, 6))
-        labels = [f["note"] for f in report["findings"]]
-        scores = [_val.get(f["status"], 0) for f in report["findings"]]
+        labels = [f.get("area", f.get("note", "")) for f in report["findings"]]
+        scores = [_val.get(f.get("status"), 0) for f in report["findings"]]
         flow.append(spectrum(labels, scores, "#22D3EE")); flow.append(Spacer(1, 12))
     except Exception:
         pass

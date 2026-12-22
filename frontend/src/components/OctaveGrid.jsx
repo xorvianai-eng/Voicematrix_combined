@@ -7,6 +7,24 @@ const OCTAVE_LABELS = {
   "6": { name: "Blood Biomarkers", tone: "Octave 6" },
 };
 
+const AREA_LABELS = {
+  "4": {
+    "C": "Security", "C#": "Creativity", "D": "Confidence", "D#": "Boundaries",
+    "E": "Self-worth", "F": "Compassion", "F#": "Expression", "G": "Communication",
+    "G#": "Intuition", "A": "Clarity", "A#": "Joy", "B": "Calm",
+  },
+  "5": {
+    "C": "Lower body", "C#": "Pelvic", "D": "Digestive", "D#": "Kidneys",
+    "E": "Liver", "F": "Heart", "F#": "Lungs", "G": "Thyroid",
+    "G#": "Upper back", "A": "Head", "A#": "Vitality", "B": "Nervous",
+  },
+  "6": {
+    "C": "Iron/O2", "C#": "Hydration", "D": "Blood sugar", "D#": "Kidneys",
+    "E": "Liver", "F": "Lipids", "F#": "Oxygen", "G": "Thyroid",
+    "G#": "Inflammation", "A": "Vitamins", "A#": "General", "B": "Immune",
+  },
+};
+
 const STATUS = {
   strong: { cls: "bg-primary text-primary-foreground border-primary", label: "Strong" },
   normal: { cls: "bg-accent/70 text-foreground border-accent", label: "Balanced" },
@@ -35,6 +53,7 @@ export default function OctaveGrid({ grid }) {
           <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5">
             {(grid[oct] || []).map((cell, i) => {
               const s = STATUS[cell.status] || STATUS.missing;
+              const label = AREA_LABELS[oct]?.[cell.note] || "Area";
               return (
                 <motion.div
                   key={cell.note}
@@ -43,9 +62,9 @@ export default function OctaveGrid({ grid }) {
                   transition={{ delay: i * 0.02 }}
                   className={`aspect-square rounded-md border flex flex-col items-center justify-center ${s.cls}`}
                   data-testid={`octave-${oct}-note-${cell.note}`}
-                  title={`${cell.note}${oct} · ${s.label} · ${cell.hits} hits`}
+                  title={`${label} · ${s.label} · ${cell.hits} hits`}
                 >
-                  <span className="text-xs font-semibold">{cell.note}</span>
+                  <span className="text-[8px] font-semibold leading-tight text-center px-0.5">{label}</span>
                   <span className="text-[9px] opacity-70">{cell.hits}</span>
                 </motion.div>
               );
