@@ -1,16 +1,18 @@
-import {
-  Panel, ScoreRing, StatusDonut, StrengthBars, CategoryRadar, StatusPill,
-} from "@/components/viz/ReportViz";
+﻿import { ScoreRing, StatusDonut, StrengthBars, CategoryRadar } from "@/components/viz/ReportViz";
 
-const LABELS = {
-  hyperactive: "Over-engaged",
-  high: "Strong",
-  normal: "Balanced",
-  low: "Monitor",
-  weak: "Needs support",
-  missing: "Not detected",
-  not_reached: "Not reached",
+/* ---------- Metadata ---------- */
+
+const STATUS_META = {
+  hyperactive: { label: "Over-engaged",     desc: "Active symphony",    cls: "border-rose-500/40 bg-rose-500/10 text-rose-500" },
+  high:        { label: "Strong",           desc: "Strong presence",    cls: "border-orange-500/40 bg-orange-500/10 text-orange-500" },
+  normal:      { label: "Balanced",         desc: "Balanced flow",      cls: "border-emerald-500/40 bg-emerald-500/10 text-emerald-600" },
+  low:         { label: "Monitor",          desc: "Gentle monitoring",  cls: "border-amber-500/40 bg-amber-500/10 text-amber-600" },
+  weak:        { label: "Gentle attention", desc: "Soft awareness",     cls: "border-slate-500/40 bg-slate-500/10 text-slate-500" },
+  missing:     { label: "Not detected",     desc: "Gentle nurturing",   cls: "border-slate-700/40 bg-slate-700/10 text-slate-500" },
+  not_reached: { label: "Not reached",      desc: "Out of vocal range", cls: "border-border bg-secondary text-muted-foreground" },
 };
+
+const ORDER = ["hyperactive", "high", "normal", "low", "weak", "missing", "not_reached"];
 
 const EMOTIONAL_DOMAINS = {
   C: "Security & stability",
@@ -28,86 +30,229 @@ const EMOTIONAL_DOMAINS = {
 };
 const domain = (note) => EMOTIONAL_DOMAINS[note] || note;
 
-function StatusChips({ counts }) {
+/* ---------- Atoms ---------- */
+
+function Eyebrow({ children }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {Object.entries(LABELS).map(([key, label]) => {
-        const v = counts?.[key];
-        if (!v) return null;
-        return (
-          <span key={key} className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground">
-            {label}: {v}
-          </span>
-        );
-      })}
-    </div>
+    <p className="text-[10px] uppercase tracking-[0.22em] font-semibold text-muted-foreground">
+      {children}
+    </p>
+  );
+}
+
+function StatusBadge({ status }) {
+  const meta = STATUS_META[status] || STATUS_META.normal;
+  return (
+    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${meta.cls}`}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
+      {meta.label}
+    </span>
   );
 }
 
 function ScoreBadge({ score }) {
   if (!score) return null;
   return (
-    <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+    <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary tabular-nums">
       {score}
     </span>
   );
 }
 
+function ChipRow({ items }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-2">
+      {items.map((t, i) => (
+        <span key={i} className="rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs text-secondary-foreground">
+          {t}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Interpretation({ text, recommendation }) {
+  if (!text && !recommendation) return null;
+  return (
+    <div className="space-y-3 border-t border-border pt-4">
+      {text && (
+        <p className="font-serif italic text-base text-foreground/90 leading-relaxed border-l-2 border-primary/40 pl-4">
+          {text}
+        </p>
+      )}
+      {recommendation && (
+        <div className="rounded-xl border border-border bg-secondary/40 p-4 space-y-1">
+          <Eyebrow>Recommendation</Eyebrow>
+          <p className="text-sm text-secondary-foreground leading-relaxed">{recommendation}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SubHeading({ children }) {
+  return <h3 className="font-serif text-lg tracking-tight mb-2">{children}</h3>;
+}
+
+function Section({ index, kicker, title, description, score, children }) {
+  return (
+    <section className="rounded-2xl border border-border bg-card p-6 sm:p-8 space-y-5">
+      <header className="space-y-2">
+        {kicker && <Eyebrow>{kicker}</Eyebrow>}
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-serif text-2xl sm:text-3xl tracking-tight leading-tight">
+            {index && <span className="text-muted-foreground/50 mr-2 font-normal tabular-nums">{String(index).padStart(2, "0")}</span>}
+            {title}
+          </h2>
+          {score && <ScoreBadge score={score} />}
+        </div>
+        {description && (
+          <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">{description}</p>
+        )}
+      </header>
+      {children}
+    </section>
+  );
+}
+
+function VibrationCards({ counts }) {
+  const keys = ORDER.filter((k) => k !== "not_reached" || (counts?.not_reached || 0) > 0);
+  const total = keys.reduce((s, k) => s + (counts?.[k] || 0), 0) || 1;
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+      {keys.map((k) => {
+        const n = counts?.[k] || 0;
+        const meta = STATUS_META[k];
+        const pct = Math.round((n / total) * 100);
+        return (
+          <div key={k} className="rounded-xl border border-border bg-background/40 p-4">
+            <Eyebrow>{meta.label}</Eyebrow>
+            <p className="mt-2 font-serif text-3xl tracking-tight tabular-nums">{n}</p>
+            <p className="text-xs text-muted-foreground">{pct}% · {meta.desc}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function StatGrid({ rows }) {
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {rows.map((s, i) => (
+        <div key={i} className="rounded-xl border border-border bg-background/40 p-4">
+          <Eyebrow>{s.label}</Eyebrow>
+          <p className="mt-2 font-serif text-3xl tracking-tight tabular-nums">{s.value}%</p>
+          <div className="mt-2 h-1.5 rounded-full bg-secondary overflow-hidden">
+            <div className="h-full bg-primary" style={{ width: `${s.value}%` }} />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ---------- Main ---------- */
+
 export default function HealthReportV3({ report }) {
   const v3 = report?.v3 || {};
   const counts = v3.status_counts || {};
   const type = report?.type || v3.section;
+  const octave = report?.octave || v3?.octave;
+  const vbsScore = v3?.overall?.vbs_score;
+  const balance = report?.balance_score ?? 0;
 
   return (
-    <div className="space-y-6" data-testid={`health-v3-${type}`}>
-      <div>
-        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground mb-2">Health Report</p>
-        <h2 className="font-serif text-3xl sm:text-4xl tracking-tight">{report.title}</h2>
-        <p className="mt-3 text-secondary-foreground leading-relaxed max-w-3xl">{report.summary}</p>
-      </div>
+    <article className="space-y-8" data-testid={`health-v3-${type}`}>
+      {/* Header */}
+      <header className="space-y-3">
+        <Eyebrow>Health Report · Octave {octave}</Eyebrow>
+        <h1 className="font-serif text-4xl sm:text-5xl tracking-tight leading-tight">
+          {report.title}
+        </h1>
+        <p className="text-base sm:text-lg text-secondary-foreground leading-relaxed max-w-3xl">
+          {report.summary}
+        </p>
+        <div className="flex flex-wrap gap-2 pt-1">
+          <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary tabular-nums">
+            Balance score · {balance} / 100
+          </span>
+          {vbsScore !== undefined && (
+            <span className="rounded-full border border-border bg-secondary px-3 py-1 text-xs text-secondary-foreground tabular-nums">
+              VBS composite · {vbsScore}%
+            </span>
+          )}
+        </div>
+      </header>
 
+      {/* Top gauge + vibration breakdown */}
       <div className="grid gap-4 md:grid-cols-3">
-        <Panel title="Overall balance" className="flex flex-col items-center justify-center gap-4">
-          <ScoreRing value={report.balance_score ?? 0} label="balance" />
+        <section className="rounded-2xl border border-border bg-card p-6 space-y-4 flex flex-col items-center justify-center">
+          <Eyebrow>Overall balance</Eyebrow>
+          <ScoreRing value={balance} label="balance" />
           <StatusDonut breakdown={counts} />
-        </Panel>
+        </section>
         <div className="md:col-span-2">
-          <Panel title="Status breakdown">
-            <StatusChips counts={counts} />
-            {v3.overall?.vbs_score !== undefined && (
-              <p className="mt-3 text-xs text-muted-foreground">VBS composite: {v3.overall.vbs_score}%</p>
-            )}
-          </Panel>
+          <Section kicker="Pattern overview" title="Understanding body vibrations">
+            <VibrationCards counts={counts} />
+          </Section>
         </div>
       </div>
 
+      {/* Method */}
+      <Section kicker="Method" title="How voice harmony works">
+        <p className="text-sm text-secondary-foreground leading-relaxed max-w-3xl">
+          Your voice carries subtle frequency patterns from across the body. A 30-second recording lets the engine
+          measure the vibration profile for each note and compare it with the balanced range.
+        </p>
+        <div className="grid sm:grid-cols-4 gap-3">
+          {["Record 30 seconds", "Measure vibrations", "Compare with the balanced range", "Create insights"].map((step, i) => (
+            <div key={i} className="rounded-xl border border-border bg-background/40 p-4">
+              <Eyebrow>Step {String(i + 1).padStart(2, "0")}</Eyebrow>
+              <p className="mt-1 text-sm text-secondary-foreground">{step}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* ---------- PHYSICAL ---------- */}
       {type === "physical" && (
         <>
-          <Panel title="Areas to support">
+          <Section
+            index={1}
+            kicker="Physical · Body areas"
+            title="Areas to support"
+            description="Body areas linked to notes below the balanced range — worth supporting and monitoring."
+            score={v3.areas_to_support?.by_note?.length ? `${v3.areas_to_support.by_note.length} notes` : undefined}
+          >
             {(v3.areas_to_support?.by_note || []).length === 0 ? (
               <p className="text-sm text-muted-foreground">{v3.areas_to_support?.interpretation || "No areas flagged."}</p>
             ) : (
               <div className="space-y-2">
                 {(v3.areas_to_support?.by_note || []).map((g, i) => (
-                  <div key={i} className="rounded-xl border border-border bg-background/40 p-3 flex justify-between gap-3">
+                  <div key={i} className="rounded-xl border border-border bg-background/40 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-sm font-medium">{(g.body_areas || []).join(", ") || g.label}</p>
-                      <p className="text-xs text-muted-foreground mt-1">{g.label}</p>
+                      <p className="text-sm font-medium">{(g.body_areas || []).join(", ") || "Body-area frequency"}</p>
                     </div>
-                    <StatusPill status={g.status} />
+                    <StatusBadge status={g.status} />
                   </div>
                 ))}
               </div>
             )}
-          </Panel>
+            {v3.areas_to_support?.interpretation && (
+              <Interpretation text={v3.areas_to_support.interpretation} />
+            )}
+          </Section>
 
-          <Panel title="Immunity support">
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-sm text-secondary-foreground">
-                {v3.immunity_support?.interpretation || "Immunity-linked notes were not reached by this vocal range."}
-              </p>
-              <ScoreBadge score={v3.immunity_support?.score} />
-            </div>
+          <Section
+            index={2}
+            kicker="Physical · Immunity"
+            title="Immunity support"
+            description="Immunity-linked notes — how many are balanced in this recording."
+            score={v3.immunity_support?.score}
+          >
+            <p className="text-sm text-secondary-foreground">{v3.immunity_support?.interpretation}</p>
             <StrengthBars
               rows={(v3.immunity_support?.areas || [])
                 .filter((it) => it.state !== "not_reached")
@@ -117,99 +262,153 @@ export default function HealthReportV3({ report }) {
                   status: it.state === "supported" ? "normal" : "low",
                 }))}
             />
-          </Panel>
+          </Section>
+
+          {v3.organ_risk && (
+            <Section
+              index={3}
+              kicker="Physical · Organ patterns"
+              title="Organ patterns"
+              score={v3.organ_risk?.score}
+            >
+              <p className="text-sm text-secondary-foreground">
+                {v3.organ_risk.present
+                  ? "Some organs show gentle variations — a signal to bring awareness to these areas."
+                  : "All organs are showing balanced patterns."}
+              </p>
+              {(v3.organ_risk?.organs_at_risk || []).length > 0 && (
+                <ChipRow items={v3.organ_risk.organs_at_risk} />
+              )}
+            </Section>
+          )}
 
           {v3.pattern_progression && (
-            <Panel title="Pattern progression">
-              <div className="flex items-center justify-between mb-2">
+            <Section
+              index={4}
+              kicker="Physical · Pattern progression"
+              title="Pattern progression"
+              score={v3.pattern_progression?.score}
+            >
+              <div className="flex flex-col gap-3">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Layer</p>
-                  <p className="text-2xl font-serif">
+                  <Eyebrow>Layer</Eyebrow>
+                  <p className="font-serif text-3xl tracking-tight">
                     {v3.pattern_progression.level === 0 ? "Baseline" : `Layer ${v3.pattern_progression.level}`}
                   </p>
                 </div>
-                <ScoreBadge score={v3.pattern_progression.score} />
+                <Interpretation
+                  text={v3.pattern_progression.interpretation}
+                  recommendation={v3.pattern_progression.recommendation}
+                />
               </div>
-              <p className="text-sm text-secondary-foreground">{v3.pattern_progression.interpretation}</p>
-              {v3.pattern_progression.recommendation && (
-                <p className="text-xs text-muted-foreground border-t border-border pt-3 mt-3">
-                  {v3.pattern_progression.recommendation}
-                </p>
-              )}
-            </Panel>
+            </Section>
           )}
 
           {v3.dna_health && (
-            <Panel title="Deep structural markers">
-              <div className="flex items-center justify-between mb-2">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Balance</p>
-                  <p className="text-3xl font-serif">{v3.dna_health.score}%</p>
-                </div>
-              </div>
+            <Section
+              index={5}
+              kicker="Physical · Deep markers"
+              title="Deep structural markers"
+              score={`${v3.dna_health.score}%`}
+            >
               <p className="text-sm text-secondary-foreground">{v3.dna_health.interpretation}</p>
-              {v3.dna_health.recommendation && (
-                <p className="text-xs text-muted-foreground border-t border-border pt-3 mt-3">
-                  {v3.dna_health.recommendation}
-                </p>
-              )}
-            </Panel>
+              <Interpretation recommendation={v3.dna_health.recommendation} />
+            </Section>
           )}
+
+          <Section kicker="Summary" title="Overall physical harmony" score={vbsScore !== undefined ? `${vbsScore}%` : undefined}>
+            <StatGrid
+              rows={[
+                { label: "Immunity", value: v3.immunity_support?.percent ?? 0 },
+                { label: "Organ patterns", value: v3.organ_risk?.percent ?? 0 },
+                { label: "Pattern progression", value: v3.pattern_progression?.percent ?? 0 },
+                { label: "Deep structural markers", value: v3.dna_health?.score ?? 0 },
+              ]}
+            />
+            <Interpretation
+              text={v3.overall?.interpretation}
+              recommendation={v3.overall?.recommendation}
+            />
+          </Section>
         </>
       )}
 
+      {/* ---------- EMOTIONAL ---------- */}
       {type === "emotional" && (
         <>
-          <Panel title="Positive traits">
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-sm text-secondary-foreground">{v3.positive_traits?.interpretation}</p>
-              <ScoreBadge score={v3.positive_traits?.score} />
+          {v3.recording_too_low && (
+            <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-700">
+              This vocal range did not reach the octave required for this section — record a little higher and try again.
             </div>
-            {(v3.positive_traits?.traits || []).length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {(v3.positive_traits?.traits || []).map((t, i) => (
-                  <span key={i} className="rounded-full border border-border bg-secondary px-3 py-1 text-xs">{t}</span>
-                ))}
-              </div>
-            )}
-          </Panel>
+          )}
 
-          <Panel title="Patterns to work on">
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-sm text-secondary-foreground">{v3.patterns_to_work_on?.interpretation}</p>
-              <ScoreBadge score={v3.patterns_to_work_on?.score} />
-            </div>
-            {(v3.patterns_to_work_on?.by_note || []).length > 0 && (
-              <div className="space-y-2">
+          <Section
+            index={1}
+            kicker="Emotional · Strengths"
+            title="Positive traits"
+            description="Qualities that reflect balanced notes — your emotional foundation."
+            score={v3.positive_traits?.score}
+          >
+            {(v3.positive_traits?.traits || []).length > 0 ? (
+              <ChipRow items={v3.positive_traits.traits} />
+            ) : (
+              <p className="text-sm text-muted-foreground">No positive traits detected in this recording.</p>
+            )}
+            <Interpretation
+              text={v3.positive_traits?.interpretation}
+              recommendation={v3.positive_traits?.recommendation}
+            />
+          </Section>
+
+          <Section
+            index={2}
+            kicker="Emotional · Patterns"
+            title="Subconscious awareness patterns"
+            description="Subtle themes associated with notes below the balanced range — worth gentle attention."
+            score={v3.patterns_to_work_on?.score}
+          >
+            {(v3.patterns_to_work_on?.by_note || []).length === 0 ? (
+              <p className="text-sm text-muted-foreground">{v3.patterns_to_work_on?.interpretation || "No patterns flagged."}</p>
+            ) : (
+              <div className="space-y-3">
                 {(v3.patterns_to_work_on?.by_note || []).map((g, i) => (
-                  <div key={i} className="rounded-xl border border-border bg-background/40 p-3">
-                    <div className="flex justify-between mb-1">
-                      <span className="text-sm font-medium">{domain(g.note)}</span>
-                      <StatusPill status={g.status} />
+                  <div key={i} className="rounded-xl border border-border bg-background/40 p-4 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-sm font-medium">{domain(g.note)}</p>
+                      <StatusBadge status={g.status} />
                     </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{(g.patterns || []).join(", ")}</p>
+                    <ChipRow items={g.patterns || []} />
                   </div>
                 ))}
               </div>
             )}
-          </Panel>
+            <Interpretation
+              text={v3.patterns_to_work_on?.interpretation}
+              recommendation={v3.patterns_to_work_on?.recommendation}
+            />
+          </Section>
 
-          <Panel title="Coping Up">
-            <p className="text-sm text-secondary-foreground leading-relaxed mb-3">
-              {v3.coping?.how_it_works || v3.coping?.interpretation}
-            </p>
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <StatusPill status={v3.coping?.active ? "normal" : "weak"} />
-                <span className="text-xs text-muted-foreground">{v3.coping?.label}</span>
-              </div>
-              <ScoreBadge score={v3.coping?.score} />
+          <Section
+            index={3}
+            kicker="Emotional · Natural balance flow"
+            title="Natural balance flow"
+            description="Your mind-body system maintains balance through a compensatory mechanism — how conscious and subconscious energies interact."
+            score={v3.coping?.score}
+          >
+            <p className="text-sm text-secondary-foreground leading-relaxed">{v3.coping?.how_it_works}</p>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <StatusBadge status={v3.coping?.active ? "normal" : "weak"} />
+              <span className="text-xs text-muted-foreground">
+                {v3.coping?.active ? "Active compensation" : "Not active"}
+              </span>
             </div>
+
             {(v3.coping?.pairs || []).filter((p) => p.state === "active").length > 0 && (
-              <div className="space-y-2 mb-4">
-                <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Active compensation pairs</p>
+              <div className="space-y-2">
+                <SubHeading>Active compensation pairs</SubHeading>
                 {(v3.coping?.pairs || []).filter((p) => p.state === "active").map((p, i) => (
-                  <div key={i} className="rounded-xl border border-primary/25 bg-primary/5 p-3 text-sm">
+                  <div key={i} className="rounded-xl border border-primary/25 bg-primary/5 p-4 text-sm">
                     <span className="font-medium">{domain(p.primary)}</span>
                     <span className="text-muted-foreground"> ({p.primary_label || "Over-engaged"}) is compensating for </span>
                     <span className="font-medium">{domain(p.balancing)}</span>
@@ -218,35 +417,39 @@ export default function HealthReportV3({ report }) {
                 ))}
               </div>
             )}
+
             {(v3.coping?.over_engaged_by_note || []).length > 0 && (
               <div className="space-y-2">
-                <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Over-engaged expressions</p>
+                <SubHeading>Over-engaged expressions</SubHeading>
                 {(v3.coping?.over_engaged_by_note || []).map((g, i) => (
-                  <div key={i} className="rounded-xl border border-border bg-background/40 p-3">
-                    <p className="text-sm font-medium mb-2">{domain(g.note)}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {(g.patterns || []).map((p, j) => (
-                        <span key={j} className="rounded-full border border-border bg-secondary px-3 py-1 text-xs">{p}</span>
-                      ))}
-                    </div>
+                  <div key={i} className="rounded-xl border border-border bg-background/40 p-4 space-y-2">
+                    <p className="text-sm font-medium">{domain(g.note)}</p>
+                    <ChipRow items={g.patterns || []} />
                   </div>
                 ))}
               </div>
             )}
-            {v3.coping?.recommendation && (
-              <p className="text-xs text-muted-foreground border-t border-border pt-3 mt-4">
-                Recommendation: {v3.coping.recommendation}
-              </p>
-            )}
-          </Panel>
 
-          <Panel title="Chakras">
-            <div className="flex items-center justify-between mb-3">
-              <p className="text-sm text-secondary-foreground">
-                {v3.chakras?.balanced}/{v3.chakras?.total} chakras balanced
-              </p>
-              <ScoreBadge score={v3.chakras?.score} />
-            </div>
+            {(v3.coping?.over_engaged_by_note || []).length === 0 && (v3.coping?.over_engaged_patterns || []).length > 0 && (
+              <ChipRow items={v3.coping.over_engaged_patterns} />
+            )}
+
+            <Interpretation
+              text={v3.coping?.interpretation}
+              recommendation={v3.coping?.recommendation}
+            />
+          </Section>
+
+          <Section
+            index={4}
+            kicker="Emotional · Energy centers"
+            title="Chakra balance"
+            description="Energy centres associated with the natural notes."
+            score={v3.chakras?.score}
+          >
+            <p className="text-sm text-secondary-foreground">
+              {v3.chakras?.balanced} of {v3.chakras?.total} chakras are balanced in this recording.
+            </p>
             <StrengthBars
               rows={(v3.chakras?.chakras || []).map((c) => ({
                 name: c.chakra,
@@ -254,40 +457,92 @@ export default function HealthReportV3({ report }) {
                 status: c.status,
               }))}
             />
-          </Panel>
+            {(v3.chakras?.recommendations || []).length > 0 && (
+              <div className="space-y-2">
+                <SubHeading>Chakra-specific notes</SubHeading>
+                <ul className="space-y-2 text-sm text-secondary-foreground">
+                  {(v3.chakras?.recommendations || []).map((r, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary/60 shrink-0" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </Section>
+
+          <Section kicker="Summary" title="Overall emotional harmony" score={vbsScore !== undefined ? `${vbsScore}%` : undefined}>
+            <StatGrid
+              rows={[
+                { label: "Positive traits", value: v3.positive_traits?.percent ?? 0 },
+                { label: "Subconscious patterns", value: v3.patterns_to_work_on?.percent ?? 0 },
+                { label: "Natural balance flow", value: v3.coping?.percent ?? 0 },
+                { label: "Chakras", value: v3.chakras?.percent ?? 0 },
+              ]}
+            />
+            {v3.overall?.primary_area && (
+              <p className="text-sm text-secondary-foreground">
+                Primary area for gentle attention:{" "}
+                <span className="font-medium text-foreground">{v3.overall.primary_area}</span>
+              </p>
+            )}
+            <Interpretation text={v3.overall?.interpretation} />
+          </Section>
         </>
       )}
 
+      {/* ---------- BLOOD ---------- */}
       {type === "blood" && (
         <>
           {(v3.categories || []).some((c) => c.percent !== null && c.percent !== undefined) && (
-            <Panel title="Category balance">
+            <Section
+              index={1}
+              kicker="Blood · Balance map"
+              title="Category balance"
+              description="Biomarker categories based on octave 6 frequencies."
+            >
               <CategoryRadar
                 data={(v3.categories || [])
                   .filter((c) => c.percent !== null && c.percent !== undefined)
                   .map((c) => ({ name: c.category, score: c.percent }))}
               />
-            </Panel>
+            </Section>
           )}
 
-          <Panel title="Biomarker categories">
+          <Section
+            index={2}
+            kicker="Blood · Categories"
+            title="Biomarker categories"
+            description="Supported / monitor markers per category."
+          >
             {(v3.categories || []).length === 0 ? (
               <p className="text-sm text-muted-foreground">No biomarker categories available.</p>
             ) : (
               <div className="space-y-3">
                 {(v3.categories || []).map((c, i) => (
-                  <div key={i} className="rounded-xl border border-border bg-background/40 p-4">
+                  <div key={i} className="rounded-xl border border-border bg-background/40 p-4 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-medium">{c.category}</span>
-                      <span className="text-xs text-muted-foreground">
-                        {c.percent === null || c.percent === undefined ? "Not reached" : `${c.percent}% supported`} · {c.supported}/{c.total}
+                      <p className="text-sm font-medium">{c.category}</p>
+                      <span className="text-xs text-muted-foreground tabular-nums">
+                        {c.percent === null || c.percent === undefined
+                          ? "Not reached"
+                          : `${c.percent}% supported`} · {c.supported}/{c.total}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs text-muted-foreground">{c.suggestion}</p>
+                    {c.percent !== null && c.percent !== undefined && (
+                      <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
+                        <div className="h-full bg-primary" style={{ width: `${c.percent}%` }} />
+                      </div>
+                    )}
+                    <p className="text-xs text-muted-foreground">{c.suggestion}</p>
                     {(c.markers_to_monitor || []).length > 0 && (
-                      <p className="mt-2 text-xs text-secondary-foreground">
-                        Monitor: {(c.markers_to_monitor || []).join(", ")}
-                      </p>
+                      <div>
+                        <Eyebrow>Monitor</Eyebrow>
+                        <div className="mt-1">
+                          <ChipRow items={c.markers_to_monitor} />
+                        </div>
+                      </div>
                     )}
                   </div>
                 ))}
@@ -296,13 +551,31 @@ export default function HealthReportV3({ report }) {
             {v3.not_reached?.all && (
               <p className="text-sm text-muted-foreground mt-3">Octave 6 was not reached by this vocal range.</p>
             )}
-          </Panel>
+          </Section>
         </>
       )}
 
+      {/* ---------- Supportive recommendations ---------- */}
+      <Section kicker="Next steps" title="Supportive recommendations">
+        <div className="grid sm:grid-cols-3 gap-3">
+          {[
+            { title: "Sound therapy", desc: "A short daily sound-therapy practice can support balance." },
+            { title: "Monthly voice check", desc: "Repeat the scan every 3–6 months to track progress." },
+            { title: "Book a session", desc: "Review findings with a qualified wellness practitioner." },
+          ].map((c, i) => (
+            <div key={i} className="rounded-xl border border-border bg-background/40 p-4 space-y-1">
+              <p className="text-sm font-medium">{c.title}</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">{c.desc}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
       {report.disclaimer && (
-        <p className="text-xs text-muted-foreground leading-relaxed border-t border-border pt-4">{report.disclaimer}</p>
+        <p className="text-xs text-muted-foreground leading-relaxed border-t border-border pt-4">
+          {report.disclaimer}
+        </p>
       )}
-    </div>
+    </article>
   );
 }
