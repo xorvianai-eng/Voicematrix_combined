@@ -52,9 +52,8 @@ REPORT_SECTION = {4: "emotional", 5: "physical", 6: "blood"}
 
 SCORING_VERSION = 3
 PITCH_ENGINE = "pyin"
-FMIN = 100.0
+FMIN = 250.0
 FMAX = 2000.0
-PITCH_SHIFT = 1  # testing: real octaves 3-5 map to display 4-6
 SR = 22050
 FRAME_LENGTH = 2048
 HOP_LENGTH = 512
@@ -92,7 +91,7 @@ def _load_audio(path: str):
 def _freq_to_note(freq: float):
     """Nearest equal-tempered note (A4 = 440 Hz) -> (name, scientific octave)."""
     midi = int(round(69 + 12 * math.log2(freq / 440.0)))
-    return NOTE_NAMES[midi % 12], midi // 12 - 1 + PITCH_SHIFT
+    return NOTE_NAMES[midi % 12], midi // 12 - 1
 
 
 def octave_stats(hits):
@@ -164,7 +163,7 @@ def voice_profile(freqs) -> dict:
     if v.size == 0:
         return {"median_hz": None, "p10_hz": None, "p90_hz": None,
                 "octave_share": {str(d): 0.0 for d in DISPLAY_OCTAVES}, "below_c4_share": None}
-    sci = np.floor(69 + 12 * np.log2(v / 440.0) + 0.5).astype(int) // 12 - 1 + PITCH_SHIFT
+    sci = np.floor(69 + 12 * np.log2(v / 440.0) + 0.5).astype(int) // 12 - 1
     return {
         "median_hz": round(float(np.median(v)), 1),
         "p10_hz": round(float(np.percentile(v, 10)), 1),
@@ -242,7 +241,7 @@ def analyze(path: str) -> dict:
     # voiced ratio >=0.08, >=20 frames inside octaves 4-6.
     if voiced < 25 or voiced / frame_total < 0.08 or in_range < 20:
         raise UnusableRecording(
-            "Recording unusable ??? we could not detect a clear vocal tone "
+            "Recording unusable ??? we could not detect a clear vocal tone between 250 Hz and 2000 Hz. "
             "Please re-record in a quiet space with a slow 'aaah' glide up and back down, and try again."
         )
     return build_result(counts, duration, voiced, frame_total, freqs)
