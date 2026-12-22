@@ -80,7 +80,10 @@ def generate_emotional_report(scan: dict, client_info: dict = None) -> dict:
         if n["status"] == "hyperactive" and hyper.get(n["note"]):
             over_groups.append({"note": n["note"], "patterns": hyper[n["note"]]})
             over += [p for p in hyper[n["note"]] if p not in over]
-    pair_rows = [{"primary": a, "balancing": b, "state": _pair_state(status[a], status[b])}
+    pair_rows = [{"primary": a, "balancing": b, "state": _pair_state(status[a], status[b]),
+                  "primary_status": status[a], "balancing_status": status[b],
+                  "primary_label": WELLNESS_LABEL[status[a]],
+                  "balancing_label": WELLNESS_LABEL[status[b]]}
                  for a, b in pairs]
     coping_active = any(p["state"] == "active" for p in pair_rows)
 
@@ -88,6 +91,12 @@ def generate_emotional_report(scan: dict, client_info: dict = None) -> dict:
     chakras = [{"chakra": c, "note": n, "status": status[n], "label": WELLNESS_LABEL[status[n]],
                 "percent": CHAKRA_PERCENT[status[n]]} for n, c in chakra_rows]
     balanced_chakras = sum(c["status"] in SUPPORTIVE for c in chakras)
+
+    positive_score = 1 if traits else 0
+    subconscious_score = 0 if pattern_groups else 1
+    coping_score = 1 if coping_active else 0
+    chakra_score = (balanced_chakras / len(chakras)) if chakras else 0
+    vbs_score = round(((positive_score + subconscious_score + coping_score + chakra_score) / 4) * 100, 1)
 
     balance = balance_percent(notes)
     if pattern_groups:
@@ -117,6 +126,8 @@ def generate_emotional_report(scan: dict, client_info: dict = None) -> dict:
         "positive_traits": {
             "traits": traits,
             "by_note": trait_groups,
+            "score": f"{positive_score}/1 ({positive_score*100}%)",
+            "percent": positive_score * 100,
             "interpretation": ("These balanced notes support a positive outlook." if traits
                                else "No notes were in the balanced range in this recording."),
             "recommendation": "Keep up what supports you; repeat the scan in 3-6 months.",
@@ -124,6 +135,8 @@ def generate_emotional_report(scan: dict, client_info: dict = None) -> dict:
         "patterns_to_work_on": {
             "patterns": patterns,
             "by_note": pattern_groups,
+            "score": f"{subconscious_score}/1 ({subconscious_score*100}%)",
+            "percent": subconscious_score * 100,
             "interpretation": ("Some notes are below the balanced range; these emotional themes are worth gentle attention."
                                if pattern_groups else "No notes below the balanced range."),
             "recommendation": ("Sound therapy and relaxation practices can support these areas."
@@ -132,6 +145,16 @@ def generate_emotional_report(scan: dict, client_info: dict = None) -> dict:
         "coping": {
             "active": coping_active,
             "label": "Active" if coping_active else "Not active",
+            "status": "Active" if coping_active else "Not active",
+            "score": f"{coping_score}/1 ({coping_score*100}%)",
+            "percent": coping_score * 100,
+            "how_it_works": (
+                "Coping Up is a compensatory protection mechanism. The 12 emotional frequencies "
+                "form six partner pairs. When one frequency is over-engaged (hyperactive) while "
+                "its partner is weak or not detected, the over-engaged frequency temporarily "
+                "compensates to help prevent deeper imbalance. Quiet, mindful practice can "
+                "support re-balancing the pair."
+            ),
             "over_engaged_patterns": over,
             "over_engaged_by_note": over_groups,
             "pairs": pair_rows,
@@ -144,10 +167,13 @@ def generate_emotional_report(scan: dict, client_info: dict = None) -> dict:
             "chakras": chakras,
             "balanced": balanced_chakras,
             "total": len(chakras),
+            "score": f"{balanced_chakras}/{len(chakras)} ({round(chakra_score*100) if chakras else 0}%)",
+            "percent": round(chakra_score * 100) if chakras else 0,
             "recommendations": chakra_recs,
         },
         "overall": {
             "balance_percent": balance,
+            "vbs_score": vbs_score,
             "primary_area": primary,
             "interpretation": ("A good foundation, with a few areas to support." if (balance or 0) >= 60
                                else "Several notes would benefit from support; gentle, regular practice helps."),

@@ -26,6 +26,11 @@ def generate_physical_report(scan: dict, client_info: dict = None) -> dict:
     status = {n["note"]: n["status"] for n in notes}
     reached = [n for n in notes if n["status"] != NOT_REACHED]
 
+    notes_4 = with_labels(octave_notes(scan, 4))
+    notes_6 = with_labels(apply_reach(octave_notes(scan, 6), 6, scan, client_info))
+    status_4 = {n["note"]: n["status"] for n in notes_4}
+    status_6 = {n["note"]: n["status"] for n in notes_6}
+
     # Areas to support: missing (reached), weak, low notes -> body areas, most attention first
     groups = [{"note": n["note"], "status": n["status"], "label": n["label"],
                "body_areas": areas.get(n["note"], [])} for n in attention_notes(notes)]
@@ -49,6 +54,33 @@ def generate_physical_report(scan: dict, client_info: dict = None) -> dict:
 
     not_reached = [n["note"] for n in notes if n["status"] == NOT_REACHED]
     balance = balance_percent(notes)
+
+    missing_4 = sum(1 for s in status_4.values() if s == "missing")
+    missing_5 = sum(1 for s in status.values() if s == "missing")
+    missing_6 = sum(1 for s in status_6.values() if s == "missing")
+    if missing_6 > 0:
+        progression_level, progression_score = 6, 0.0
+    elif missing_5 > 0:
+        progression_level, progression_score = 5, 0.5
+    elif missing_4 > 0:
+        progression_level, progression_score = 4, 1.0
+    else:
+        progression_level, progression_score = 0, 1.0
+
+    dna_score = round(((12 - missing_5) / 12) * 100, 1)
+    immunity_percent = round(100 * supported / len(evaluated)) if evaluated else 0
+    organ_risk_present = bool(groups)
+    organ_risk_score = 0 if organ_risk_present else 1
+
+    vbs_score = round(
+        (
+            (supported / len(evaluated) if evaluated else 0)
+            + organ_risk_score
+            + progression_score
+            + (dna_score / 100 if dna_score else 0)
+        ) / 4 * 100,
+        1
+    )
 
     if not reached:
         overall = "This vocal range did not reach octave 5, so physical indicators are not shown."
@@ -79,12 +111,46 @@ def generate_physical_report(scan: dict, client_info: dict = None) -> dict:
         "immunity_support": {
             "supported": supported,
             "evaluated": len(evaluated),
+            "score": f"{supported}/{len(evaluated)}",
+            "percent": immunity_percent,
             "areas": imm,
             "interpretation": (f"{supported} of {len(evaluated)} immunity-linked notes are supported."
                                if evaluated else "Immunity-linked notes were not reached by this vocal range."),
         },
+        "organ_risk": {
+            "present": organ_risk_present,
+            "score": f"{organ_risk_score}/1",
+            "percent": organ_risk_score * 100,
+            "organs_at_risk": area_list,
+        },
+        "pattern_progression": {
+            "level": progression_level,
+            "score": f"{progression_score:.1f}/1",
+            "percent": round(progression_score * 100),
+            "interpretation": (
+                "No deeper pattern indicator detected." if progression_level == 0
+                else f"Layer {progression_level}: deeper pattern indicators detected."
+            ),
+            "recommendation": (
+                "Maintain your current wellness practices." if progression_level == 0
+                else "Sound therapy and repeat scanning can support these areas."
+            ),
+        },
+        "dna_health": {
+            "score": dna_score,
+            "missing_count": missing_5,
+            "interpretation": (
+                "Deep structural markers are well-supported." if dna_score >= 75
+                else "Some deep structural markers are worth monitoring."
+            ),
+            "recommendation": (
+                "Maintain your current routine." if dna_score >= 75
+                else "Sound therapy and regular scanning can support these markers."
+            ),
+        },
         "overall": {
             "balance_percent": balance,
+            "vbs_score": vbs_score,
             "interpretation": overall,
             "recommendation": rec,
         },
