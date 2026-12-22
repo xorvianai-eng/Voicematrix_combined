@@ -23,12 +23,14 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     const { data } = await api.post("/auth/login", { email, password });
+    if (data?.access_token) localStorage.setItem("vm_access_token", data.access_token);
     setUser(data);
     return data;
   };
 
   const register = async (name, email, password) => {
     const { data } = await api.post("/auth/register", { name, email, password });
+    if (data?.access_token) localStorage.setItem("vm_access_token", data.access_token);
     setUser(data);
     return data;
   };
@@ -37,6 +39,7 @@ export function AuthProvider({ children }) {
     try {
       await api.post("/auth/logout");
     } catch {}
+    localStorage.removeItem("vm_access_token");
     setUser(false);
   };
 
