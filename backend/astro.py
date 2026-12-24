@@ -13,6 +13,14 @@ from report_generator.career_nakshatra import career_nakshatra
 from report_generator.relationship_nakshatra import relationship_nakshatra
 from report_generator.full_planet import full_planet
 from astro_pdf import build_report_pdf
+import sys
+from pathlib import Path
+_RG_DIR = str(Path(__file__).resolve().parent / "report_generator")
+if _RG_DIR not in sys.path:
+    sys.path.insert(0, _RG_DIR)
+import tempfile
+from report_generator.render_career_reportlab import render as render_career_pdf
+from report_generator.render_career_charts import make_career_charts
 
 router = APIRouter(tags=["astro"])
 
@@ -118,8 +126,27 @@ async def astro_pdf(scan_id: str, report_type: str, user: dict = Depends(get_cur
         {"scan_id": scan_id, "user_id": str(user["_id"]), "type": report_type})
     if not doc:
         raise HTTPException(status_code=404, detail="Astro report not found")
+
     buf = io.BytesIO()
-    build_report_pdf(buf, report_type, doc["report"], doc.get("client_info", {}))
+
+    if report_type == "career":
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            report = dict(doc["report"])
+            report.setdefault("cover_page", {})
+            ci = doc.get("client_info", {}) or {}
+            report["cover_page"].setdefault("client_name", ci.get("client_name", "Client"))
+            report["cover_page"].setdefault("scan_date", ci.get("scan_date", ""))
+            report["cover_page"].setdefault("report_id", ci.get("report_id", str(scan_id)[-8:].upper()))
+            report["cover_page"].setdefault("title", "CAREER NAKSHATRA FREQUENCY ANALYSIS")
+            report["cover_page"].setdefault("subtitle", "Your Professional Destiny Blueprint")
+            charts = make_career_charts(report, tmp_path)
+            out = tmp_path / "career.pdf"
+            render_career_pdf(report, charts, out)
+            buf.write(out.read_bytes())
+    else:
+        build_report_pdf(buf, report_type, doc["report"], doc.get("client_info", {}))
+
     buf.seek(0)
     return StreamingResponse(buf, media_type="application/pdf", headers={
         "Content-Disposition": f'attachment; filename="voicematrix-{report_type}-report.pdf"'})
