@@ -178,7 +178,7 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
       </div>
       )}
       {type === "career" && (
-        <div className="career-shell">
+        <div className="career-shell career-app">
           <CareerSections report={{ ...report, detailed_analysis: report.detailed_analysis || report.section7_detailed_analysis || [] }} />
         </div>
       )}
