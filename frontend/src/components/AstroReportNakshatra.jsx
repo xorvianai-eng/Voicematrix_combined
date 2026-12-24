@@ -8,6 +8,8 @@ import {
   Panel, ScoreRing, Spectrum, NoteWheel, CategoryRadar, StatusDonut, StrengthBars, StatusPill, vizColor,
 } from "@/components/viz/ReportViz";
 import RemedyCrossSell from "@/components/RemedyCrossSell";
+import { CareerSections } from "@/components/career/CareerSections";
+import "@/career.css";
 
 const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
@@ -103,7 +105,7 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
         </table>
       </Panel>
 
-      {concern.priority_list?.length > 0 && (
+      {type !== "career" && concern.priority_list?.length > 0 && (
         <Panel title="Areas of concern">
           <div className="grid md:grid-cols-2 gap-3">
             {concern.priority_list.map((a) => (
@@ -120,7 +122,7 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
         </Panel>
       )}
 
-      {reco && reco.primary?.category && (
+      {type !== "career" && reco && reco.primary?.category && (
         <Panel title="Recommended career paths" className="border-cyan-400/20 bg-gradient-to-br from-cyan-400/[0.06] to-[#0C1017]" testid="career-recommendations">
           <div className="grid md:grid-cols-2 gap-6">
             <div>
@@ -132,7 +134,7 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
             </div>
             <div>
               <p className="text-sm text-slate-400 mb-2">Top career matches</p>
-              <StrengthBars rows={(reco.top_5_careers || []).map((c) => ({ name: c.title, score: c.match }))} />
+              <StrengthBars rows={(reco.top_5_careers || []).map((c) => ({ name: c.title || c.career || "", score: c.match ?? c.category_score ?? 0 }))} />
             </div>
           </div>
           {(dosDonts?.dos?.length > 0 || dosDonts?.donts?.length > 0) && (
@@ -150,6 +152,7 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
         </Panel>
       )}
 
+      {type !== "career" && (
       <div>
         <h3 className="text-xl mb-4 text-slate-50" style={{ fontFamily: "Outfit, sans-serif" }}>Detailed analysis</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -173,6 +176,12 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
           ))}
         </div>
       </div>
+      )}
+      {type === "career" && (
+        <div className="career-shell">
+          <CareerSections report={{ ...report, detailed_analysis: report.detailed_analysis || report.section7_detailed_analysis || [] }} />
+        </div>
+      )}
     </div>
   );
 }
