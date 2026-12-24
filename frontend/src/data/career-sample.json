@@ -1,0 +1,1886 @@
+{
+  "cover_page": {
+    "title": "CAREER NAKSHATRA FREQUENCY ANALYSIS",
+    "subtitle": "Your Professional Destiny Blueprint",
+    "brand": "NAKSHATRA MITRA™",
+    "client_name": "Demo Client",
+    "age_gender": "Sample preview",
+    "email": "demo@example.com",
+    "phone": "Not provided",
+    "scan_date": "2026-12-24 12:58",
+    "report_id": "VMCAREERPREVIEW01",
+    "confidential_note": "CONFIDENTIAL -- This report analyses your vocal frequencies against the 12 Career Nakshatras to reveal your professional destiny blueprint."
+  },
+  "table_of_contents": {
+    "groups": [
+      {
+        "label": "Sections 1-5",
+        "items": [
+          {
+            "num": "Cover",
+            "title": "Cover Page"
+          },
+          {
+            "num": "TOC",
+            "title": "Table of Contents"
+          },
+          {
+            "num": 1,
+            "title": "Introduction"
+          },
+          {
+            "num": 2,
+            "title": "Five Career Categories"
+          },
+          {
+            "num": 3,
+            "title": "Career Nakshatra States"
+          }
+        ]
+      },
+      {
+        "label": "Sections 6-10",
+        "items": [
+          {
+            "num": 4,
+            "title": "Your Career Nakshatra Frequency Analysis"
+          },
+          {
+            "num": 5,
+            "title": "Career Category Analysis"
+          },
+          {
+            "num": 6,
+            "title": "Areas of Concern"
+          },
+          {
+            "num": 7,
+            "title": "Career Superpowers"
+          },
+          {
+            "num": 8,
+            "title": "Golden Rules"
+          }
+        ]
+      },
+      {
+        "label": "Sections 11-15",
+        "items": [
+          {
+            "num": 9,
+            "title": "Career Recommendations"
+          },
+          {
+            "num": 10,
+            "title": "Dos and Don'ts"
+          },
+          {
+            "num": 11,
+            "title": "Root Cause Analysis"
+          },
+          {
+            "num": 12,
+            "title": "Activation Protocol"
+          },
+          {
+            "num": 13,
+            "title": "Daily Practices"
+          }
+        ]
+      },
+      {
+        "label": "Sections 16-19",
+        "items": [
+          {
+            "num": 14,
+            "title": "Transformation Timeline"
+          },
+          {
+            "num": 15,
+            "title": "Success Indicators"
+          },
+          {
+            "num": 16,
+            "title": "Conclusion"
+          },
+          {
+            "num": 17,
+            "title": "Appendix"
+          }
+        ]
+      }
+    ],
+    "total_pages": 17
+  },
+  "report_title": "CAREER NAKSHATRA FREQUENCY ANALYSIS",
+  "subtitle": "Your Professional Destiny Blueprint",
+  "section1_introduction": {
+    "what_are_career_nakshatras": "Career Nakshatras are specific lunar mansions with potent energy for professional success, leadership, and fulfillment.",
+    "voice_as_instrument": "Your voice reveals the activation levels of each Career Nakshatra.",
+    "five_categories_table": [
+      {
+        "category": "PIONEER & INNOVATOR",
+        "core_energy": "Speed, Initiative, New Beginnings",
+        "nakshatras": "Ashwini"
+      },
+      {
+        "category": "CREATOR & BUILDER",
+        "core_energy": "Creation, Nurturing, Tangible Value",
+        "nakshatras": "Bharani, Rohini, Pushya"
+      },
+      {
+        "category": "LEADER & STRATEGIST",
+        "core_energy": "Authority, Strategy, Legacy",
+        "nakshatras": "Krittika, Magha, Uttara Phalguni, Ashlesha"
+      },
+      {
+        "category": "COMMUNICATOR & HEALER",
+        "core_energy": "Communication, Listening, Healing",
+        "nakshatras": "Shravana, Uttara Bhadrapada, Revati"
+      },
+      {
+        "category": "ACHIEVER & CELEBRITY",
+        "core_energy": "Fame, Achievement, Recognition",
+        "nakshatras": "Dhanishta"
+      }
+    ],
+    "five_categories": [
+      {
+        "name": "PIONEER & INNOVATOR",
+        "core_energy": "Speed, Initiative, New Beginnings",
+        "nakshatras": [
+          "Ashwini"
+        ],
+        "best_for": "Startups, Innovation, First-mover roles",
+        "description": "You are a natural initiator. You thrive on being first, moving quickly, and breaking new ground."
+      },
+      {
+        "name": "CREATOR & BUILDER",
+        "core_energy": "Creation, Nurturing, Tangible Value",
+        "nakshatras": [
+          "Bharani",
+          "Rohini",
+          "Pushya"
+        ],
+        "best_for": "Arts, Real Estate, Education, Finance",
+        "description": "You bring ideas into physical form. You excel at building, nurturing, and creating lasting value."
+      },
+      {
+        "name": "LEADER & STRATEGIST",
+        "core_energy": "Authority, Strategy, Legacy",
+        "nakshatras": [
+          "Krittika",
+          "Magha",
+          "Uttara Phalguni",
+          "Ashlesha"
+        ],
+        "best_for": "Leadership, Management, Consulting, Research",
+        "description": "You are wired for leadership. You see the big picture, plan strategically, and build legacies."
+      },
+      {
+        "name": "COMMUNICATOR & HEALER",
+        "core_energy": "Communication, Listening, Healing",
+        "nakshatras": [
+          "Shravana",
+          "Revati",
+          "Uttara Bhadrapada"
+        ],
+        "best_for": "Media, Counseling, Healing Arts, Service",
+        "description": "You connect deeply with others. You listen, heal, and communicate with profound impact."
+      },
+      {
+        "name": "ACHIEVER & CELEBRITY",
+        "core_energy": "Fame, Achievement, Recognition",
+        "nakshatras": [
+          "Dhanishta",
+          "Uttara Ashadha"
+        ],
+        "best_for": "Entertainment, Sports, Public Figures",
+        "description": "You are meant to be seen. You thrive on recognition, achievement, and public success."
+      }
+    ],
+    "how_transforms": "Understanding your career frequencies transforms your professional life."
+  },
+  "section2_categories": [
+    {
+      "key": "PIONEER",
+      "name": "PIONEER & INNOVATOR",
+      "core_energy": "Speed, Initiative, New Beginnings",
+      "best_for": "Startups, Innovation, First-mover roles",
+      "narrative": "You are a natural initiator. You thrive on being first, moving quickly, and breaking new ground.",
+      "nakshatras": [
+        "Ashwini"
+      ]
+    },
+    {
+      "key": "CREATOR",
+      "name": "CREATOR & BUILDER",
+      "core_energy": "Creation, Nurturing, Tangible Value",
+      "best_for": "Arts, Real Estate, Education, Finance",
+      "narrative": "You bring ideas into physical form. You excel at building, nurturing, and creating lasting value.",
+      "nakshatras": [
+        "Bharani",
+        "Rohini",
+        "Pushya"
+      ]
+    },
+    {
+      "key": "LEADER",
+      "name": "LEADER & STRATEGIST",
+      "core_energy": "Authority, Strategy, Legacy",
+      "best_for": "Leadership, Management, Consulting, Research, Legal, Armed Forces, Government",
+      "narrative": "You are wired for leadership. You see the big picture, plan strategically, and build legacies.",
+      "nakshatras": [
+        "Krittika",
+        "Magha",
+        "Uttara Phalguni",
+        "Ashlesha"
+      ]
+    },
+    {
+      "key": "COMMUNICATOR",
+      "name": "COMMUNICATOR & HEALER",
+      "core_energy": "Communication, Listening, Healing",
+      "best_for": "Media, Counseling, Healing Arts, Service, Medicine, Social Work",
+      "narrative": "You connect deeply with others. You listen, heal, and communicate with profound impact.",
+      "nakshatras": [
+        "Shravana",
+        "Uttara Bhadrapada",
+        "Revati"
+      ]
+    },
+    {
+      "key": "ACHIEVER",
+      "name": "ACHIEVER & CELEBRITY",
+      "core_energy": "Fame, Achievement, Recognition",
+      "best_for": "Entertainment, Sports, Public Figures, Entrepreneurship",
+      "narrative": "You are meant to be seen. You thrive on recognition, achievement, and public success.",
+      "nakshatras": [
+        "Dhanishta"
+      ]
+    }
+  ],
+  "section3_status_definitions": {
+    "status_definitions": {
+      "EXALTED": {
+        "description": "Peak vibration, exceptional gifts",
+        "meaning": "Your natural career superpower",
+        "threshold": 85,
+        "color": "#2e7d32",
+        "icon": "✨"
+      },
+      "NORMAL": {
+        "description": "Balanced, supportive energy",
+        "meaning": "Your career energy flows steadily",
+        "threshold": 70,
+        "color": "#1976d2",
+        "icon": "✅"
+      },
+      "WEAK": {
+        "description": "Diminished frequency needing activation",
+        "meaning": "This area needs conscious practice",
+        "threshold": 50,
+        "color": "#ed6c02",
+        "icon": "⚠️"
+      },
+      "MALEFIC": {
+        "description": "Deficient frequency creating blocks",
+        "meaning": "Immediate attention required",
+        "threshold": 0,
+        "color": "#c62828",
+        "icon": "🔴"
+      },
+      "INACTIVE": {
+        "description": "Missing energy - dormant gift",
+        "meaning": "Waiting to be awakened",
+        "threshold": 0,
+        "color": "#6a1b9a",
+        "icon": "⚫"
+      }
+    },
+    "score_ranges": {
+      "EXALTED": 85,
+      "NORMAL": 70,
+      "WEAK": 50,
+      "MALEFIC": 1
+    },
+    "nakshatra_reference": [
+      {
+        "nakshatra": "Ashwini",
+        "category": "Pioneer",
+        "planet": "Ketu",
+        "archetype": "The Pioneer"
+      },
+      {
+        "nakshatra": "Bharani",
+        "category": "Creator",
+        "planet": "Venus",
+        "archetype": "The Sustainer"
+      },
+      {
+        "nakshatra": "Krittika",
+        "category": "Leader",
+        "planet": "Sun",
+        "archetype": "The Burning Ambition"
+      },
+      {
+        "nakshatra": "Rohini",
+        "category": "Creator",
+        "planet": "Moon",
+        "archetype": "The Creative Magnate"
+      },
+      {
+        "nakshatra": "Magha",
+        "category": "Leader",
+        "planet": "Ketu",
+        "archetype": "The Royal Authority"
+      },
+      {
+        "nakshatra": "Uttara Phalguni",
+        "category": "Leader",
+        "planet": "Sun",
+        "archetype": "The Legacy Leader"
+      },
+      {
+        "nakshatra": "Pushya",
+        "category": "Creator",
+        "planet": "Saturn",
+        "archetype": "The Nurturing Guide"
+      },
+      {
+        "nakshatra": "Ashlesha",
+        "category": "Leader",
+        "planet": "Mercury",
+        "archetype": "The Strategic Mind"
+      },
+      {
+        "nakshatra": "Dhanishta",
+        "category": "Achiever",
+        "planet": "Mars",
+        "archetype": "The Fame Achiever"
+      },
+      {
+        "nakshatra": "Shravana",
+        "category": "Communicator",
+        "planet": "Moon",
+        "archetype": "The Strategic Listener"
+      },
+      {
+        "nakshatra": "Uttara Bhadrapada",
+        "category": "Healer",
+        "planet": "Saturn",
+        "archetype": "The Spiritual Anchor"
+      },
+      {
+        "nakshatra": "Revati",
+        "category": "Healer",
+        "planet": "Mercury",
+        "archetype": "The Nurturing Completer"
+      }
+    ]
+  },
+  "section4_analysis": {
+    "overall_score": 72.0,
+    "status_breakdown": {
+      "EXALTED": 1,
+      "NORMAL": 7,
+      "WEAK": 2,
+      "MALEFIC": 2,
+      "INACTIVE": 0
+    },
+    "status_map": [
+      {
+        "nakshatra": "Ashwini",
+        "category": "Pioneer",
+        "planet": "Ketu",
+        "score": 92.6,
+        "status": "EXALTED",
+        "archetype": "The Pioneer"
+      },
+      {
+        "nakshatra": "Bharani",
+        "category": "Creator",
+        "planet": "Venus",
+        "score": 84.9,
+        "status": "NORMAL",
+        "archetype": "The Sustainer"
+      },
+      {
+        "nakshatra": "Krittika",
+        "category": "Leader",
+        "planet": "Sun",
+        "score": 84.9,
+        "status": "NORMAL",
+        "archetype": "The Burning Ambition"
+      },
+      {
+        "nakshatra": "Rohini",
+        "category": "Creator",
+        "planet": "Moon",
+        "score": 84.9,
+        "status": "NORMAL",
+        "archetype": "The Creative Magnate"
+      },
+      {
+        "nakshatra": "Magha",
+        "category": "Leader",
+        "planet": "Ketu",
+        "score": 69.4,
+        "status": "WEAK",
+        "archetype": "The Royal Authority"
+      },
+      {
+        "nakshatra": "Uttara Phalguni",
+        "category": "Leader",
+        "planet": "Sun",
+        "score": 61.7,
+        "status": "WEAK",
+        "archetype": "The Legacy Leader"
+      },
+      {
+        "nakshatra": "Pushya",
+        "category": "Creator",
+        "planet": "Saturn",
+        "score": 46.3,
+        "status": "MALEFIC",
+        "archetype": "The Nurturing Guide"
+      },
+      {
+        "nakshatra": "Ashlesha",
+        "category": "Leader",
+        "planet": "Mercury",
+        "score": 30.9,
+        "status": "MALEFIC",
+        "archetype": "The Strategic Mind"
+      },
+      {
+        "nakshatra": "Dhanishta",
+        "category": "Achiever",
+        "planet": "Mars",
+        "score": 77.2,
+        "status": "NORMAL",
+        "archetype": "The Fame Achiever"
+      },
+      {
+        "nakshatra": "Shravana",
+        "category": "Communicator",
+        "planet": "Moon",
+        "score": 77.2,
+        "status": "NORMAL",
+        "archetype": "The Strategic Listener"
+      },
+      {
+        "nakshatra": "Uttara Bhadrapada",
+        "category": "Healer",
+        "planet": "Saturn",
+        "score": 77.2,
+        "status": "NORMAL",
+        "archetype": "The Spiritual Anchor"
+      },
+      {
+        "nakshatra": "Revati",
+        "category": "Healer",
+        "planet": "Mercury",
+        "score": 77.2,
+        "status": "NORMAL",
+        "archetype": "The Nurturing Completer"
+      }
+    ],
+    "category_breakdown": {
+      "pioneer": {
+        "score": 92.6,
+        "nakshatras": [
+          "Ashwini"
+        ]
+      },
+      "creator": {
+        "score": 72.0,
+        "nakshatras": [
+          "Bharani",
+          "Rohini",
+          "Pushya"
+        ]
+      },
+      "leader": {
+        "score": 61.7,
+        "nakshatras": [
+          "Krittika",
+          "Magha",
+          "Uttara Phalguni",
+          "Ashlesha"
+        ]
+      },
+      "communicator": {
+        "score": 77.2,
+        "nakshatras": [
+          "Shravana",
+          "Uttara Bhadrapada",
+          "Revati"
+        ]
+      },
+      "achiever": {
+        "score": 77.2,
+        "nakshatras": [
+          "Dhanishta"
+        ]
+      }
+    }
+  },
+  "section5_category_analysis": {
+    "categories": [
+      {
+        "category_key": "PIONEER",
+        "category_name": "PIONEER & INNOVATOR",
+        "score": 92.6,
+        "nakshatra_rows": [
+          {
+            "nakshatra": "Ashwini",
+            "score": 92.6,
+            "status": "EXALTED",
+            "career_expression": "Startups, innovation, first-mover advantages"
+          }
+        ],
+        "what_this_means": "You have exceptional pioneer energy. Ashwini is EXALTED, giving you a superpower in this category.",
+        "ideal_careers": [
+          {
+            "title": "Tech Startup Founder",
+            "description": "Launch innovative companies, disrupt industries"
+          },
+          {
+            "title": "AI/ML Researcher",
+            "description": "Pioneer new algorithms and artificial intelligence"
+          },
+          {
+            "title": "Innovation Consultant",
+            "description": "Help organizations embrace new ideas"
+          },
+          {
+            "title": "R&D Director",
+            "description": "Lead research and development initiatives"
+          },
+          {
+            "title": "Product Developer",
+            "description": "Create new products from concept to market"
+          },
+          {
+            "title": "Venture Capitalist",
+            "description": "Identify and fund groundbreaking startups"
+          },
+          {
+            "title": "Entrepreneur",
+            "description": "Build businesses from the ground up"
+          }
+        ]
+      },
+      {
+        "category_key": "CREATOR",
+        "category_name": "CREATOR & BUILDER",
+        "score": 72.0,
+        "nakshatra_rows": [
+          {
+            "nakshatra": "Bharani",
+            "score": 84.9,
+            "status": "NORMAL",
+            "career_expression": "Project management, manufacturing, long-term development"
+          },
+          {
+            "nakshatra": "Rohini",
+            "score": 84.9,
+            "status": "NORMAL",
+            "career_expression": "Arts, luxury brands, real estate, creative direction"
+          },
+          {
+            "nakshatra": "Pushya",
+            "score": 46.3,
+            "status": "MALEFIC",
+            "career_expression": "Education, financial advising, mentoring, counseling"
+          }
+        ],
+        "what_this_means": "You have balanced creator energy with Bharani, Rohini in NORMAL range. Pushya is MALEFIC, creating significant blocks in this area.",
+        "ideal_careers": [
+          {
+            "title": "Architect",
+            "description": "Design buildings and physical spaces"
+          },
+          {
+            "title": "Real Estate Developer",
+            "description": "Create communities and properties"
+          },
+          {
+            "title": "Artist / Painter / Sculptor",
+            "description": "Express through visual creation"
+          },
+          {
+            "title": "Luxury Brand Manager",
+            "description": "Build premium products and experiences"
+          },
+          {
+            "title": "Financial Planner",
+            "description": "Help others build wealth"
+          },
+          {
+            "title": "Teacher / Professor",
+            "description": "Educate and inspire students"
+          },
+          {
+            "title": "Mentor / Coach",
+            "description": "Guide others to their potential"
+          },
+          {
+            "title": "Curriculum Designer",
+            "description": "Create educational programs"
+          },
+          {
+            "title": "Interior Designer",
+            "description": "Create beautiful spaces"
+          },
+          {
+            "title": "Chef / Restaurateur",
+            "description": "Create culinary experiences"
+          },
+          {
+            "title": "Craftsman / Artisan",
+            "description": "Create handcrafted goods"
+          }
+        ]
+      },
+      {
+        "category_key": "LEADER",
+        "category_name": "LEADER & STRATEGIST",
+        "score": 61.7,
+        "nakshatra_rows": [
+          {
+            "nakshatra": "Krittika",
+            "score": 84.9,
+            "status": "NORMAL",
+            "career_expression": "Leadership, cutting through confusion, ambitious goals"
+          },
+          {
+            "nakshatra": "Magha",
+            "score": 69.4,
+            "status": "WEAK",
+            "career_expression": "Executive roles, management, legacy building"
+          },
+          {
+            "nakshatra": "Uttara Phalguni",
+            "score": 61.7,
+            "status": "WEAK",
+            "career_expression": "Philanthropy, humanitarian leadership, institution building"
+          },
+          {
+            "nakshatra": "Ashlesha",
+            "score": 30.9,
+            "status": "MALEFIC",
+            "career_expression": "Research, psychology, strategy consulting, investigation"
+          }
+        ],
+        "what_this_means": "You have balanced leader energy with Krittika in NORMAL range. However, Magha, Uttara Phalguni is WEAK, indicating challenges that need conscious activation. Ashlesha is MALEFIC, creating significant blocks in this area.",
+        "ideal_careers": [
+          {
+            "title": "CEO / Executive Director",
+            "description": "Lead organizations to success"
+          },
+          {
+            "title": "Management Consultant",
+            "description": "Solve complex business problems"
+          },
+          {
+            "title": "Corporate Strategist",
+            "description": "Plan long-term organizational direction"
+          },
+          {
+            "title": "Lawyer / Judge",
+            "description": "Uphold justice and rule of law"
+          },
+          {
+            "title": "Politician / Diplomat",
+            "description": "Lead communities and nations"
+          },
+          {
+            "title": "University Dean",
+            "description": "Lead academic institutions"
+          },
+          {
+            "title": "Research Scientist",
+            "description": "Discover new knowledge"
+          },
+          {
+            "title": "Psychologist / Therapist",
+            "description": "Heal minds and emotions"
+          },
+          {
+            "title": "Intelligence Analyst",
+            "description": "Uncover hidden patterns"
+          },
+          {
+            "title": "Military Leader",
+            "description": "Lead and protect"
+          },
+          {
+            "title": "Non-Profit Director",
+            "description": "Lead mission-driven organizations"
+          },
+          {
+            "title": "Policy Maker",
+            "description": "Shape laws and regulations"
+          }
+        ]
+      },
+      {
+        "category_key": "COMMUNICATOR",
+        "category_name": "COMMUNICATOR & HEALER",
+        "score": 77.2,
+        "nakshatra_rows": [
+          {
+            "nakshatra": "Shravana",
+            "score": 77.2,
+            "status": "NORMAL",
+            "career_expression": "Journalism, education, counseling, diplomacy"
+          },
+          {
+            "nakshatra": "Uttara Bhadrapada",
+            "score": 77.2,
+            "status": "NORMAL",
+            "career_expression": "Holistic health, spiritual guidance, non-profit service"
+          },
+          {
+            "nakshatra": "Revati",
+            "score": 77.2,
+            "status": "NORMAL",
+            "career_expression": "Nursing, hospice care, artistic finishing, holistic care"
+          }
+        ],
+        "what_this_means": "You have balanced communicator energy with Shravana, Uttara Bhadrapada, Revati in NORMAL range.",
+        "ideal_careers": [
+          {
+            "title": "Journalist / Reporter",
+            "description": "Uncover and share truth"
+          },
+          {
+            "title": "Author / Writer",
+            "description": "Create through words"
+          },
+          {
+            "title": "Editor / Publisher",
+            "description": "Shape what the world reads"
+          },
+          {
+            "title": "Translator / Interpreter",
+            "description": "Bridge languages and cultures"
+          },
+          {
+            "title": "Podcaster / Content Creator",
+            "description": "Create digital media"
+          },
+          {
+            "title": "Social Media Manager",
+            "description": "Build online communities"
+          },
+          {
+            "title": "Public Relations Specialist",
+            "description": "Shape public perception"
+          }
+        ]
+      },
+      {
+        "category_key": "ACHIEVER",
+        "category_name": "ACHIEVER & CELEBRITY",
+        "score": 77.2,
+        "nakshatra_rows": [
+          {
+            "nakshatra": "Dhanishta",
+            "score": 77.2,
+            "status": "NORMAL",
+            "career_expression": "Music, entertainment, sports, team-based success"
+          }
+        ],
+        "what_this_means": "You have balanced achiever energy with Dhanishta in NORMAL range.",
+        "ideal_careers": [
+          {
+            "title": "Musician / Singer",
+            "description": "Create and perform music"
+          },
+          {
+            "title": "Actor / Performer",
+            "description": "Bring stories to life"
+          },
+          {
+            "title": "Film Director",
+            "description": "Lead creative vision"
+          },
+          {
+            "title": "Producer",
+            "description": "Make creative projects happen"
+          },
+          {
+            "title": "Dancer / Choreographer",
+            "description": "Express through movement"
+          },
+          {
+            "title": "Comedian",
+            "description": "Bring joy through humor"
+          },
+          {
+            "title": "Athlete / Sportsperson",
+            "description": "Excel in physical competition"
+          },
+          {
+            "title": "Sports Coach",
+            "description": "Develop athletic talent"
+          },
+          {
+            "title": "Team Captain",
+            "description": "Lead teams to victory"
+          },
+          {
+            "title": "Motivational Speaker",
+            "description": "Inspire audiences"
+          },
+          {
+            "title": "Celebrity Influencer",
+            "description": "Shape culture through presence"
+          }
+        ]
+      }
+    ]
+  },
+  "section6_areas_of_concern": {
+    "priority_list": [
+      {
+        "priority": 1,
+        "nakshatra": "Ashlesha",
+        "category": "Leader",
+        "category_key": "LEADER",
+        "status": "MALEFIC",
+        "current_score": 30.9,
+        "target_score": 50,
+        "impact": "Surface thinking, missing hidden factors - affects CEO / Executive Director, Management Consultant, Corporate Strategist"
+      },
+      {
+        "priority": 2,
+        "nakshatra": "Pushya",
+        "category": "Creator",
+        "category_key": "CREATOR",
+        "status": "MALEFIC",
+        "current_score": 46.3,
+        "target_score": 50,
+        "impact": "Feeling unsupported, inability to guide - affects Architect, Real Estate Developer, Artist / Painter / Sculptor"
+      }
+    ],
+    "combined_impact": "Your MALEFIC Ashlesha (30.9%) and MALEFIC Pushya (46.3%) energies combine to create a pattern where surface thinking, missing hidden factors - affects ceo / executive director, management consultant, corporate strategist."
+  },
+  "section7_superpowers": {
+    "list": [
+      {
+        "nakshatra": "Ashwini",
+        "planet": "Ketu",
+        "score": 92.6,
+        "status": "EXALTED",
+        "category": "Pioneer",
+        "category_key": "PIONEER",
+        "archetype": "The Pioneer",
+        "golden_rule": "Initiate boldly, move quickly",
+        "when_honored": "First-mover success, innovation, quick wins",
+        "when_violated": "Procrastination, missed opportunities",
+        "anti_patterns": [
+          "DO NOT: Hesitate when opportunities arise",
+          "DO NOT: Overthink instead of acting",
+          "DO NOT: Wait for perfect conditions"
+        ],
+        "career_expression": "Startups, innovation, first-mover advantages",
+        "interpretation": "Your Ashwini energy is EXALTED. Initiate boldly, move quickly"
+      }
+    ],
+    "how_to_leverage": "Focus your career on roles that amplify your Ashwini energy. Your strongest frequencies are Ashwini (92.6%). Combine these by leading projects that use Ashwini (Startups, innovation, first-mover advantages) with the recognition power of Ashwini."
+  },
+  "section8_golden_rules": [
+    {
+      "nakshatra": "Ashwini",
+      "core_requirement": "Initiate boldly, move quickly",
+      "when_honored": "First-mover success, innovation, quick wins",
+      "when_violated": "Procrastination, missed opportunities"
+    },
+    {
+      "nakshatra": "Bharani",
+      "core_requirement": "Sustain through challenges",
+      "when_honored": "Project completion, reliability, sustained growth",
+      "when_violated": "Abandoning projects, lack of follow-through"
+    },
+    {
+      "nakshatra": "Krittika",
+      "core_requirement": "Cut through confusion with clarity",
+      "when_honored": "Leadership, decisive action, career advancement",
+      "when_violated": "Indecision, being overlooked"
+    },
+    {
+      "nakshatra": "Rohini",
+      "core_requirement": "Create tangible value and beauty",
+      "when_honored": "Abundance through creativity, recognition for value",
+      "when_violated": "Creative blocks, undervaluing work"
+    },
+    {
+      "nakshatra": "Magha",
+      "core_requirement": "Lead with dignity and legacy",
+      "when_honored": "Respect, authority, promotion, legacy building",
+      "when_violated": "Lack of recognition, feeling invisible"
+    },
+    {
+      "nakshatra": "Uttara Phalguni",
+      "core_requirement": "Build lasting impact through service",
+      "when_honored": "Philanthropic success, lasting impact",
+      "when_violated": "Short-term thinking, no lasting impact"
+    },
+    {
+      "nakshatra": "Pushya",
+      "core_requirement": "Nurture growth in others",
+      "when_honored": "Teaching, mentoring, advising success",
+      "when_violated": "Feeling unsupported, inability to guide"
+    },
+    {
+      "nakshatra": "Ashlesha",
+      "core_requirement": "Strategize and research deeply",
+      "when_honored": "Strategic success, insights, hidden opportunities",
+      "when_violated": "Surface thinking, missing hidden factors"
+    },
+    {
+      "nakshatra": "Dhanishta",
+      "core_requirement": "Seek recognition through collective success",
+      "when_honored": "Fame, public recognition, collective success",
+      "when_violated": "Working in shadows, no recognition"
+    },
+    {
+      "nakshatra": "Shravana",
+      "core_requirement": "Listen and learn continuously",
+      "when_honored": "Deep understanding, wisdom, informed decisions",
+      "when_violated": "Missing information, poor decisions"
+    },
+    {
+      "nakshatra": "Uttara Bhadrapada",
+      "core_requirement": "Serve and heal with compassion",
+      "when_honored": "Fulfilling service work, purpose-driven career",
+      "when_violated": "Burnout, lack of purpose"
+    },
+    {
+      "nakshatra": "Revati",
+      "core_requirement": "Complete and nurture with care",
+      "when_honored": "Finished projects, client loyalty, completion",
+      "when_violated": "Unfinished work, poor follow-through"
+    }
+  ],
+  "section9_career_recommendations": {
+    "primary": {
+      "category": "PIONEER & INNOVATOR",
+      "category_key": "PIONEER",
+      "score": 92.6,
+      "why_fits": "You have the energy to start new things, take risks, and move quickly. You thrive in environments that reward innovation and first-mover advantage.",
+      "top_nakshatras": [
+        {
+          "nakshatra": "Ashwini",
+          "score": 92.6,
+          "status": "EXALTED"
+        }
+      ],
+      "careers": [
+        {
+          "title": "Tech Startup Founder",
+          "description": "Launch innovative companies, disrupt industries"
+        },
+        {
+          "title": "AI/ML Researcher",
+          "description": "Pioneer new algorithms and artificial intelligence"
+        },
+        {
+          "title": "Innovation Consultant",
+          "description": "Help organizations embrace new ideas"
+        },
+        {
+          "title": "R&D Director",
+          "description": "Lead research and development initiatives"
+        },
+        {
+          "title": "Product Developer",
+          "description": "Create new products from concept to market"
+        },
+        {
+          "title": "Venture Capitalist",
+          "description": "Identify and fund groundbreaking startups"
+        },
+        {
+          "title": "Entrepreneur",
+          "description": "Build businesses from the ground up"
+        }
+      ]
+    },
+    "secondary": {
+      "category": "COMMUNICATOR & HEALER",
+      "category_key": "COMMUNICATOR",
+      "score": 77.2,
+      "why_fits": "You connect deeply through words and listening. Your ability to understand and be understood makes you effective in roles requiring empathy and clarity.",
+      "top_nakshatras": [
+        {
+          "nakshatra": "Shravana",
+          "score": 77.2,
+          "status": "NORMAL"
+        },
+        {
+          "nakshatra": "Uttara Bhadrapada",
+          "score": 77.2,
+          "status": "NORMAL"
+        },
+        {
+          "nakshatra": "Revati",
+          "score": 77.2,
+          "status": "NORMAL"
+        }
+      ],
+      "careers": [
+        {
+          "title": "Journalist / Reporter",
+          "description": "Uncover and share truth"
+        },
+        {
+          "title": "Author / Writer",
+          "description": "Create through words"
+        },
+        {
+          "title": "Editor / Publisher",
+          "description": "Shape what the world reads"
+        },
+        {
+          "title": "Translator / Interpreter",
+          "description": "Bridge languages and cultures"
+        },
+        {
+          "title": "Podcaster / Content Creator",
+          "description": "Create digital media"
+        },
+        {
+          "title": "Social Media Manager",
+          "description": "Build online communities"
+        },
+        {
+          "title": "Public Relations Specialist",
+          "description": "Shape public perception"
+        }
+      ]
+    },
+    "caution_categories": [
+      {
+        "category": "LEADER & STRATEGIST",
+        "category_key": "LEADER",
+        "score": 61.7,
+        "reason": "Low category score (61.7%) — requires conscious activation."
+      }
+    ],
+    "top_5_careers": [
+      {
+        "career": "Tech Startup Founder",
+        "description": "Launch innovative companies, disrupt industries",
+        "from_category": "PIONEER & INNOVATOR",
+        "category_score": 92.6
+      },
+      {
+        "career": "Journalist / Reporter",
+        "description": "Uncover and share truth",
+        "from_category": "COMMUNICATOR & HEALER",
+        "category_score": 77.2
+      },
+      {
+        "career": "Musician / Singer",
+        "description": "Create and perform music",
+        "from_category": "ACHIEVER & CELEBRITY",
+        "category_score": 77.2
+      },
+      {
+        "career": "Architect",
+        "description": "Design buildings and physical spaces",
+        "from_category": "CREATOR & BUILDER",
+        "category_score": 72.0
+      },
+      {
+        "career": "CEO / Executive Director",
+        "description": "Lead organizations to success",
+        "from_category": "LEADER & STRATEGIST",
+        "category_score": 61.7
+      }
+    ],
+    "natural_direction": "PIONEER & INNOVATOR",
+    "growth_direction": "LEADER & STRATEGIST"
+  },
+  "section10_dos_donts": {
+    "dos": [
+      "HONOR Ashwini: First-mover success, innovation, quick wins",
+      "PRACTICE Bharani: Project completion, reliability, sustained growth",
+      "PRACTICE Krittika: Leadership, decisive action, career advancement",
+      "PRACTICE Rohini: Abundance through creativity, recognition for value",
+      "PRACTICE Dhanishta: Fame, public recognition, collective success",
+      "PRACTICE Shravana: Deep understanding, wisdom, informed decisions"
+    ],
+    "donts": [
+      "AVOID Ashlesha pattern: Surface thinking, missing hidden factors",
+      "AVOID: DO NOT: Stay at surface level",
+      "AVOID Pushya pattern: Feeling unsupported, inability to guide",
+      "AVOID: DO NOT: Rush growth processes"
+    ]
+  },
+  "section11_root_cause": {
+    "category_analysis": [
+      {
+        "category": "CREATOR & BUILDER",
+        "category_score": 72.0,
+        "blocked_nakshatras": [
+          {
+            "nakshatra": "Pushya",
+            "score": 46.3,
+            "status": "MALEFIC"
+          }
+        ],
+        "weak_nakshatras": [],
+        "root_cause": "CREATOR & BUILDER scores 72.0%. Blocked: Pushya"
+      },
+      {
+        "category": "LEADER & STRATEGIST",
+        "category_score": 61.7,
+        "blocked_nakshatras": [
+          {
+            "nakshatra": "Ashlesha",
+            "score": 30.9,
+            "status": "MALEFIC"
+          }
+        ],
+        "weak_nakshatras": [
+          {
+            "nakshatra": "Magha",
+            "score": 69.4,
+            "status": "WEAK"
+          },
+          {
+            "nakshatra": "Uttara Phalguni",
+            "score": 61.7,
+            "status": "WEAK"
+          }
+        ],
+        "root_cause": "LEADER & STRATEGIST scores 61.7%. Blocked: Ashlesha Weak: Magha, Uttara Phalguni"
+      }
+    ],
+    "complete_cycle": "Your MALEFIC Ashlesha (30.9%) and MALEFIC Pushya (46.3%) energies combine to create a pattern where surface thinking, missing hidden factors - affects ceo / executive director, management consultant, corporate strategist."
+  },
+  "section12_activation_plan": {
+    "month1": {
+      "focus": "Lowest category: LEADER & STRATEGIST",
+      "focus_nakshatras": [
+        "Ashlesha",
+        "Pushya"
+      ],
+      "protocol": [
+        {
+          "area": "Ashlesha (MALEFIC)",
+          "protocol": "Frequency track for Ashlesha — Strategize and research deeply",
+          "commitment": "10-15 min daily"
+        },
+        {
+          "area": "Uttara Phalguni (WEAK)",
+          "protocol": "Frequency track for Uttara Phalguni — Build lasting impact through service",
+          "commitment": "10-15 min daily"
+        }
+      ]
+    },
+    "month2": {
+      "focus": "Areas of concern stabilization",
+      "focus_nakshatras": [],
+      "protocol": [
+        {
+          "area": "Ashlesha (MALEFIC)",
+          "protocol": "Frequency track for Ashlesha — Strategize and research deeply",
+          "commitment": "10-15 min daily"
+        },
+        {
+          "area": "Uttara Phalguni (WEAK)",
+          "protocol": "Frequency track for Uttara Phalguni — Build lasting impact through service",
+          "commitment": "10-15 min daily"
+        },
+        {
+          "area": "Pushya (MALEFIC)",
+          "protocol": "Frequency track for Pushya — Nurture growth in others",
+          "commitment": "10-15 min daily"
+        },
+        {
+          "area": "Bharani (NORMAL)",
+          "protocol": "Frequency track for Bharani — Sustain through challenges",
+          "commitment": "10-15 min daily"
+        }
+      ]
+    },
+    "month3": {
+      "focus": "Reinforce superpowers",
+      "focus_nakshatras": [
+        "Ashwini"
+      ],
+      "protocol": [
+        {
+          "area": "Ashwini (EXALTED)",
+          "protocol": "Frequency track for Ashwini — Initiate boldly, move quickly",
+          "commitment": "10-15 min daily"
+        }
+      ]
+    }
+  },
+  "section13_daily_practices": {
+    "morning_ritual": [
+      "Frequency listening for your lowest category",
+      "Intention setting: \"Today I will embody [Nakshatra] by...\""
+    ],
+    "workday_integration": [
+      "Conscious application of your strongest nakshatra energies",
+      "Pause before key decisions: \"Am I honoring or violating my career nakshatras?\"",
+      "Crystal wearing during work hours"
+    ],
+    "evening_review": [
+      "Where did I use my natural strengths today?",
+      "Where did I struggle? Which nakshatra was weak?",
+      "What opportunities appeared?",
+      "Tomorrow I will focus on..."
+    ],
+    "weekly_review": [
+      "Track career synchronicities and opportunities",
+      "Review progress on your 90-day plan",
+      "Identify any Golden Rule violations",
+      "Plan upcoming week aligned with your strengths"
+    ]
+  },
+  "section14_transformation_timeline": [
+    {
+      "timeline": "Day 1-7",
+      "expectation": "AWARENESS - Notice your career patterns",
+      "milestone": "First awareness of professional blocks"
+    },
+    {
+      "timeline": "Day 8-15",
+      "expectation": "CLARITY - Understand past career challenges",
+      "milestone": "Root cause identified"
+    },
+    {
+      "timeline": "Day 16-30",
+      "expectation": "FIRST SHIFTS - Small opportunities appear",
+      "milestone": "First lead or inquiry"
+    },
+    {
+      "timeline": "Day 31-45",
+      "expectation": "MOMENTUM - Increased confidence at work",
+      "milestone": "Project completed successfully"
+    },
+    {
+      "timeline": "Day 46-60",
+      "expectation": "STABILITY - Consistent progress",
+      "milestone": "Recognition from others"
+    },
+    {
+      "timeline": "Day 61-75",
+      "expectation": "EXPANSION - New opportunities",
+      "milestone": "Unexpected career opportunity"
+    },
+    {
+      "timeline": "Day 76-90",
+      "expectation": "INTEGRATION - New frequencies feel natural",
+      "milestone": "Career clarity and confidence"
+    }
+  ],
+  "section15_success_indicators": {
+    "baseline": [
+      "Overall Career Score: 72.0%",
+      "Pioneer Category: 92.6%",
+      "Creator Category: 72.0%",
+      "Leader Category: 61.7%",
+      "Communicator Category: 77.2%",
+      "Achiever Category: 77.2%"
+    ],
+    "month1": [
+      "All categories now above 50%",
+      "I notice my career patterns more clearly",
+      "I catch myself before violating Golden Rules",
+      "I remember to do daily practices"
+    ],
+    "month2": [
+      "Overall Score improved by 20%+ from baseline",
+      "Golden Rule violations are rare at work",
+      "I feel more confident professionally",
+      "Others have noticed positive changes"
+    ],
+    "month3": [
+      "Overall Score improved by 30%+ from baseline",
+      "At least one category approaching Exalted (85%+)",
+      "Career path feels clear and aligned",
+      "New opportunities are appearing",
+      "I have taken action toward my recommended career path"
+    ]
+  },
+  "section16_conclusion": {
+    "overall_score": 72.0,
+    "natural_category": "PIONEER & INNOVATOR",
+    "growth_category": "LEADER & STRATEGIST",
+    "recurring_pattern": "Your MALEFIC Ashlesha (30.9%) and MALEFIC Pushya (46.3%) energies combine to create a pattern where surface thinking, missing hidden factors - affects ceo / executive director, management consultant, corporate strategist.",
+    "immediate_actions": [
+      "Download your prescribed frequency tracks",
+      "Begin daily 10-minute practice for your lowest category",
+      "Start your career journal",
+      "Post the Golden Rules of your weak nakshatras"
+    ],
+    "invitation": "Your career destiny is written in frequencies that YOU can change."
+  },
+  "section17_appendix": {
+    "complete_mapping": [
+      {
+        "nakshatra": "Ashwini",
+        "category": "Pioneer",
+        "planet": "Ketu",
+        "element": "Earth",
+        "chakra": "Third Eye",
+        "deity": "Ashwini Kumaras",
+        "archetype": "The Pioneer",
+        "golden_rule": "Initiate boldly, move quickly"
+      },
+      {
+        "nakshatra": "Bharani",
+        "category": "Creator",
+        "planet": "Venus",
+        "element": "Earth",
+        "chakra": "Sacral",
+        "deity": "Yama",
+        "archetype": "The Sustainer",
+        "golden_rule": "Sustain through challenges"
+      },
+      {
+        "nakshatra": "Krittika",
+        "category": "Leader",
+        "planet": "Sun",
+        "element": "Fire",
+        "chakra": "Solar Plexus",
+        "deity": "Agni",
+        "archetype": "The Burning Ambition",
+        "golden_rule": "Cut through confusion with clarity"
+      },
+      {
+        "nakshatra": "Rohini",
+        "category": "Creator",
+        "planet": "Moon",
+        "element": "Earth",
+        "chakra": "Heart",
+        "deity": "Brahma",
+        "archetype": "The Creative Magnate",
+        "golden_rule": "Create tangible value and beauty"
+      },
+      {
+        "nakshatra": "Magha",
+        "category": "Leader",
+        "planet": "Ketu",
+        "element": "Water",
+        "chakra": "Root",
+        "deity": "Pitris",
+        "archetype": "The Royal Authority",
+        "golden_rule": "Lead with dignity and legacy"
+      },
+      {
+        "nakshatra": "Uttara Phalguni",
+        "category": "Leader",
+        "planet": "Sun",
+        "element": "Earth",
+        "chakra": "Heart",
+        "deity": "Aryaman",
+        "archetype": "The Legacy Leader",
+        "golden_rule": "Build lasting impact through service"
+      },
+      {
+        "nakshatra": "Pushya",
+        "category": "Creator",
+        "planet": "Saturn",
+        "element": "Water",
+        "chakra": "Sacral",
+        "deity": "Brihaspati",
+        "archetype": "The Nurturing Guide",
+        "golden_rule": "Nurture growth in others"
+      },
+      {
+        "nakshatra": "Ashlesha",
+        "category": "Leader",
+        "planet": "Mercury",
+        "element": "Water",
+        "chakra": "Solar Plexus",
+        "deity": "Nagas",
+        "archetype": "The Strategic Mind",
+        "golden_rule": "Strategize and research deeply"
+      },
+      {
+        "nakshatra": "Dhanishta",
+        "category": "Achiever",
+        "planet": "Mars",
+        "element": "Air",
+        "chakra": "Third Eye",
+        "deity": "Vasus",
+        "archetype": "The Fame Achiever",
+        "golden_rule": "Seek recognition through collective success"
+      },
+      {
+        "nakshatra": "Shravana",
+        "category": "Communicator",
+        "planet": "Moon",
+        "element": "Air",
+        "chakra": "Throat",
+        "deity": "Vishnu",
+        "archetype": "The Strategic Listener",
+        "golden_rule": "Listen and learn continuously"
+      },
+      {
+        "nakshatra": "Uttara Bhadrapada",
+        "category": "Healer",
+        "planet": "Saturn",
+        "element": "Fire",
+        "chakra": "Crown",
+        "deity": "Ahir Budhnya",
+        "archetype": "The Spiritual Anchor",
+        "golden_rule": "Serve and heal with compassion"
+      },
+      {
+        "nakshatra": "Revati",
+        "category": "Healer",
+        "planet": "Mercury",
+        "element": "Earth",
+        "chakra": "Crown",
+        "deity": "Pushan",
+        "archetype": "The Nurturing Completer",
+        "golden_rule": "Complete and nurture with care"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Nakshatra",
+        "definition": "Lunar mansion; one of 27 divisions of the sky in Vedic astrology"
+      },
+      {
+        "term": "Career Nakshatra",
+        "definition": "Specific Nakshatras with potent energy for professional success"
+      },
+      {
+        "term": "Career Category",
+        "definition": "Grouping of Nakshatras with similar professional energies"
+      },
+      {
+        "term": "Exalted",
+        "definition": "Peak vibration (85%+) indicating exceptional career gifts"
+      },
+      {
+        "term": "Normal",
+        "definition": "Balanced vibration (70-84%) supporting steady career progress"
+      },
+      {
+        "term": "Weak",
+        "definition": "Diminished frequency (50-69%) needing conscious activation"
+      },
+      {
+        "term": "Malefic/Inactive",
+        "definition": "Deficient frequency (0-49%) creating career blocks"
+      },
+      {
+        "term": "Golden Rule",
+        "definition": "The core requirement each Nakshatra demands to function beneficially"
+      },
+      {
+        "term": "Anti-Pattern",
+        "definition": "Actions that violate a Nakshatra's Golden Rule, creating obstacles"
+      }
+    ],
+    "calculation_method": "\nHow Your Career Score is Calculated:\n\n1. Your voice is analyzed for activation levels in all 12 Career Nakshatra ranges\n2. Each Nakshatra receives an individual score from 0-100%\n3. Status is determined by score thresholds:\n   • 85% and above: EXALTED - Peak vibration, exceptional gifts\n   • 70% - 84%: NORMAL - Balanced, supportive energy\n   • 50% - 69%: WEAK - Diminished frequency needing activation\n   • Below 50%: MALEFIC/INACTIVE - Deficient frequency creating blocks\n4. Category scores are averages of their constituent nakshatras\n5. Overall Career Score = (Sum of all 12 scores ÷ 12)\n\nWhy Scores Below 50% Require Immediate Attention:\nWhen a Career Nakshatra scores below 50%, it means you have been actively violating its Golden Rule. This creates specific blocks in your professional life that must be addressed through behavioral correction.\n"
+  },
+  "appendix": {
+    "complete_mapping": [
+      {
+        "nakshatra": "Ashwini",
+        "category": "Pioneer",
+        "planet": "Ketu",
+        "element": "Earth",
+        "chakra": "Third Eye",
+        "deity": "Ashwini Kumaras",
+        "archetype": "The Pioneer",
+        "golden_rule": "Initiate boldly, move quickly"
+      },
+      {
+        "nakshatra": "Bharani",
+        "category": "Creator",
+        "planet": "Venus",
+        "element": "Earth",
+        "chakra": "Sacral",
+        "deity": "Yama",
+        "archetype": "The Sustainer",
+        "golden_rule": "Sustain through challenges"
+      },
+      {
+        "nakshatra": "Krittika",
+        "category": "Leader",
+        "planet": "Sun",
+        "element": "Fire",
+        "chakra": "Solar Plexus",
+        "deity": "Agni",
+        "archetype": "The Burning Ambition",
+        "golden_rule": "Cut through confusion with clarity"
+      },
+      {
+        "nakshatra": "Rohini",
+        "category": "Creator",
+        "planet": "Moon",
+        "element": "Earth",
+        "chakra": "Heart",
+        "deity": "Brahma",
+        "archetype": "The Creative Magnate",
+        "golden_rule": "Create tangible value and beauty"
+      },
+      {
+        "nakshatra": "Magha",
+        "category": "Leader",
+        "planet": "Ketu",
+        "element": "Water",
+        "chakra": "Root",
+        "deity": "Pitris",
+        "archetype": "The Royal Authority",
+        "golden_rule": "Lead with dignity and legacy"
+      },
+      {
+        "nakshatra": "Uttara Phalguni",
+        "category": "Leader",
+        "planet": "Sun",
+        "element": "Earth",
+        "chakra": "Heart",
+        "deity": "Aryaman",
+        "archetype": "The Legacy Leader",
+        "golden_rule": "Build lasting impact through service"
+      },
+      {
+        "nakshatra": "Pushya",
+        "category": "Creator",
+        "planet": "Saturn",
+        "element": "Water",
+        "chakra": "Sacral",
+        "deity": "Brihaspati",
+        "archetype": "The Nurturing Guide",
+        "golden_rule": "Nurture growth in others"
+      },
+      {
+        "nakshatra": "Ashlesha",
+        "category": "Leader",
+        "planet": "Mercury",
+        "element": "Water",
+        "chakra": "Solar Plexus",
+        "deity": "Nagas",
+        "archetype": "The Strategic Mind",
+        "golden_rule": "Strategize and research deeply"
+      },
+      {
+        "nakshatra": "Dhanishta",
+        "category": "Achiever",
+        "planet": "Mars",
+        "element": "Air",
+        "chakra": "Third Eye",
+        "deity": "Vasus",
+        "archetype": "The Fame Achiever",
+        "golden_rule": "Seek recognition through collective success"
+      },
+      {
+        "nakshatra": "Shravana",
+        "category": "Communicator",
+        "planet": "Moon",
+        "element": "Air",
+        "chakra": "Throat",
+        "deity": "Vishnu",
+        "archetype": "The Strategic Listener",
+        "golden_rule": "Listen and learn continuously"
+      },
+      {
+        "nakshatra": "Uttara Bhadrapada",
+        "category": "Healer",
+        "planet": "Saturn",
+        "element": "Fire",
+        "chakra": "Crown",
+        "deity": "Ahir Budhnya",
+        "archetype": "The Spiritual Anchor",
+        "golden_rule": "Serve and heal with compassion"
+      },
+      {
+        "nakshatra": "Revati",
+        "category": "Healer",
+        "planet": "Mercury",
+        "element": "Earth",
+        "chakra": "Crown",
+        "deity": "Pushan",
+        "archetype": "The Nurturing Completer",
+        "golden_rule": "Complete and nurture with care"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Nakshatra",
+        "definition": "Lunar mansion; one of 27 divisions of the sky in Vedic astrology"
+      },
+      {
+        "term": "Career Nakshatra",
+        "definition": "Specific Nakshatras with potent energy for professional success"
+      },
+      {
+        "term": "Career Category",
+        "definition": "Grouping of Nakshatras with similar professional energies"
+      },
+      {
+        "term": "Exalted",
+        "definition": "Peak vibration (85%+) indicating exceptional career gifts"
+      },
+      {
+        "term": "Normal",
+        "definition": "Balanced vibration (70-84%) supporting steady career progress"
+      },
+      {
+        "term": "Weak",
+        "definition": "Diminished frequency (50-69%) needing conscious activation"
+      },
+      {
+        "term": "Malefic/Inactive",
+        "definition": "Deficient frequency (0-49%) creating career blocks"
+      },
+      {
+        "term": "Golden Rule",
+        "definition": "The core requirement each Nakshatra demands to function beneficially"
+      },
+      {
+        "term": "Anti-Pattern",
+        "definition": "Actions that violate a Nakshatra's Golden Rule, creating obstacles"
+      }
+    ],
+    "calculation_method": "\nHow Your Career Score is Calculated:\n\n1. Your voice is analyzed for activation levels in all 12 Career Nakshatra ranges\n2. Each Nakshatra receives an individual score from 0-100%\n3. Status is determined by score thresholds:\n   • 85% and above: EXALTED - Peak vibration, exceptional gifts\n   • 70% - 84%: NORMAL - Balanced, supportive energy\n   • 50% - 69%: WEAK - Diminished frequency needing activation\n   • Below 50%: MALEFIC/INACTIVE - Deficient frequency creating blocks\n4. Category scores are averages of their constituent nakshatras\n5. Overall Career Score = (Sum of all 12 scores ÷ 12)\n\nWhy Scores Below 50% Require Immediate Attention:\nWhen a Career Nakshatra scores below 50%, it means you have been actively violating its Golden Rule. This creates specific blocks in your professional life that must be addressed through behavioral correction.\n"
+  },
+  "detailed_analysis": [
+    {
+      "nakshatra": "Ashwini",
+      "planet": "Ketu",
+      "score": 92.6,
+      "status": "EXALTED",
+      "category": "Pioneer",
+      "category_key": "PIONEER",
+      "archetype": "The Pioneer",
+      "golden_rule": "Initiate boldly, move quickly",
+      "when_honored": "First-mover success, innovation, quick wins",
+      "when_violated": "Procrastination, missed opportunities",
+      "anti_patterns": [
+        "DO NOT: Hesitate when opportunities arise",
+        "DO NOT: Overthink instead of acting",
+        "DO NOT: Wait for perfect conditions"
+      ],
+      "career_expression": "Startups, innovation, first-mover advantages",
+      "interpretation": "Your Ashwini energy is EXALTED. Initiate boldly, move quickly"
+    },
+    {
+      "nakshatra": "Bharani",
+      "planet": "Venus",
+      "score": 84.9,
+      "status": "NORMAL",
+      "category": "Creator",
+      "category_key": "CREATOR",
+      "archetype": "The Sustainer",
+      "golden_rule": "Sustain through challenges",
+      "when_honored": "Project completion, reliability, sustained growth",
+      "when_violated": "Abandoning projects, lack of follow-through",
+      "anti_patterns": [
+        "DO NOT: Abandon projects halfway",
+        "DO NOT: Give up when challenges appear",
+        "DO NOT: Lack follow-through"
+      ],
+      "career_expression": "Project management, manufacturing, long-term development",
+      "interpretation": "Your Bharani energy is NORMAL. Sustain through challenges"
+    },
+    {
+      "nakshatra": "Krittika",
+      "planet": "Sun",
+      "score": 84.9,
+      "status": "NORMAL",
+      "category": "Leader",
+      "category_key": "LEADER",
+      "archetype": "The Burning Ambition",
+      "golden_rule": "Cut through confusion with clarity",
+      "when_honored": "Leadership, decisive action, career advancement",
+      "when_violated": "Indecision, being overlooked",
+      "anti_patterns": [
+        "DO NOT: Waver in your decisions",
+        "DO NOT: Let confusion paralyze you",
+        "DO NOT: Avoid difficult conversations"
+      ],
+      "career_expression": "Leadership, cutting through confusion, ambitious goals",
+      "interpretation": "Your Krittika energy is NORMAL. Cut through confusion with clarity"
+    },
+    {
+      "nakshatra": "Rohini",
+      "planet": "Moon",
+      "score": 84.9,
+      "status": "NORMAL",
+      "category": "Creator",
+      "category_key": "CREATOR",
+      "archetype": "The Creative Magnate",
+      "golden_rule": "Create tangible value and beauty",
+      "when_honored": "Abundance through creativity, recognition for value",
+      "when_violated": "Creative blocks, undervaluing work",
+      "anti_patterns": [
+        "DO NOT: Undervalue your creative work",
+        "DO NOT: Cut corners on quality",
+        "DO NOT: Copy others instead of creating"
+      ],
+      "career_expression": "Arts, luxury brands, real estate, creative direction",
+      "interpretation": "Your Rohini energy is NORMAL. Create tangible value and beauty"
+    },
+    {
+      "nakshatra": "Magha",
+      "planet": "Ketu",
+      "score": 69.4,
+      "status": "WEAK",
+      "category": "Leader",
+      "category_key": "LEADER",
+      "archetype": "The Royal Authority",
+      "golden_rule": "Lead with dignity and legacy",
+      "when_honored": "Respect, authority, promotion, legacy building",
+      "when_violated": "Lack of recognition, feeling invisible",
+      "anti_patterns": [
+        "DO NOT: Compromise your integrity",
+        "DO NOT: Seek recognition unearned",
+        "DO NOT: Neglect your legacy"
+      ],
+      "career_expression": "Executive roles, management, legacy building",
+      "interpretation": "Your Magha energy is WEAK. Lead with dignity and legacy"
+    },
+    {
+      "nakshatra": "Uttara Phalguni",
+      "planet": "Sun",
+      "score": 61.7,
+      "status": "WEAK",
+      "category": "Leader",
+      "category_key": "LEADER",
+      "archetype": "The Legacy Leader",
+      "golden_rule": "Build lasting impact through service",
+      "when_honored": "Philanthropic success, lasting impact",
+      "when_violated": "Short-term thinking, no lasting impact",
+      "anti_patterns": [
+        "DO NOT: Think only short-term",
+        "DO NOT: Lead with ego instead of service",
+        "DO NOT: Ignore your impact on others"
+      ],
+      "career_expression": "Philanthropy, humanitarian leadership, institution building",
+      "interpretation": "Your Uttara Phalguni energy is WEAK. Build lasting impact through service"
+    },
+    {
+      "nakshatra": "Pushya",
+      "planet": "Saturn",
+      "score": 46.3,
+      "status": "MALEFIC",
+      "category": "Creator",
+      "category_key": "CREATOR",
+      "archetype": "The Nurturing Guide",
+      "golden_rule": "Nurture growth in others",
+      "when_honored": "Teaching, mentoring, advising success",
+      "when_violated": "Feeling unsupported, inability to guide",
+      "anti_patterns": [
+        "DO NOT: Rush growth processes",
+        "DO NOT: Neglect to nurture others",
+        "DO NOT: Withhold support"
+      ],
+      "career_expression": "Education, financial advising, mentoring, counseling",
+      "interpretation": "Your Pushya energy is MALEFIC. Nurture growth in others"
+    },
+    {
+      "nakshatra": "Ashlesha",
+      "planet": "Mercury",
+      "score": 30.9,
+      "status": "MALEFIC",
+      "category": "Leader",
+      "category_key": "LEADER",
+      "archetype": "The Strategic Mind",
+      "golden_rule": "Strategize and research deeply",
+      "when_honored": "Strategic success, insights, hidden opportunities",
+      "when_violated": "Surface thinking, missing hidden factors",
+      "anti_patterns": [
+        "DO NOT: Stay at surface level",
+        "DO NOT: Ignore hidden dynamics",
+        "DO NOT: Act without strategy"
+      ],
+      "career_expression": "Research, psychology, strategy consulting, investigation",
+      "interpretation": "Your Ashlesha energy is MALEFIC. Strategize and research deeply"
+    },
+    {
+      "nakshatra": "Dhanishta",
+      "planet": "Mars",
+      "score": 77.2,
+      "status": "NORMAL",
+      "category": "Achiever",
+      "category_key": "ACHIEVER",
+      "archetype": "The Fame Achiever",
+      "golden_rule": "Seek recognition through collective success",
+      "when_honored": "Fame, public recognition, collective success",
+      "when_violated": "Working in shadows, no recognition",
+      "anti_patterns": [
+        "DO NOT: Take all credit for yourself",
+        "DO NOT: Work in isolation",
+        "DO NOT: Avoid public visibility"
+      ],
+      "career_expression": "Music, entertainment, sports, team-based success",
+      "interpretation": "Your Dhanishta energy is NORMAL. Seek recognition through collective success"
+    },
+    {
+      "nakshatra": "Shravana",
+      "planet": "Moon",
+      "score": 77.2,
+      "status": "NORMAL",
+      "category": "Communicator",
+      "category_key": "COMMUNICATOR",
+      "archetype": "The Strategic Listener",
+      "golden_rule": "Listen and learn continuously",
+      "when_honored": "Deep understanding, wisdom, informed decisions",
+      "when_violated": "Missing information, poor decisions",
+      "anti_patterns": [
+        "DO NOT: Assume without listening",
+        "DO NOT: Dismiss others' input",
+        "DO NOT: Stop learning"
+      ],
+      "career_expression": "Journalism, education, counseling, diplomacy",
+      "interpretation": "Your Shravana energy is NORMAL. Listen and learn continuously"
+    },
+    {
+      "nakshatra": "Uttara Bhadrapada",
+      "planet": "Saturn",
+      "score": 77.2,
+      "status": "NORMAL",
+      "category": "Healer",
+      "category_key": "COMMUNICATOR",
+      "archetype": "The Spiritual Anchor",
+      "golden_rule": "Serve and heal with compassion",
+      "when_honored": "Fulfilling service work, purpose-driven career",
+      "when_violated": "Burnout, lack of purpose",
+      "anti_patterns": [
+        "DO NOT: Neglect self-care",
+        "DO NOT: Work without purpose",
+        "DO NOT: Ignore spiritual dimensions"
+      ],
+      "career_expression": "Holistic health, spiritual guidance, non-profit service",
+      "interpretation": "Your Uttara Bhadrapada energy is NORMAL. Serve and heal with compassion"
+    },
+    {
+      "nakshatra": "Revati",
+      "planet": "Mercury",
+      "score": 77.2,
+      "status": "NORMAL",
+      "category": "Healer",
+      "category_key": "COMMUNICATOR",
+      "archetype": "The Nurturing Completer",
+      "golden_rule": "Complete and nurture with care",
+      "when_honored": "Finished projects, client loyalty, completion",
+      "when_violated": "Unfinished work, poor follow-through",
+      "anti_patterns": [
+        "DO NOT: Leave things unfinished",
+        "DO NOT: Neglect final details",
+        "DO NOT: Fail to follow through"
+      ],
+      "career_expression": "Nursing, hospice care, artistic finishing, holistic care",
+      "interpretation": "Your Revati energy is NORMAL. Complete and nurture with care"
+    }
+  ]
+}

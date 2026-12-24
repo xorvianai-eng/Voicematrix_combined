@@ -22,6 +22,17 @@ def _state(status):
     return "monitor"
 
 
+def _interpret(pct):
+    if pct is None:
+        return "Not reached by this vocal range."
+    if pct >= 75:
+        return "At the time of this scan, these vibrations are in a balanced range."
+    if pct >= 50:
+        return "At the time of this scan, these vibrations are in a moderate range."
+    return ("At the time of this scan, these vibrations show a gentle pattern "
+            "that may benefit from supportive attention.")
+
+
 def _suggestion(pct):
     if pct is None:
         return "Not reached by this vocal range."
@@ -73,14 +84,37 @@ def generate_biomarker_report(scan: dict, client_info: dict = None) -> dict:
             "not_reached": len(cat["markers"]) - len(ev),
             "total": len(cat["markers"]),
             "percent": pct,
+            "interpretation": _interpret(pct),
             "suggestion": _suggestion(pct),
             "markers_to_monitor": [x["biomarker"] for x in ev if x["state"] == "monitor"],
             "markers": cat["markers"],
         })
 
+    scored = [c for c in out if c["percent"] is not None]
+    avg = round(sum(c["percent"] for c in scored) / len(scored)) if scored else 0
+    primary = sorted(scored, key=lambda c: c["percent"])[:5]
+    if avg >= 75:
+        interp = "Your overall biomarker profile is largely balanced."
+    elif avg >= 50:
+        interp = "Your overall biomarker profile is moderate, with a few areas to watch."
+    else:
+        interp = ("Your overall biomarker profile shows a gentle foundation with opportunities "
+                  "for nurturing in several areas. This is a preventive awareness signal, not a diagnosis.")
+
     not_reached = [n["note"] for n in notes if n["status"] == NOT_REACHED]
     return {
         "section": "blood",
+        "overall": {
+            "average": avg,
+            "interpretation": interp,
+            "primary_areas": [{"category": c["category"], "percent": c["percent"]} for c in primary],
+            "recommendations": [
+                "Focus on a nutrient-dense diet, hydration, and stress management.",
+                "Consider sound therapy sessions tailored to the areas showing gentle patterns.",
+                "Discuss with your healthcare provider whether any suggested lab tests are appropriate for you.",
+                "Repeat the scan every 3 months to track progress.",
+            ],
+        },
         "octave": OCTAVE,
         "notes": notes,
         "status_counts": status_counts(notes),

@@ -153,6 +153,16 @@ def generate_physical_report(scan: dict, client_info: dict = None) -> dict:
             "vbs_score": vbs_score,
             "interpretation": overall,
             "recommendation": rec,
+            "primary_area": (
+                min(
+                    [("Immunity support", immunity_percent),
+                     ("Organ patterns", organ_risk_score * 100),
+                     ("Pattern progression", round(progression_score * 100)),
+                     ("Deep structural markers", dna_score)],
+                    key=lambda x: x[1]
+                )
+                if evaluated else ("Immunity support", 0)
+            ),
         },
         "disclaimer": DISCLAIMER,
         "rules": ("Statuses are the V3 engine's for octave 5 (C5-B5). A missing note is 'not reached' when the "

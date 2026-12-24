@@ -34,6 +34,7 @@ import Terms from "@/pages/Terms";
 import Refund from "@/pages/Refund";
 import Disclaimer from "@/pages/Disclaimer";
 import PublicScan from "@/pages/PublicScan";
+import CareerReport from "@/pages/CareerReport";
 
 function App() {
   return (
@@ -61,6 +62,7 @@ function App() {
             <Route path="/refund" element={<Refund />} />
             <Route path="/disclaimer" element={<Disclaimer />} />
           </Route>
+          <Route path="/career" element={<CareerReport />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/verify-email" element={<VerifyEmail />} />
