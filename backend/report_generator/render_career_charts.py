@@ -9,12 +9,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 
-BG = "#080d17"
-GOLD = "#fbbf24"
-MINT = "#34d399"
-ORANGE = "#fb923c"
-CORAL = "#f87171"
-MUTED = "#94a3b8"
+BG = "#0A0B0D"
+GOLD = "#FF9E40"
+MINT = "#5FA8C7"
+ORANGE = "#D9A24A"
+CORAL = "#D85C46"
+MUTED = "#9A9AAB"
 STATUS_COLORS = {"EXALTED": GOLD, "NORMAL": MINT, "WEAK": ORANGE, "MALEFIC": CORAL, "INACTIVE": MUTED}
 
 
@@ -116,4 +116,9 @@ def make_career_charts(report: dict, folder: Path) -> dict[str, Path]:
     fig.savefig(folder / "career-categories.png", dpi=180, facecolor=BG, bbox_inches="tight")
     plt.close(fig)
     paths["categories"] = folder / "career-categories.png"
+    try:
+        from .render_career_visual_charts import make_additional_career_charts
+    except ImportError:
+        from render_career_visual_charts import make_additional_career_charts
+    make_additional_career_charts(report, folder, paths)
     return paths

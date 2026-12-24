@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { vizColor } from '@/components/viz/ReportViz';
 export function PlanetSpectrum3D({ planets, live, label = '3D planetary field' }) {
@@ -28,10 +29,13 @@ export function PlanetSpectrum3D({ planets, live, label = '3D planetary field' }
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
         mount.appendChild(renderer.domElement);
         renderer.domElement.setAttribute('aria-label', 'Interactive three-dimensional planetary strength chart');
         renderer.domElement.setAttribute('role', 'img');
         const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0a0b0d, 0.024);
         const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
         camera.position.set(8.8, 7.2, 9.6);
         const controls = new OrbitControls(camera, renderer.domElement);
@@ -86,21 +90,42 @@ export function PlanetSpectrum3D({ planets, live, label = '3D planetary field' }
                 metalness: 0.48,
                 roughness: 0.32,
             });
-            const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1, 0.68), material);
+            const mesh = new THREE.Mesh(new RoundedBoxGeometry(0.72, 1, 0.72, 3, 0.075), material);
             mesh.position.set(x, 0.25, z);
             mesh.castShadow = true;
             mesh.receiveShadow = true;
             group.add(mesh);
-            const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.49, 0.06, 4), new THREE.MeshStandardMaterial({ color: 0xffe6a3, emissive: 0xfbbf24, emissiveIntensity: 0.55, metalness: 0.5 }));
+            const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.49, 0.06, 4), new THREE.MeshStandardMaterial({ color: 0xffd0a0, emissive: 0xff9e40, emissiveIntensity: 0.55, metalness: 0.5 }));
             cap.rotation.y = Math.PI / 4;
             cap.position.set(x, 0.55, z);
             group.add(cap);
             bars.push({ mesh, cap, baseAngle: angle });
         });
         barsRef.current = bars;
-        const center = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.9, 0.34, 48), new THREE.MeshStandardMaterial({ color: 0x111a2b, emissive: 0xfbbf24, emissiveIntensity: 0.12, metalness: 0.75 }));
+        const center = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.9, 0.34, 48), new THREE.MeshStandardMaterial({ color: 0x111a2b, emissive: 0xff9e40, emissiveIntensity: 0.12, metalness: 0.75 }));
         center.position.y = 0.12;
         group.add(center);
+        const orbitalMaterial = new THREE.MeshStandardMaterial({ color: 0xff9e40, emissive: 0xff9e40, emissiveIntensity: 1.1, metalness: 0.7, roughness: 0.2 });
+        [0.95, 1.35].forEach((radius, index) => {
+            const orbit = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.018, 8, 96), orbitalMaterial);
+            orbit.rotation.x = Math.PI / 2 + index * 0.28;
+            orbit.rotation.y = index * 0.45;
+            orbit.position.y = 0.42 + index * 0.12;
+            group.add(orbit);
+        });
+        const crystal = new THREE.Mesh(new THREE.IcosahedronGeometry(0.52, 1), new THREE.MeshStandardMaterial({ color: 0x5fa8c7, emissive: 0x5fa8c7, emissiveIntensity: 0.65, wireframe: true, transparent: true, opacity: 0.75 }));
+        crystal.position.y = 0.85;
+        group.add(crystal);
+        const particlePositions = [];
+        for (let index = 0; index < 128; index += 1) {
+            const angle = index * 2.399963;
+            const radius = 1.6 + ((index * 37) % 100) / 100 * 4.2;
+            particlePositions.push(Math.cos(angle) * radius, 0.2 + ((index * 53) % 100) / 100 * 4.8, Math.sin(angle) * radius);
+        }
+        const particleGeometry = new THREE.BufferGeometry();
+        particleGeometry.setAttribute('position', new THREE.Float32BufferAttribute(particlePositions, 3));
+        const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({ color: 0x5fa8c7, size: 0.035, transparent: true, opacity: 0.48, depthWrite: false }));
+        group.add(particles);
         const render = () => {
             controls.update();
             renderer.render(scene, camera);
@@ -144,7 +169,7 @@ export function PlanetSpectrum3D({ planets, live, label = '3D planetary field' }
             observer.disconnect();
             controls.dispose();
             scene.traverse((object) => {
-                if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
+                if (object instanceof THREE.Mesh || object instanceof THREE.Line || object instanceof THREE.Points) {
                     object.geometry.dispose();
                     const materials = Array.isArray(object.material) ? object.material : [object.material];
                     materials.forEach((material) => material.dispose());

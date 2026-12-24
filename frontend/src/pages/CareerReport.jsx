@@ -3,7 +3,7 @@ import { Activity, AudioWaveform, BarChart3, Check, ChevronRight, CircleStop, Do
 import careerSample from '@/data/career-sample.json';
 import careerFrameData from '@/data/career-demo-frames.json';
 import { Spectrum, StrengthBars, ScoreRing } from '@/components/viz/ReportViz';
-import { CareerCategoryChart, CareerStatusDistribution } from '@/components/career/CareerCharts';
+import { CareerCategoryChart, CareerStatusDistribution, CategoryBars, StatusCompositionPie, ScoreMatrixChart, ConcernGapChart, CareerFitChart, TargetTrajectory, VisualPanel } from '@/components/career/CareerCharts';
 import { CareerSections } from '@/components/career/CareerSections';
 import { PlanetSpectrum3D } from '@/components/career/PlanetSpectrum3D';
 import { ReportSwitcher } from '@/components/career/ReportSwitcher';
@@ -166,6 +166,15 @@ export default function CareerReport() {
                 <div className="panel-heading"><div><span className="panel-kicker">Five-category average</span><h2>Career category balance</h2></div><span className="unit-label">0–100 scale</span></div>
                 <CareerCategoryChart data={categories}/>
               </section>
+            </div>
+
+            <div className="visual-dashboard-grid">
+              <VisualPanel eyebrow="CATEGORY INTELLIGENCE" title="Five-category balance"><CategoryBars report={report}/></VisualPanel>
+              <VisualPanel eyebrow="STATUS COMPOSITION" title="Reading distribution"><StatusCompositionPie report={report}/></VisualPanel>
+              <VisualPanel eyebrow="ACTIVATION PRIORITIES" title="Current-to-target gaps"><ConcernGapChart report={report}/></VisualPanel>
+              <VisualPanel eyebrow="PROFESSIONAL ALIGNMENT" title="Top five career directions"><CareerFitChart report={report}/></VisualPanel>
+              <VisualPanel eyebrow="SIGNAL MATRIX" title="Twelve Nakshatra readings" className="visual-panel-wide"><ScoreMatrixChart report={report}/></VisualPanel>
+              <VisualPanel eyebrow="TARGET MODEL" title="Improvement trajectory" className="visual-panel-wide"><TargetTrajectory report={report}/></VisualPanel>
             </div>
 
             <section className="panel body-systems-panel career-strength-panel">

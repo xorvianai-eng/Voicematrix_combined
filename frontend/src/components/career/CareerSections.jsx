@@ -1,5 +1,6 @@
 import { Award, BookOpen, BriefcaseBusiness, CalendarDays, ClipboardCheck, Compass, Crown, Flag, Gem, ListChecks, ShieldAlert, Sparkles, Target, TrendingUp } from 'lucide-react';
-import { StatusPill } from '@/components/viz/ReportViz';
+import { StatusPill, vizColor } from '@/components/viz/ReportViz';
+import { CareerSectionVisual } from '@/components/career/CareerCharts';
 
 function SectionTitle({ index, title, subtitle, icon }) {
   return (
@@ -44,6 +45,7 @@ export function CareerSections({ report }) {
 
       <section id="career-categories" className="report-section">
         <SectionTitle index="02" title="Five Career Categories" subtitle="The complete professional archetype framework" icon={<Compass size={20}/>}/>
+        <CareerSectionVisual section="categories" report={report}/>
         <div className="career-category-grid">
           {report.section2_categories.map((category, index) => (<article className="career-category-card" key={category.key}>
               <span className="category-number">0{index + 1} · {category.key}</span>
@@ -57,6 +59,7 @@ export function CareerSections({ report }) {
 
       <section id="career-states" className="report-section">
         <SectionTitle index="03" title="Career Nakshatra States" subtitle="Status definitions, thresholds, and the twelve-point reference" icon={<ClipboardCheck size={20}/>}/>
+        <CareerSectionVisual section="states" report={report}/>
         <DataTable headers={['State', 'Score range', 'Description', 'Career meaning']}>
           {Object.entries(states.status_definitions).map(([status, definition]) => <tr key={status}><td><StatusBadge status={status}/></td><td>{states.score_ranges[status] ?? 'No detected signal'}</td><td>{definition.description}</td><td>{definition.meaning}</td></tr>)}
         </DataTable>
@@ -74,6 +77,7 @@ export function CareerSections({ report }) {
           <div><span>Normal</span><strong>{analysis.status_breakdown.NORMAL}</strong></div>
           <div><span>Needs activation</span><strong>{analysis.status_breakdown.WEAK + analysis.status_breakdown.MALEFIC + analysis.status_breakdown.INACTIVE}</strong></div>
         </div>
+        <CareerSectionVisual section="frequency" report={report}/>
         <h3>Nakshatra status map</h3>
         <DataTable headers={['Nakshatra', 'Category', 'Planet', 'Archetype', 'Score', 'Status']}>
           {analysis.status_map.map((item) => <tr key={item.nakshatra}><td className="table-primary">{item.nakshatra}</td><td>{item.category}</td><td>{item.planet}</td><td>{item.archetype}</td><td>{item.score.toFixed(1)}%</td><td><StatusBadge status={item.status}/></td></tr>)}
@@ -90,6 +94,7 @@ export function CareerSections({ report }) {
                 <div><h3>{item.nakshatra}</h3><p>{item.archetype} · {item.category} · {item.planet}</p></div>
                 <div className="planet-detail-score"><strong>{item.score.toFixed(1)}%</strong><StatusBadge status={item.status}/></div>
               </header>
+              <div className="mini-score-track"><i style={{ width: `${item.score}%`, background: vizColor(item.status), boxShadow: `0 0 14px ${vizColor(item.status)}55` }}/><span>{item.score.toFixed(1)}%</span></div>
               <div className="interpretation-block"><h4>Career interpretation</h4><p>{item.interpretation}</p></div>
               <div className="reading-grid">
                 <div><h4>Career expression</h4><p>{item.career_expression}</p></div>
@@ -107,6 +112,7 @@ export function CareerSections({ report }) {
         <div className="career-analysis-list">
           {report.section5_category_analysis.categories.map((category) => (<article className="career-analysis-category" key={category.category_key}>
               <header><div><span>{category.category_key}</span><h3>{category.category_name}</h3></div><strong>{category.score.toFixed(1)}%</strong></header>
+              <div className="mini-score-track category-score-track"><i style={{ width: `${category.score}%` }}/><span>{category.score.toFixed(1)}%</span></div>
               <p className="report-lead">{category.what_this_means}</p>
               <DataTable headers={['Nakshatra', 'Score', 'Status', 'Career expression']}>
                 {category.nakshatra_rows.map((item) => <tr key={item.nakshatra}><td className="table-primary">{item.nakshatra}</td><td>{item.score.toFixed(1)}%</td><td><StatusBadge status={item.status}/></td><td>{item.career_expression}</td></tr>)}
@@ -119,6 +125,7 @@ export function CareerSections({ report }) {
 
       <section id="career-concerns" className="report-section">
         <SectionTitle index="06" title="Areas of Concern" subtitle="Prioritised activation areas and their combined professional impact" icon={<ShieldAlert size={20}/>}/>
+        <CareerSectionVisual section="concerns" report={report}/>
         {report.section6_areas_of_concern.priority_list.length ? <DataTable headers={['Priority', 'Nakshatra', 'Category', 'Status', 'Current', 'Target', 'Impact']}>
           {report.section6_areas_of_concern.priority_list.map((item) => <tr key={item.nakshatra}><td>{item.priority}</td><td className="table-primary">{item.nakshatra}</td><td>{item.category}</td><td><StatusBadge status={item.status}/></td><td>{item.current_score.toFixed(1)}%</td><td>{item.target_score}%</td><td>{item.impact}</td></tr>)}
         </DataTable> : <p>No concern-priority items were generated for this scan.</p>}
@@ -145,6 +152,7 @@ export function CareerSections({ report }) {
 
       <section id="career-recommendations" className="report-section">
         <SectionTitle index="09" title="Career Recommendations" subtitle="Natural direction, secondary strengths, growth areas, and ranked professions" icon={<Award size={20}/>}/>
+        <CareerSectionVisual section="recommendations" report={report}/>
         <div className="summary-strip career-direction-strip">
           <div><span>Natural direction</span><strong className="direction-value">{recommendations.natural_direction}</strong></div>
           <div><span>Growth direction</span><strong className="direction-value">{recommendations.growth_direction}</strong></div>
@@ -173,6 +181,7 @@ export function CareerSections({ report }) {
 
       <section id="career-root-cause" className="report-section">
         <SectionTitle index="11" title="Root Cause Analysis" subtitle="How blocked and weak readings combine within each category" icon={<Target size={20}/>}/>
+        <CareerSectionVisual section="rootCause" report={report}/>
         {report.section11_root_cause.category_analysis.length ? report.section11_root_cause.category_analysis.map((category) => (<article className="root-cause-item" key={category.category}>
             <header><h3>{category.category}</h3><strong>{category.category_score.toFixed(1)}%</strong></header>
             <p>{category.root_cause}</p>
@@ -186,6 +195,7 @@ export function CareerSections({ report }) {
 
       <section id="career-activation" className="report-section">
         <SectionTitle index="12" title="Activation Protocol" subtitle="The complete three-month sequence, focus areas, and commitments" icon={<CalendarDays size={20}/>}/>
+        <CareerSectionVisual section="activation" report={report}/>
         <div className="activation-list">
           {Object.entries(report.section12_activation_plan).map(([month, plan], index) => (<article className="activation-month" key={month}>
               <span>Month {index + 1}</span><h3>{plan.focus}</h3>
@@ -199,6 +209,7 @@ export function CareerSections({ report }) {
 
       <section id="career-daily-practices" className="report-section">
         <SectionTitle index="13" title="Daily Practices" subtitle="Morning, workday, evening, and weekly integration" icon={<Sparkles size={20}/>}/>
+        <CareerSectionVisual section="practices" report={report}/>
         <div className="practice-grid">
           <ListBlock title="Morning ritual" items={report.section13_daily_practices.morning_ritual} ordered/>
           <ListBlock title="Workday integration" items={report.section13_daily_practices.workday_integration} ordered/>
@@ -209,6 +220,7 @@ export function CareerSections({ report }) {
 
       <section id="career-timeline" className="report-section">
         <SectionTitle index="14" title="Transformation Timeline" subtitle="Seven stages from first awareness to sustained professional expression" icon={<Flag size={20}/>}/>
+        <CareerSectionVisual section="timeline" report={report}/>
         <DataTable headers={['Timeline', 'Expected shift', 'Milestone']}>
           {report.section14_transformation_timeline.map((item) => <tr key={item.timeline}><td className="table-primary">{item.timeline}</td><td>{item.expectation}</td><td>{item.milestone}</td></tr>)}
         </DataTable>
@@ -216,6 +228,7 @@ export function CareerSections({ report }) {
 
       <section id="career-success" className="report-section">
         <SectionTitle index="15" title="Success Indicators" subtitle="A measured baseline and practical signs of progress" icon={<TrendingUp size={20}/>}/>
+        <CareerSectionVisual section="success" report={report}/>
         <div className="success-grid">
           {Object.entries(report.section15_success_indicators).map(([stage, items]) => <ListBlock key={stage} title={stage === 'baseline' ? 'Measured baseline' : `Month ${stage.slice(-1)}`} items={items}/>)}
         </div>
