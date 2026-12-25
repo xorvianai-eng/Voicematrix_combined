@@ -107,6 +107,8 @@ def render(report, kind, charts, output):
         if key in charts:
             add(KeepTogether([scaled_image(charts[key], doc.width, height), paragraph(caption, "caption")]))
 
+    SKIP_KEYS = {"color", "icon", "threshold"}
+
     def render_value(value, label=None, depth=0):
         if value is None or value == "":
             return
@@ -126,7 +128,7 @@ def render(report, kind, charts, output):
                 headers = []
                 for item in value:
                     for key, nested in item.items():
-                        if scalar(nested) and key not in headers:
+                        if scalar(nested) and key not in headers and key not in SKIP_KEYS:
                             headers.append(key)
                 rows = [[display(item.get(key)) for key in headers] for item in value]
                 first = 0.19 if len(headers) > 2 else 0.28
@@ -146,6 +148,8 @@ def render(report, kind, charts, output):
             return
         if isinstance(value, dict):
             for key, nested in value.items():
+                if key in SKIP_KEYS:
+                    continue
                 render_value(nested, key, depth + 1)
 
     def render_analysis(value):
@@ -174,6 +178,7 @@ def render(report, kind, charts, output):
     def detailed_profiles(rows):
         omitted = {"nakshatra", "planet", "score", "status", "archetype", "category", "interpretation", "description"}
         for index, item in enumerate(rows, 1):
+            _start = len(story)
             name = item.get("nakshatra") or item.get("planet")
             add(Paragraph(f"{index:02d} · {esc(name)} — {float(item.get('score', 0)):.1f}% · {esc(item.get('status', ''))}", styles["h2"]))
             add(score_bar(float(item.get("score", 0)), item.get("status", ""), doc.width - 36))
@@ -187,13 +192,18 @@ def render(report, kind, charts, output):
                 if key not in omitted:
                     render_value(nested, key, 1)
             add(Spacer(1, 5 * mm))
+            _chunk = story[_start:]
+            del story[_start:]
+            add(KeepTogether(_chunk))
 
     add(Spacer(1, 18 * mm))
     add(Paragraph("VOICEMATRIX · NAKSHATRA MITRA", styles["cover_brand"]))
     add(Paragraph(f'{esc(config["title"])}<br/><font color="#FF9E40">{esc(config["accent"])}</font>', styles["cover_title"]))
     add(Paragraph(esc(config["subtitle"]), styles["cover_sub"]))
     add(Spacer(1, 57 * mm))
-    add(Paragraph(f'CLIENT&nbsp;&nbsp; {esc(meta.get("client_name", "Client"))}<br/>SCAN DATE&nbsp;&nbsp; {esc(meta.get("scan_date", "—"))}<br/>REPORT ID&nbsp;&nbsp; {esc(meta.get("report_id", "VMREPORT"))}<br/>EDITION&nbsp;&nbsp; DEMONSTRATION PREVIEW', styles["cover_meta"]))
+    _rid = str(meta.get("report_id", "")).upper()
+    _edition = "DEMONSTRATION PREVIEW" if ("PREVIEW" in _rid or "DEMO" in _rid) else "CLIENT REPORT"
+    add(Paragraph(f'CLIENT&nbsp;&nbsp; {esc(meta.get("client_name", "Client"))}<br/>SCAN DATE&nbsp;&nbsp; {esc(meta.get("scan_date", "—"))}<br/>REPORT ID&nbsp;&nbsp; {esc(meta.get("report_id", "VMREPORT"))}<br/>EDITION&nbsp;&nbsp; {_edition}', styles["cover_meta"]))
     add(PageBreak())
     add(heading("contents", "Report contents"))
     add(paragraph(f"This edition uses the shared VoiceMatrix premium template and renders every generated section, all {len(points(kind, report))} readings, nested protocols, mappings, and appendix entries."))
