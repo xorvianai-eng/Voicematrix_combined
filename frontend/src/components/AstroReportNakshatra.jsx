@@ -9,6 +9,8 @@ import {
 } from "@/components/viz/ReportViz";
 import RemedyCrossSell from "@/components/RemedyCrossSell";
 import { CareerSections } from "@/components/career/CareerSections";
+import { ReportSections } from "@/components/report/ReportSections";
+import "@/report.css";
 import "@/career.css";
 
 const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -105,7 +107,7 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
         </table>
       </Panel>
 
-      {type !== "career" && concern.priority_list?.length > 0 && (
+      {type !== "career" && type !== "relationship" && concern.priority_list?.length > 0 && (
         <Panel title="Areas of concern">
           <div className="grid md:grid-cols-2 gap-3">
             {concern.priority_list.map((a) => (
@@ -122,7 +124,7 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
         </Panel>
       )}
 
-      {type !== "career" && reco && reco.primary?.category && (
+      {type !== "career" && type !== "relationship" && reco && reco.primary?.category && (
         <Panel title="Recommended career paths" className="border-cyan-400/20 bg-gradient-to-br from-cyan-400/[0.06] to-[#0C1017]" testid="career-recommendations">
           <div className="grid md:grid-cols-2 gap-6">
             <div>
@@ -152,7 +154,7 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
         </Panel>
       )}
 
-      {type !== "career" && (
+      {type !== "career" && type !== "relationship" && (
       <div>
         <h3 className="text-xl mb-4 text-slate-50" style={{ fontFamily: "Outfit, sans-serif" }}>Detailed analysis</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -180,6 +182,11 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
       {type === "career" && (
         <div className="career-shell career-app">
           <CareerSections report={{ ...report, detailed_analysis: report.detailed_analysis || report.section7_detailed_analysis || [] }} />
+        </div>
+      )}
+      {type === "relationship" && (
+        <div className="career-shell career-app universal-report-app">
+          <ReportSections type={type} report={report} />
         </div>
       )}
     </div>
