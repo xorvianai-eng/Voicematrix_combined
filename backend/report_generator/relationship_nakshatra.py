@@ -213,7 +213,11 @@ def relationship_nakshatra(hit_counts_octave4, client_info=None):
 
     # Combined impact
     if areas_of_concern:
-        combined_impact = f"Together, your {areas_of_concern[0]['status']} {areas_of_concern[0]['nakshatra']} and {areas_of_concern[1]['status'] if len(areas_of_concern) > 1 else 'other'} energies create a pattern where {areas_of_concern[0]['impact'].lower()}"
+        if len(areas_of_concern) > 1:
+            second = f"{areas_of_concern[1]['status']} {areas_of_concern[1]['nakshatra']}"
+        else:
+            second = "other"
+        combined_impact = f"Together, your {areas_of_concern[0]['status']} {areas_of_concern[0]['nakshatra']} and {second} energies create a pattern where {areas_of_concern[0]['impact'].lower()}"
     else:
         combined_impact = "Your Relationship Nakshatras are well-balanced with no immediate areas of concern."
 
