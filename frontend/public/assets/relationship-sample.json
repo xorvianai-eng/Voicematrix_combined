@@ -142,20 +142,20 @@
     }
   },
   "section4_analysis": {
-    "overall_score": 78.2,
+    "overall_score": 72.4,
     "status_breakdown": {
-      "EXALTED": 0,
-      "NORMAL": 6,
-      "WEAK": 0,
-      "MALEFIC": 6,
+      "EXALTED": 7,
+      "NORMAL": 4,
+      "WEAK": 1,
+      "MALEFIC": 0,
       "INACTIVE": 0
     },
     "status_map": [
       {
         "nakshatra": "Ashwini",
         "planet": "Ketu",
-        "score": 100.0,
-        "status": "NORMAL",
+        "score": 92.6,
+        "status": "EXALTED",
         "category": "INITIATION",
         "archetype": "The Swift Initiator",
         "golden_rule": "Initiate connection swiftly and playfully",
@@ -166,13 +166,13 @@
           "DO NOT: Overthink instead of acting on chemistry",
           "DO NOT: Wait for the 'perfect' moment that never comes"
         ],
-        "interpretation": "Your Ashwini energy is NORMAL. Initiate connection swiftly and playfully"
+        "interpretation": "Your Ashwini energy is EXALTED. Initiate connection swiftly and playfully"
       },
       {
         "nakshatra": "Rohini",
         "planet": "Moon",
-        "score": 83.5,
-        "status": "NORMAL",
+        "score": 77.3,
+        "status": "EXALTED",
         "category": "INITIATION",
         "archetype": "The Magnetic Nurturer",
         "golden_rule": "Nurture love with stability and sensuality",
@@ -183,13 +183,13 @@
           "DO NOT: Neglect physical intimacy and sensuality",
           "DO NOT: Make partners feel emotionally starved"
         ],
-        "interpretation": "Your Rohini energy is NORMAL. Nurture love with stability and sensuality"
+        "interpretation": "Your Rohini energy is EXALTED. Nurture love with stability and sensuality"
       },
       {
         "nakshatra": "Purva Phalguni",
         "planet": "Venus",
-        "score": 68.1,
-        "status": "MALEFIC",
+        "score": 63.1,
+        "status": "NORMAL",
         "category": "INITIATION",
         "archetype": "The Romantic Celebrant",
         "golden_rule": "Celebrate romance with joy and creativity",
@@ -200,13 +200,13 @@
           "DO NOT: Forget to celebrate special moments",
           "DO NOT: Neglect romance and creative expression"
         ],
-        "interpretation": "Your Purva Phalguni energy is MALEFIC. Celebrate romance with joy and creativity"
+        "interpretation": "Your Purva Phalguni energy is NORMAL. Celebrate romance with joy and creativity"
       },
       {
         "nakshatra": "Mrigashirsha",
         "planet": "Mars",
-        "score": 92.3,
-        "status": "NORMAL",
+        "score": 85.5,
+        "status": "EXALTED",
         "category": "COMMUNICATION",
         "archetype": "The Gentle Seeker",
         "golden_rule": "Communicate with gentle curiosity",
@@ -217,13 +217,13 @@
           "DO NOT: Force conversations that don't flow naturally",
           "DO NOT: Miss opportunities for gentle discovery"
         ],
-        "interpretation": "Your Mrigashirsha energy is NORMAL. Communicate with gentle curiosity"
+        "interpretation": "Your Mrigashirsha energy is EXALTED. Communicate with gentle curiosity"
       },
       {
         "nakshatra": "Shravana",
         "planet": "Moon",
-        "score": 62.6,
-        "status": "MALEFIC",
+        "score": 58.0,
+        "status": "NORMAL",
         "category": "COMMUNICATION",
         "archetype": "The Deep Listener",
         "golden_rule": "Listen deeply and learn from your partner",
@@ -234,13 +234,13 @@
           "DO NOT: Dismiss your partner's feelings",
           "DO NOT: Assume you know what they mean"
         ],
-        "interpretation": "Your Shravana energy is MALEFIC. Listen deeply and learn from your partner"
+        "interpretation": "Your Shravana energy is NORMAL. Listen deeply and learn from your partner"
       },
       {
         "nakshatra": "Ardra",
         "planet": "Rahu",
-        "score": 76.9,
-        "status": "MALEFIC",
+        "score": 71.2,
+        "status": "EXALTED",
         "category": "COMMUNICATION",
         "archetype": "The Emotional Transformer",
         "golden_rule": "Transform through emotional honesty",
@@ -251,13 +251,13 @@
           "DO NOT: Avoid necessary confrontations",
           "DO NOT: Let conflicts remain unresolved"
         ],
-        "interpretation": "Your Ardra energy is MALEFIC. Transform through emotional honesty"
+        "interpretation": "Your Ardra energy is EXALTED. Transform through emotional honesty"
       },
       {
         "nakshatra": "Bharani",
         "planet": "Venus",
-        "score": 52.7,
-        "status": "MALEFIC",
+        "score": 48.8,
+        "status": "WEAK",
         "category": "COMMITMENT",
         "archetype": "The Committed Sustainer",
         "golden_rule": "Sustain commitment through challenges",
@@ -268,13 +268,13 @@
           "DO NOT: Abandon partners during difficult times",
           "DO NOT: Let commitment fears drive your decisions"
         ],
-        "interpretation": "Your Bharani energy is MALEFIC. Sustain commitment through challenges"
+        "interpretation": "Your Bharani energy is WEAK. Sustain commitment through challenges"
       },
       {
         "nakshatra": "Uttara Phalguni",
         "planet": "Sun",
-        "score": 89.0,
-        "status": "NORMAL",
+        "score": 82.4,
+        "status": "EXALTED",
         "category": "COMMITMENT",
         "archetype": "The Equal Partner",
         "golden_rule": "Partner as equal; build balanced partnership",
@@ -285,13 +285,13 @@
           "DO NOT: Accept unequal treatment",
           "DO NOT: Lose yourself in the relationship"
         ],
-        "interpretation": "Your Uttara Phalguni energy is NORMAL. Partner as equal; build balanced partnership"
+        "interpretation": "Your Uttara Phalguni energy is EXALTED. Partner as equal; build balanced partnership"
       },
       {
         "nakshatra": "Purva Ashadha",
         "planet": "Venus",
-        "score": 72.5,
-        "status": "MALEFIC",
+        "score": 67.2,
+        "status": "NORMAL",
         "category": "COMMITMENT",
         "archetype": "The Victorious Protector",
         "golden_rule": "Protect and champion your partner's success",
@@ -302,13 +302,13 @@
           "DO NOT: Feel threatened by their success",
           "DO NOT: Withhold support and encouragement"
         ],
-        "interpretation": "Your Purva Ashadha energy is MALEFIC. Protect and champion your partner's success"
+        "interpretation": "Your Purva Ashadha energy is NORMAL. Protect and champion your partner's success"
       },
       {
         "nakshatra": "Revati",
         "planet": "Mercury",
-        "score": 80.2,
-        "status": "NORMAL",
+        "score": 74.3,
+        "status": "EXALTED",
         "category": "HEALING",
         "archetype": "The Compassionate Completer",
         "golden_rule": "Complete the emotional cycle with compassion",
@@ -319,13 +319,13 @@
           "DO NOT: Abandon partners mid-conflict",
           "DO NOT: Let resentments accumulate"
         ],
-        "interpretation": "Your Revati energy is NORMAL. Complete the emotional cycle with compassion"
+        "interpretation": "Your Revati energy is EXALTED. Complete the emotional cycle with compassion"
       },
       {
         "nakshatra": "Punarvasu",
         "planet": "Jupiter",
-        "score": 64.8,
-        "status": "MALEFIC",
+        "score": 60.0,
+        "status": "NORMAL",
         "category": "HEALING",
         "archetype": "The Renewer",
         "golden_rule": "Renew love after conflict; return to connection",
@@ -336,13 +336,13 @@
           "DO NOT: Reopen healed wounds",
           "DO NOT: Stay distant after conflicts"
         ],
-        "interpretation": "Your Punarvasu energy is MALEFIC. Renew love after conflict; return to connection"
+        "interpretation": "Your Punarvasu energy is NORMAL. Renew love after conflict; return to connection"
       },
       {
         "nakshatra": "Uttara Ashadha",
         "planet": "Sun",
-        "score": 95.6,
-        "status": "NORMAL",
+        "score": 88.5,
+        "status": "EXALTED",
         "category": "HEALING",
         "archetype": "The Expansive Healer",
         "golden_rule": "Expand love through shared growth",
@@ -353,12 +353,12 @@
           "DO NOT: Resist growth and change",
           "DO NOT: Settle for stagnation"
         ],
-        "interpretation": "Your Uttara Ashadha energy is NORMAL. Expand love through shared growth"
+        "interpretation": "Your Uttara Ashadha energy is EXALTED. Expand love through shared growth"
       }
     ],
     "category_breakdown": {
       "initiation": {
-        "score": 83.9,
+        "score": 77.7,
         "nakshatras": [
           "Ashwini",
           "Rohini",
@@ -366,7 +366,7 @@
         ]
       },
       "communication": {
-        "score": 77.3,
+        "score": 71.6,
         "nakshatras": [
           "Mrigashirsha",
           "Shravana",
@@ -374,7 +374,7 @@
         ]
       },
       "commitment": {
-        "score": 71.4,
+        "score": 66.1,
         "nakshatras": [
           "Bharani",
           "Uttara Phalguni",
@@ -382,7 +382,7 @@
         ]
       },
       "healing": {
-        "score": 80.2,
+        "score": 74.3,
         "nakshatras": [
           "Revati",
           "Punarvasu",
@@ -397,31 +397,13 @@
         "priority": 1,
         "nakshatra": "Bharani",
         "category": "COMMITMENT",
-        "status": "MALEFIC",
-        "current_score": 52.7,
-        "target_score": 50,
-        "impact": "Your MALEFIC Bharani is creating relationship blocks: Commitment phobia; infidelity; abandonment fears"
-      },
-      {
-        "priority": 2,
-        "nakshatra": "Shravana",
-        "category": "COMMUNICATION",
-        "status": "MALEFIC",
-        "current_score": 62.6,
-        "target_score": 50,
-        "impact": "Your MALEFIC Shravana is creating relationship blocks: Chronic misunderstandings; emotional loneliness"
-      },
-      {
-        "priority": 3,
-        "nakshatra": "Punarvasu",
-        "category": "HEALING",
-        "status": "MALEFIC",
-        "current_score": 64.8,
-        "target_score": 50,
-        "impact": "Your MALEFIC Punarvasu is creating relationship blocks: Grudges; inability to move past hurts"
+        "status": "WEAK",
+        "current_score": 48.8,
+        "target_score": 70,
+        "impact": "Your WEAK Bharani needs activation: Commitment phobia; infidelity; abandonment fears"
       }
     ],
-    "combined_impact": "Together, your MALEFIC Bharani and MALEFIC energies create a pattern where your malefic bharani is creating relationship blocks: commitment phobia; infidelity; abandonment fears"
+    "combined_impact": "Together, your WEAK Bharani and other energies create a pattern where your weak bharani needs activation: commitment phobia; infidelity; abandonment fears"
   },
   "section6_golden_rules": [
     {
@@ -501,8 +483,8 @@
     {
       "nakshatra": "Ashwini",
       "planet": "Ketu",
-      "score": 100.0,
-      "status": "NORMAL",
+      "score": 92.6,
+      "status": "EXALTED",
       "category": "INITIATION",
       "archetype": "The Swift Initiator",
       "golden_rule": "Initiate connection swiftly and playfully",
@@ -513,13 +495,13 @@
         "DO NOT: Overthink instead of acting on chemistry",
         "DO NOT: Wait for the 'perfect' moment that never comes"
       ],
-      "interpretation": "Your Ashwini energy is NORMAL. Initiate connection swiftly and playfully"
+      "interpretation": "Your Ashwini energy is EXALTED. Initiate connection swiftly and playfully"
     },
     {
       "nakshatra": "Rohini",
       "planet": "Moon",
-      "score": 83.5,
-      "status": "NORMAL",
+      "score": 77.3,
+      "status": "EXALTED",
       "category": "INITIATION",
       "archetype": "The Magnetic Nurturer",
       "golden_rule": "Nurture love with stability and sensuality",
@@ -530,13 +512,13 @@
         "DO NOT: Neglect physical intimacy and sensuality",
         "DO NOT: Make partners feel emotionally starved"
       ],
-      "interpretation": "Your Rohini energy is NORMAL. Nurture love with stability and sensuality"
+      "interpretation": "Your Rohini energy is EXALTED. Nurture love with stability and sensuality"
     },
     {
       "nakshatra": "Purva Phalguni",
       "planet": "Venus",
-      "score": 68.1,
-      "status": "MALEFIC",
+      "score": 63.1,
+      "status": "NORMAL",
       "category": "INITIATION",
       "archetype": "The Romantic Celebrant",
       "golden_rule": "Celebrate romance with joy and creativity",
@@ -547,13 +529,13 @@
         "DO NOT: Forget to celebrate special moments",
         "DO NOT: Neglect romance and creative expression"
       ],
-      "interpretation": "Your Purva Phalguni energy is MALEFIC. Celebrate romance with joy and creativity"
+      "interpretation": "Your Purva Phalguni energy is NORMAL. Celebrate romance with joy and creativity"
     },
     {
       "nakshatra": "Mrigashirsha",
       "planet": "Mars",
-      "score": 92.3,
-      "status": "NORMAL",
+      "score": 85.5,
+      "status": "EXALTED",
       "category": "COMMUNICATION",
       "archetype": "The Gentle Seeker",
       "golden_rule": "Communicate with gentle curiosity",
@@ -564,13 +546,13 @@
         "DO NOT: Force conversations that don't flow naturally",
         "DO NOT: Miss opportunities for gentle discovery"
       ],
-      "interpretation": "Your Mrigashirsha energy is NORMAL. Communicate with gentle curiosity"
+      "interpretation": "Your Mrigashirsha energy is EXALTED. Communicate with gentle curiosity"
     },
     {
       "nakshatra": "Shravana",
       "planet": "Moon",
-      "score": 62.6,
-      "status": "MALEFIC",
+      "score": 58.0,
+      "status": "NORMAL",
       "category": "COMMUNICATION",
       "archetype": "The Deep Listener",
       "golden_rule": "Listen deeply and learn from your partner",
@@ -581,13 +563,13 @@
         "DO NOT: Dismiss your partner's feelings",
         "DO NOT: Assume you know what they mean"
       ],
-      "interpretation": "Your Shravana energy is MALEFIC. Listen deeply and learn from your partner"
+      "interpretation": "Your Shravana energy is NORMAL. Listen deeply and learn from your partner"
     },
     {
       "nakshatra": "Ardra",
       "planet": "Rahu",
-      "score": 76.9,
-      "status": "MALEFIC",
+      "score": 71.2,
+      "status": "EXALTED",
       "category": "COMMUNICATION",
       "archetype": "The Emotional Transformer",
       "golden_rule": "Transform through emotional honesty",
@@ -598,13 +580,13 @@
         "DO NOT: Avoid necessary confrontations",
         "DO NOT: Let conflicts remain unresolved"
       ],
-      "interpretation": "Your Ardra energy is MALEFIC. Transform through emotional honesty"
+      "interpretation": "Your Ardra energy is EXALTED. Transform through emotional honesty"
     },
     {
       "nakshatra": "Bharani",
       "planet": "Venus",
-      "score": 52.7,
-      "status": "MALEFIC",
+      "score": 48.8,
+      "status": "WEAK",
       "category": "COMMITMENT",
       "archetype": "The Committed Sustainer",
       "golden_rule": "Sustain commitment through challenges",
@@ -615,13 +597,13 @@
         "DO NOT: Abandon partners during difficult times",
         "DO NOT: Let commitment fears drive your decisions"
       ],
-      "interpretation": "Your Bharani energy is MALEFIC. Sustain commitment through challenges"
+      "interpretation": "Your Bharani energy is WEAK. Sustain commitment through challenges"
     },
     {
       "nakshatra": "Uttara Phalguni",
       "planet": "Sun",
-      "score": 89.0,
-      "status": "NORMAL",
+      "score": 82.4,
+      "status": "EXALTED",
       "category": "COMMITMENT",
       "archetype": "The Equal Partner",
       "golden_rule": "Partner as equal; build balanced partnership",
@@ -632,13 +614,13 @@
         "DO NOT: Accept unequal treatment",
         "DO NOT: Lose yourself in the relationship"
       ],
-      "interpretation": "Your Uttara Phalguni energy is NORMAL. Partner as equal; build balanced partnership"
+      "interpretation": "Your Uttara Phalguni energy is EXALTED. Partner as equal; build balanced partnership"
     },
     {
       "nakshatra": "Purva Ashadha",
       "planet": "Venus",
-      "score": 72.5,
-      "status": "MALEFIC",
+      "score": 67.2,
+      "status": "NORMAL",
       "category": "COMMITMENT",
       "archetype": "The Victorious Protector",
       "golden_rule": "Protect and champion your partner's success",
@@ -649,13 +631,13 @@
         "DO NOT: Feel threatened by their success",
         "DO NOT: Withhold support and encouragement"
       ],
-      "interpretation": "Your Purva Ashadha energy is MALEFIC. Protect and champion your partner's success"
+      "interpretation": "Your Purva Ashadha energy is NORMAL. Protect and champion your partner's success"
     },
     {
       "nakshatra": "Revati",
       "planet": "Mercury",
-      "score": 80.2,
-      "status": "NORMAL",
+      "score": 74.3,
+      "status": "EXALTED",
       "category": "HEALING",
       "archetype": "The Compassionate Completer",
       "golden_rule": "Complete the emotional cycle with compassion",
@@ -666,13 +648,13 @@
         "DO NOT: Abandon partners mid-conflict",
         "DO NOT: Let resentments accumulate"
       ],
-      "interpretation": "Your Revati energy is NORMAL. Complete the emotional cycle with compassion"
+      "interpretation": "Your Revati energy is EXALTED. Complete the emotional cycle with compassion"
     },
     {
       "nakshatra": "Punarvasu",
       "planet": "Jupiter",
-      "score": 64.8,
-      "status": "MALEFIC",
+      "score": 60.0,
+      "status": "NORMAL",
       "category": "HEALING",
       "archetype": "The Renewer",
       "golden_rule": "Renew love after conflict; return to connection",
@@ -683,13 +665,13 @@
         "DO NOT: Reopen healed wounds",
         "DO NOT: Stay distant after conflicts"
       ],
-      "interpretation": "Your Punarvasu energy is MALEFIC. Renew love after conflict; return to connection"
+      "interpretation": "Your Punarvasu energy is NORMAL. Renew love after conflict; return to connection"
     },
     {
       "nakshatra": "Uttara Ashadha",
       "planet": "Sun",
-      "score": 95.6,
-      "status": "NORMAL",
+      "score": 88.5,
+      "status": "EXALTED",
       "category": "HEALING",
       "archetype": "The Expansive Healer",
       "golden_rule": "Expand love through shared growth",
@@ -700,27 +682,27 @@
         "DO NOT: Resist growth and change",
         "DO NOT: Settle for stagnation"
       ],
-      "interpretation": "Your Uttara Ashadha energy is NORMAL. Expand love through shared growth"
+      "interpretation": "Your Uttara Ashadha energy is EXALTED. Expand love through shared growth"
     }
   ],
   "section8_root_cause": {
-    "overall_score": 78.2,
+    "overall_score": 72.4,
     "category_scores": {
-      "INITIATION": 83.9,
-      "COMMUNICATION": 77.3,
-      "COMMITMENT": 71.4,
-      "HEALING": 80.2
+      "INITIATION": 77.7,
+      "COMMUNICATION": 71.6,
+      "COMMITMENT": 66.1,
+      "HEALING": 74.3
     },
     "patterns": {},
-    "complete_cycle": "Together, your MALEFIC Bharani and MALEFIC energies create a pattern where your malefic bharani is creating relationship blocks: commitment phobia; infidelity; abandonment fears"
+    "complete_cycle": "Together, your WEAK Bharani and other energies create a pattern where your weak bharani needs activation: commitment phobia; infidelity; abandonment fears"
   },
   "section9_superpowers": {
     "list": [
       {
         "nakshatra": "Ashwini",
         "planet": "Ketu",
-        "score": 100.0,
-        "status": "NORMAL",
+        "score": 92.6,
+        "status": "EXALTED",
         "category": "INITIATION",
         "archetype": "The Swift Initiator",
         "golden_rule": "Initiate connection swiftly and playfully",
@@ -731,13 +713,13 @@
           "DO NOT: Overthink instead of acting on chemistry",
           "DO NOT: Wait for the 'perfect' moment that never comes"
         ],
-        "interpretation": "Your Ashwini energy is NORMAL. Initiate connection swiftly and playfully"
+        "interpretation": "Your Ashwini energy is EXALTED. Initiate connection swiftly and playfully"
       },
       {
         "nakshatra": "Rohini",
         "planet": "Moon",
-        "score": 83.5,
-        "status": "NORMAL",
+        "score": 77.3,
+        "status": "EXALTED",
         "category": "INITIATION",
         "archetype": "The Magnetic Nurturer",
         "golden_rule": "Nurture love with stability and sensuality",
@@ -748,13 +730,13 @@
           "DO NOT: Neglect physical intimacy and sensuality",
           "DO NOT: Make partners feel emotionally starved"
         ],
-        "interpretation": "Your Rohini energy is NORMAL. Nurture love with stability and sensuality"
+        "interpretation": "Your Rohini energy is EXALTED. Nurture love with stability and sensuality"
       },
       {
         "nakshatra": "Mrigashirsha",
         "planet": "Mars",
-        "score": 92.3,
-        "status": "NORMAL",
+        "score": 85.5,
+        "status": "EXALTED",
         "category": "COMMUNICATION",
         "archetype": "The Gentle Seeker",
         "golden_rule": "Communicate with gentle curiosity",
@@ -765,13 +747,13 @@
           "DO NOT: Force conversations that don't flow naturally",
           "DO NOT: Miss opportunities for gentle discovery"
         ],
-        "interpretation": "Your Mrigashirsha energy is NORMAL. Communicate with gentle curiosity"
+        "interpretation": "Your Mrigashirsha energy is EXALTED. Communicate with gentle curiosity"
       },
       {
         "nakshatra": "Ardra",
         "planet": "Rahu",
-        "score": 76.9,
-        "status": "MALEFIC",
+        "score": 71.2,
+        "status": "EXALTED",
         "category": "COMMUNICATION",
         "archetype": "The Emotional Transformer",
         "golden_rule": "Transform through emotional honesty",
@@ -782,13 +764,13 @@
           "DO NOT: Avoid necessary confrontations",
           "DO NOT: Let conflicts remain unresolved"
         ],
-        "interpretation": "Your Ardra energy is MALEFIC. Transform through emotional honesty"
+        "interpretation": "Your Ardra energy is EXALTED. Transform through emotional honesty"
       },
       {
         "nakshatra": "Uttara Phalguni",
         "planet": "Sun",
-        "score": 89.0,
-        "status": "NORMAL",
+        "score": 82.4,
+        "status": "EXALTED",
         "category": "COMMITMENT",
         "archetype": "The Equal Partner",
         "golden_rule": "Partner as equal; build balanced partnership",
@@ -799,30 +781,13 @@
           "DO NOT: Accept unequal treatment",
           "DO NOT: Lose yourself in the relationship"
         ],
-        "interpretation": "Your Uttara Phalguni energy is NORMAL. Partner as equal; build balanced partnership"
-      },
-      {
-        "nakshatra": "Purva Ashadha",
-        "planet": "Venus",
-        "score": 72.5,
-        "status": "MALEFIC",
-        "category": "COMMITMENT",
-        "archetype": "The Victorious Protector",
-        "golden_rule": "Protect and champion your partner's success",
-        "when_honored": "Partners feel supported and victorious together",
-        "when_violated": "Competition with partner; lack of support",
-        "anti_patterns": [
-          "DO NOT: Compete with your partner",
-          "DO NOT: Feel threatened by their success",
-          "DO NOT: Withhold support and encouragement"
-        ],
-        "interpretation": "Your Purva Ashadha energy is MALEFIC. Protect and champion your partner's success"
+        "interpretation": "Your Uttara Phalguni energy is EXALTED. Partner as equal; build balanced partnership"
       },
       {
         "nakshatra": "Revati",
         "planet": "Mercury",
-        "score": 80.2,
-        "status": "NORMAL",
+        "score": 74.3,
+        "status": "EXALTED",
         "category": "HEALING",
         "archetype": "The Compassionate Completer",
         "golden_rule": "Complete the emotional cycle with compassion",
@@ -833,13 +798,13 @@
           "DO NOT: Abandon partners mid-conflict",
           "DO NOT: Let resentments accumulate"
         ],
-        "interpretation": "Your Revati energy is NORMAL. Complete the emotional cycle with compassion"
+        "interpretation": "Your Revati energy is EXALTED. Complete the emotional cycle with compassion"
       },
       {
         "nakshatra": "Uttara Ashadha",
         "planet": "Sun",
-        "score": 95.6,
-        "status": "NORMAL",
+        "score": 88.5,
+        "status": "EXALTED",
         "category": "HEALING",
         "archetype": "The Expansive Healer",
         "golden_rule": "Expand love through shared growth",
@@ -850,28 +815,13 @@
           "DO NOT: Resist growth and change",
           "DO NOT: Settle for stagnation"
         ],
-        "interpretation": "Your Uttara Ashadha energy is NORMAL. Expand love through shared growth"
+        "interpretation": "Your Uttara Ashadha energy is EXALTED. Expand love through shared growth"
       }
     ],
     "how_to_leverage": "Apply your strongest relationship energies daily."
   },
   "section10_activation_plan": {
     "first_principles": [
-      {
-        "nakshatra": "Purva Phalguni",
-        "stop": "Relationships lack joy; become dull and routine",
-        "start": "Celebrate romance with joy and creativity"
-      },
-      {
-        "nakshatra": "Shravana",
-        "stop": "Chronic misunderstandings; emotional loneliness",
-        "start": "Listen deeply and learn from your partner"
-      },
-      {
-        "nakshatra": "Ardra",
-        "stop": "Unresolved conflicts; emotional volatility",
-        "start": "Transform through emotional honesty"
-      },
       {
         "nakshatra": "Bharani",
         "stop": "Commitment phobia; infidelity; abandonment fears",
@@ -885,18 +835,8 @@
       ],
       "protocol": [
         {
-          "area": "Purva Phalguni",
-          "practice": "Honor the Golden Rule: Celebrate romance with joy and creativity",
-          "commitment": "10–15 minutes daily"
-        },
-        {
-          "area": "Shravana",
-          "practice": "Honor the Golden Rule: Listen deeply and learn from your partner",
-          "commitment": "10–15 minutes daily"
-        },
-        {
-          "area": "Ardra",
-          "practice": "Honor the Golden Rule: Transform through emotional honesty",
+          "area": "Bharani",
+          "practice": "Honor the Golden Rule: Sustain commitment through challenges",
           "commitment": "10–15 minutes daily"
         }
       ],
@@ -905,18 +845,18 @@
     "month2": {
       "protocol": [
         {
-          "area": "Bharani",
-          "practice": "Honor the Golden Rule: Sustain commitment through challenges",
+          "area": "Purva Phalguni",
+          "practice": "Honor the Golden Rule: Celebrate romance with joy and creativity",
+          "commitment": "Daily practice plus weekly review"
+        },
+        {
+          "area": "Shravana",
+          "practice": "Honor the Golden Rule: Listen deeply and learn from your partner",
           "commitment": "Daily practice plus weekly review"
         },
         {
           "area": "Purva Ashadha",
           "practice": "Honor the Golden Rule: Protect and champion your partner's success",
-          "commitment": "Daily practice plus weekly review"
-        },
-        {
-          "area": "Punarvasu",
-          "practice": "Honor the Golden Rule: Renew love after conflict; return to connection",
           "commitment": "Daily practice plus weekly review"
         }
       ],
@@ -1005,11 +945,11 @@
   ],
   "section13_success_indicators": {
     "baseline": [
-      "Overall Relationship Score: 78.2%",
-      "Initiation Category: 83.9%",
-      "Communication Category: 77.3%",
-      "Commitment Category: 71.4%",
-      "Healing Category: 80.2%"
+      "Overall Relationship Score: 72.4%",
+      "Initiation Category: 77.7%",
+      "Communication Category: 71.6%",
+      "Commitment Category: 66.1%",
+      "Healing Category: 74.3%"
     ],
     "month1": [
       "All categories now above 50%",
@@ -1040,10 +980,10 @@
     "boundary": "This is a voluntary reflection exercise, not a compatibility verdict or a substitute for professional support."
   },
   "section15_conclusion": {
-    "overall_score": 78.2,
+    "overall_score": 72.4,
     "strength_category": "INITIATION",
     "growth_category": "COMMITMENT",
-    "recurring_pattern": "Together, your MALEFIC Bharani and MALEFIC energies create a pattern where your malefic bharani is creating relationship blocks: commitment phobia; infidelity; abandonment fears",
+    "recurring_pattern": "Together, your WEAK Bharani and other energies create a pattern where your weak bharani needs activation: commitment phobia; infidelity; abandonment fears",
     "inaction_consequences": [
       "COMMITMENT: Repeating commitment fears; partners who question your reliability",
       "COMMUNICATION: Persistent misunderstandings; emotional loneliness even in relationships"

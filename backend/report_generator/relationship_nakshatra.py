@@ -61,6 +61,47 @@ RELATIONSHIP_REPORT_MAPPING = [
 NAKSHATRA_NOTE_MAP = {nak: row["note"] for nak, row in load_nakshatra_map().items()}
 
 
+# --- scoring calibration + threshold helpers ---
+DENOMINATOR_FACTOR = 1.08
+
+
+def _threshold_num(v):
+    if isinstance(v, dict):
+        return v.get("min", 0)
+    if isinstance(v, (tuple, list)):
+        return v[0] if v else 0
+    try:
+        return float(v)
+    except Exception:
+        return 0
+
+
+def _get_thresholds():
+    th = {"EXALTED": 70, "NORMAL": 50, "WEAK": 20, "MALEFIC": 0}
+    if isinstance(SCORE_THRESHOLDS, dict):
+        for k in ("EXALTED", "NORMAL", "WEAK", "MALEFIC"):
+            if k in SCORE_THRESHOLDS:
+                th[k] = _threshold_num(SCORE_THRESHOLDS[k])
+    return th
+
+
+def _status_for(score, hits, thresholds):
+    if hits == 0:
+        return "INACTIVE"
+    for status in ("EXALTED", "NORMAL", "WEAK"):
+        if score >= thresholds.get(status, 0):
+            return status
+    return "MALEFIC"
+
+
+def _score_from_hits(hits, max_hits):
+    if not max_hits:
+        return 0.0
+    denom = max_hits * DENOMINATOR_FACTOR
+    return round(min(100.0, (hits / denom) * 100.0), 1)
+
+
+
 def relationship_nakshatra(hit_counts_octave4, client_info=None):
     """
     Generates Relationship Nakshatra Frequency Analysis report using REAL VBS scoring logic.
@@ -91,23 +132,13 @@ def relationship_nakshatra(hit_counts_octave4, client_info=None):
     nakshatra_results = []
     status_counts = {"EXALTED": 0, "NORMAL": 0, "WEAK": 0, "MALEFIC": 0, "INACTIVE": 0}
 
+    thresholds = _get_thresholds()
+
     for nak in RELATIONSHIP_REPORT_NAKSHATRAS:
         hits = naks_hits[nak]
-
-        # Determine status using same logic as full_nakshatra
-        if hits == 0:
-            status = "INACTIVE"
-        elif hits < avg_hits:
-            status = "MALEFIC"
-        elif hits < 1.5 * avg_hits:
-            status = "NORMAL"
-        else:
-            status = "EXALTED"
-
+        score_pct = _score_from_hits(hits, max_hits)
+        status = _status_for(score_pct, hits, thresholds)
         status_counts[status] += 1
-
-        # Calculate score percentage based on max hits
-        score_pct = round((hits / max_hits) * 100, 1) if max_hits else 0
 
         # Get category for this nakshatra
         category = "Other"
