@@ -16,7 +16,9 @@ function DataTable({ rows }) {
   return <div className="table-wrap"><table><thead><tr>{headers.map((key) => <th key={key}>{humanize(key)}</th>)}</tr></thead><tbody>{rows.map((row, index) => <tr key={index}>{headers.map((key) => <td key={key} className={key === headers[0] ? 'table-primary' : ''}>{key === 'status' ? <StatusPill status={row[key]} /> : display(row[key])}</td>)}</tr>)}</tbody></table></div>;
 }
 
+const SKIP_KEYS = ['color', 'icon', 'threshold'];
 function RenderValue({ value, label, depth = 0 }) {
+  if (label && SKIP_KEYS.includes(String(label).toLowerCase())) return null;
   if (value == null || value === '') return null;
   if (isScalar(value)) return <div className="report-scalar-row">{label && <h4>{humanize(label)}</h4>}<p className={typeof value === 'string' && value.includes('\n') ? 'report-preline' : ''}>{display(value)}</p></div>;
   if (Array.isArray(value)) {
@@ -75,7 +77,7 @@ function SectionContent({ sectionKey, value }) {
 
 export function ReportSections({ type, report }) {
   return <div className="full-report career-full-report">{reportSections(type).map((section) => <section id={section.id} className="report-section" key={section.key}>
-    <div className="report-section-title"><div className="section-index">{section.index}</div><div><span>{section.index}</span><h2>{section.title}</h2><p>{section.subtitle}</p></div></div>
+    <div className="report-section-title"><div className="section-index">{section.index}</div><div><h2>{section.title}</h2><p>{section.subtitle}</p></div></div>
     <ReportSectionVisual type={type} report={report} sectionKey={section.key} />
     <SectionContent sectionKey={section.key} value={report[section.key]} />
   </section>)}</div>;

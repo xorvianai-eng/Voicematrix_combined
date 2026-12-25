@@ -19,13 +19,13 @@
   margin: 0 0 28px;
 }
 .report-data-group {
-  margin: 18px 0 0;
-  padding-top: 16px;
+  margin: 10px 0 0;
+  padding-top: 8px;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 .report-data-group > h4,
 .report-scalar-row > h4 {
-  margin: 0 0 10px;
+  margin: 0 0 4px;
   color: #5fa8c7;
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
@@ -34,33 +34,33 @@
   text-transform: uppercase;
 }
 .report-scalar-row {
-  margin: 0 0 17px;
+  margin: 0 0 8px;
 }
 .report-scalar-row p,
 .report-object-row p {
   margin: 0;
   color: #b8bcc4;
-  line-height: 1.7;
+  line-height: 1.55;
 }
 .report-object-list {
   display: grid;
-  gap: 12px;
+  gap: 8px;
 }
 .report-object-row {
   min-width: 0;
-  padding: 14px 0;
+  padding: 8px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.055);
 }
 .report-object-row > h5 {
-  margin: 0 0 12px;
+  margin: 0 0 6px;
   color: #ff9e40;
   font-family: "Outfit", sans-serif;
   font-size: 18px;
   font-weight: 500;
 }
 .report-object-row .report-data-group {
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 6px;
+  padding-top: 4px;
 }
 .report-preline {
   white-space: pre-line;
@@ -97,8 +97,8 @@
     letter-spacing: -0.035em;
   }
   .report-data-group {
-    margin-top: 14px;
-    padding-top: 13px;
+    margin-top: 10px;
+    padding-top: 8px;
   }
   .report-object-row > h5 {
     font-size: 16px;
