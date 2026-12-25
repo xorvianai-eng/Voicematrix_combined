@@ -1,0 +1,106 @@
+.universal-report-app .report-heading h1 {
+  max-width: 100%;
+  overflow-wrap: normal;
+}
+.universal-report-app .report-section,
+.report-data-group,
+.report-object-list,
+.report-object-row {
+  min-width: 0;
+  max-width: 100%;
+}
+.report-data-group .table-wrap {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.universal-report-app .report-section .visual-panel {
+  margin: 0 0 28px;
+}
+.report-data-group {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.report-data-group > h4,
+.report-scalar-row > h4 {
+  margin: 0 0 10px;
+  color: #5fa8c7;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.report-scalar-row {
+  margin: 0 0 17px;
+}
+.report-scalar-row p,
+.report-object-row p {
+  margin: 0;
+  color: #b8bcc4;
+  line-height: 1.7;
+}
+.report-object-list {
+  display: grid;
+  gap: 12px;
+}
+.report-object-row {
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+}
+.report-object-row > h5 {
+  margin: 0 0 12px;
+  color: #ff9e40;
+  font-family: "Outfit", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+}
+.report-object-row .report-data-group {
+  margin-top: 12px;
+  padding-top: 10px;
+}
+.report-preline {
+  white-space: pre-line;
+}
+.visual-empty {
+  padding: 22px 0;
+  color: #9a9aab;
+  border-top: 1px dashed #343943;
+  border-bottom: 1px dashed #343943;
+  font-size: 13px;
+}
+.visual-method-note {
+  margin: 4px 0 0;
+  color: #9a9aab;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.universal-report-app .planet-detail .report-object-list {
+  margin-top: 18px;
+}
+.universal-report-app .planet-detail .report-data-group {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+.universal-report-app .report-section > .report-data-group > .report-object-list {
+  gap: 4px;
+}
+.universal-report-app .report-section > .report-data-group > h4 {
+  display: none;
+}
+@media (max-width: 720px) {
+  .universal-report-app .report-heading h1 {
+    font-size: clamp(26px, 7.6vw, 32px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+  .report-data-group {
+    margin-top: 14px;
+    padding-top: 13px;
+  }
+  .report-object-row > h5 {
+    font-size: 16px;
+  }
+}

@@ -188,11 +188,61 @@ def relationship_nakshatra(hit_counts_octave4, client_info=None):
 
     # ========== SUPERPOWERS ==========
     superpowers = [n for n in nakshatra_results if n["score"] >= 70]
+    ranked_categories = sorted(category_scores, key=category_scores.get)
+    growth_category = ranked_categories[0] if ranked_categories else ""
+    strength_category = ranked_categories[-1] if ranked_categories else ""
+
+    activation_items = malefic_inactive + weak
+    def protocol_rows(items, commitment):
+        return [{
+            "area": item["nakshatra"],
+            "practice": f"Honor the Golden Rule: {item['golden_rule']}",
+            "commitment": commitment,
+        } for item in items]
+
+    activation_plan = {
+        "first_principles": [{
+            "nakshatra": item["nakshatra"],
+            "stop": item["when_violated"],
+            "start": item["golden_rule"],
+        } for item in activation_items[:4]],
+        "month1": {
+            "focus_categories": ranked_categories[:2],
+            "protocol": protocol_rows(activation_items[:3], "10–15 minutes daily"),
+            "goal": "Raise deficient frequencies to 50%+",
+        },
+        "month2": {
+            "protocol": protocol_rows((activation_items[3:] + normal)[:3], "Daily practice plus weekly review"),
+            "goal": "Bring Weak Nakshatras to Normal",
+        },
+        "month3": {
+            "protocol": protocol_rows((superpowers or normal)[:3], "Maintain strengths through conscious practice"),
+            "goal": "Raise Normal frequencies toward Exalted",
+        },
+    }
+    success_indicators = {key: list(values) for key, values in SUCCESS_INDICATORS.items()}
+    success_indicators["baseline"] = [
+        f"Overall Relationship Score: {overall_score}%",
+        f"Initiation Category: {category_scores.get('INITIATION', 0)}%",
+        f"Communication Category: {category_scores.get('COMMUNICATION', 0)}%",
+        f"Commitment Category: {category_scores.get('COMMITMENT', 0)}%",
+        f"Healing Category: {category_scores.get('HEALING', 0)}%",
+    ]
+    couples_invitation = {
+        "shared_practice": "When both partners consent, compare the strongest and growth categories without blame. Choose one Golden Rule to practise together for one week.",
+        "discussion_prompts": [
+            f"What helps us experience more {strength_category.lower()} together?" if strength_category else "What currently supports our connection?",
+            f"What small action would support our {growth_category.lower()} patterns?" if growth_category else "What pattern needs conscious attention?",
+            "What should we pause, and what would a respectful alternative look like?",
+        ],
+        "boundary": "This is a voluntary reflection exercise, not a compatibility verdict or a substitute for professional support.",
+    }
 
     # ========== BUILD COMPLETE REPORT ==========
     report = {
         "report_title": "RELATIONSHIP NAKSHATRA FREQUENCY ANALYSIS",
         "subtitle": "Your Blueprint for Love, Connection & Harmony",
+        "cover": client_info,
 
         "section1_introduction": {
             "what_are_relationship_nakshatras": "Relationship Nakshatras are specific lunar mansions that govern love, connection, and partnership.",
@@ -210,10 +260,10 @@ def relationship_nakshatra(hit_counts_octave4, client_info=None):
             "status_breakdown": status_counts,
             "status_map": nakshatra_results,
             "category_breakdown": {
-                "initiation": {"score": category_scores.get("INITIATION", 0), "nakshatras": []},
-                "communication": {"score": category_scores.get("COMMUNICATION", 0), "nakshatras": []},
-                "commitment": {"score": category_scores.get("COMMITMENT", 0), "nakshatras": []},
-                "healing": {"score": category_scores.get("HEALING", 0), "nakshatras": []}
+                "initiation": {"score": category_scores.get("INITIATION", 0), "nakshatras": RELATIONSHIP_REPORT_CATEGORIES["INITIATION"]},
+                "communication": {"score": category_scores.get("COMMUNICATION", 0), "nakshatras": RELATIONSHIP_REPORT_CATEGORIES["COMMUNICATION"]},
+                "commitment": {"score": category_scores.get("COMMITMENT", 0), "nakshatras": RELATIONSHIP_REPORT_CATEGORIES["COMMITMENT"]},
+                "healing": {"score": category_scores.get("HEALING", 0), "nakshatras": RELATIONSHIP_REPORT_CATEGORIES["HEALING"]}
             }
         },
 
@@ -245,37 +295,22 @@ def relationship_nakshatra(hit_counts_octave4, client_info=None):
             "how_to_leverage": "Apply your strongest relationship energies daily."
         },
 
-        "section10_activation_plan": {
-            "first_principles": [],
-            "month1": {
-                "focus_categories": [],
-                "protocol": [],
-                "goal": "Raise deficient frequencies to 50%+"
-            },
-            "month2": {
-                "protocol": [],
-                "goal": "Bring Weak Nakshatras to Normal"
-            },
-            "month3": {
-                "protocol": [],
-                "goal": "Raise Normal frequencies toward Exalted"
-            }
-        },
+        "section10_activation_plan": activation_plan,
 
         "section11_daily_practices": DAILY_PRACTICES,
 
         "section12_transformation_timeline": TRANSFORMATION_TIMELINE,
 
-        "section13_success_indicators": SUCCESS_INDICATORS,
+        "section13_success_indicators": success_indicators,
 
-        "section14_couples_invitation": {},
+        "section14_couples_invitation": couples_invitation,
 
         "section15_conclusion": {
             "overall_score": overall_score,
-            "strength_category": "",
-            "growth_category": "",
-            "recurring_pattern": "",
-            "inaction_consequences": [],
+            "strength_category": strength_category,
+            "growth_category": growth_category,
+            "recurring_pattern": combined_impact,
+            "inaction_consequences": [f"{category}: {INACTION_CONSEQUENCES.get(category.title(), 'Review this category consciously.')}" for category in ranked_categories[:2]],
             "immediate_actions": [
                 "Download your prescribed frequency tracks",
                 "Begin daily 10-minute practice for your lowest category",

@@ -21,6 +21,8 @@ if _RG_DIR not in sys.path:
 import tempfile
 from report_generator.render_career_reportlab import render as render_career_pdf
 from report_generator.render_career_charts import make_career_charts
+from report_generator.render_premium_charts import make_premium_charts
+from report_generator.render_premium_reportlab import render as render_premium_pdf
 
 router = APIRouter(tags=["astro"])
 
@@ -145,7 +147,21 @@ async def astro_pdf(scan_id: str, report_type: str, user: dict = Depends(get_cur
             render_career_pdf(report, charts, out)
             buf.write(out.read_bytes())
     else:
-        build_report_pdf(buf, report_type, doc["report"], doc.get("client_info", {}))
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            report = dict(doc["report"])
+            if "cover" not in report:
+                ci = doc.get("client_info", {}) or {}
+                report["cover"] = {
+                    "client_name": ci.get("client_name", "Client"),
+                    "age_gender": ci.get("age_gender", "—"),
+                    "scan_date": ci.get("scan_date", ""),
+                    "report_id": ci.get("report_id", str(scan_id)[-8:].upper()),
+                }
+            charts = make_premium_charts(report, report_type, tmp_path)
+            out = tmp_path / f"{report_type}.pdf"
+            render_premium_pdf(report, report_type, charts, out)
+            buf.write(out.read_bytes())
 
     buf.seek(0)
     return StreamingResponse(buf, media_type="application/pdf", headers={

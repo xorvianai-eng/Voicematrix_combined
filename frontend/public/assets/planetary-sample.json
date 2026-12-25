@@ -1,0 +1,1466 @@
+{
+  "report_title": "ASTRO PLANETARY FREQUENCY ANALYSIS",
+  "subtitle": "Your Complete Physical & Karmic Blueprint – 9 Planets",
+  "cover": {
+    "client_name": "Demo Client",
+    "age_gender": "Demonstration",
+    "birth_details": "Demonstration preview",
+    "scan_date": "2026-12-24 13:00",
+    "report_id": "VMPLANETPREVIEW01"
+  },
+  "introduction": {
+    "planet_health_examples": [
+      {
+        "planet": "SUN",
+        "body_areas": "Bones, heart, eyes, vitality, head, spine, immune system, circulation, body temperature, energy levels"
+      },
+      {
+        "planet": "MOON",
+        "body_areas": "Mind, blood, breasts, fluids, lymphatic system, digestion, hormonal cycles, memory, intuition, emotional balance"
+      },
+      {
+        "planet": "MARS",
+        "body_areas": "Muscles, marrow, blood, injuries, bile, red blood cells, metabolism, inflammatory response, physical strength, testosterone"
+      },
+      {
+        "planet": "MERCURY",
+        "body_areas": "Skin, nervous system, speech, cognitive function, coordination, sensory organs, reflexes, neural plasticity, intellect"
+      },
+      {
+        "planet": "JUPITER",
+        "body_areas": "Liver, thighs, fat, growth, metabolism, nutrient absorption, glycogen storage, cholesterol, cellular regeneration"
+      },
+      {
+        "planet": "VENUS",
+        "body_areas": "Reproductive system, kidneys, throat, hormonal balance, renal function, endocrine regulation, fluid balance, skin elasticity"
+      },
+      {
+        "planet": "SATURN",
+        "body_areas": "Bones, joints, teeth, chronic conditions, skeletal structure, connective tissues, aging, mineral absorption"
+      },
+      {
+        "planet": "RAHU",
+        "body_areas": "Mysterious illnesses, toxins, sudden ailments, autoimmune responses, stress disorders, psychosomatic conditions"
+      },
+      {
+        "planet": "KETU",
+        "body_areas": "Digestive system, subtle body, healing crises, gut microbiome, nutrient assimilation, digestive enzymes, spiritual wellness"
+      }
+    ]
+  },
+  "voice_reveals": {
+    "planet_frequencies": [
+      {
+        "planet": "Sun",
+        "base_frequency": "–",
+        "ruled_body_areas": "Heart, spine, eyes, head, vitality, bones, immune system"
+      },
+      {
+        "planet": "Moon",
+        "base_frequency": "–",
+        "ruled_body_areas": "Mind, breasts, blood, fluids, lymphatic system, digestion"
+      },
+      {
+        "planet": "Mars",
+        "base_frequency": "–",
+        "ruled_body_areas": "Muscles, marrow, injuries, bile, red blood cells, metabolism"
+      },
+      {
+        "planet": "Mercury",
+        "base_frequency": "–",
+        "ruled_body_areas": "Skin, nervous system, speech, cognitive function, coordination"
+      },
+      {
+        "planet": "Jupiter",
+        "base_frequency": "–",
+        "ruled_body_areas": "Liver, thighs, fat, growth, metabolism, nutrient absorption"
+      },
+      {
+        "planet": "Venus",
+        "base_frequency": "–",
+        "ruled_body_areas": "Reproductive system, kidneys, throat, hormonal balance"
+      },
+      {
+        "planet": "Saturn",
+        "base_frequency": "–",
+        "ruled_body_areas": "Bones, joints, teeth, chronic conditions, skeletal structure"
+      },
+      {
+        "planet": "Rahu",
+        "base_frequency": "–",
+        "ruled_body_areas": "Toxins, mysterious illnesses, stress, sudden ailments"
+      },
+      {
+        "planet": "Ketu",
+        "base_frequency": "–",
+        "ruled_body_areas": "Digestive system, subtle body, healing crises, gut microbiome"
+      }
+    ],
+    "frequency_states": [
+      {
+        "status": "EXALTED",
+        "condition": "≥ 85%",
+        "meaning": "Peak planetary energy – exceptional vitality"
+      },
+      {
+        "status": "NORMAL",
+        "condition": "70-84%",
+        "meaning": "Balanced, healthy systems"
+      },
+      {
+        "status": "AFFLICTED",
+        "condition": "50-69%",
+        "meaning": "Diminished – potential vulnerabilities"
+      },
+      {
+        "status": "WEAK",
+        "condition": "1-49%",
+        "meaning": "Low energy – needs activation"
+      },
+      {
+        "status": "DEPLETED",
+        "condition": "0%",
+        "meaning": "Severely weak – critical attention needed"
+      }
+    ],
+    "avg_hits_calculation": "Scores are normalized to 0-100% based on the strongest planet's hit count."
+  },
+  "executive_summary": {
+    "overall_score": 78.3,
+    "planetary_health_summary": {
+      "exalted": 3,
+      "normal": 3,
+      "afflicted": 3,
+      "weak": 0,
+      "depleted": 0
+    },
+    "strongest_planets": [
+      {
+        "planet": "Sun",
+        "score": 100.0,
+        "body_areas": "Heart, Spine"
+      },
+      {
+        "planet": "Mercury",
+        "score": 93.5,
+        "body_areas": "Skin, Nervous system"
+      },
+      {
+        "planet": "Ketu",
+        "score": 88.0,
+        "body_areas": "Digestive system, Subtle body"
+      }
+    ],
+    "most_afflicted_planets": [
+      {
+        "planet": "Mars",
+        "score": 69.6,
+        "body_areas": "Muscles, Marrow",
+        "key_risk": "Inflammations"
+      },
+      {
+        "planet": "Venus",
+        "score": 63.0,
+        "body_areas": "Kidneys, Reproductive system",
+        "key_risk": "Reproductive imbalances"
+      },
+      {
+        "planet": "Saturn",
+        "score": 51.1,
+        "body_areas": "Bones, Joints",
+        "key_risk": "Arthritis"
+      }
+    ]
+  },
+  "profile_at_a_glance": [
+    {
+      "planet": "Sun",
+      "frequency_range": "–",
+      "status": "EXALTED",
+      "score": 100.0,
+      "key_body_areas": "Heart, Spine, Eyes, Head, General vitality, Bones, Immune system"
+    },
+    {
+      "planet": "Moon",
+      "frequency_range": "–",
+      "status": "NORMAL",
+      "score": 84.8,
+      "key_body_areas": "Mind, Breasts, Blood, Lymphatic system, Fluids, Digestion, Emotional balance"
+    },
+    {
+      "planet": "Mars",
+      "frequency_range": "–",
+      "status": "AFFLICTED",
+      "score": 69.6,
+      "key_body_areas": "Muscles, Marrow, Injuries, Bile, Red blood cells, Bone marrow production, Physical strength"
+    },
+    {
+      "planet": "Mercury",
+      "frequency_range": "–",
+      "status": "EXALTED",
+      "score": 93.5,
+      "key_body_areas": "Skin, Nervous system, Speech, Communication pathways, Cognitive function, Coordination, Sensory organs"
+    },
+    {
+      "planet": "Jupiter",
+      "frequency_range": "–",
+      "status": "NORMAL",
+      "score": 79.3,
+      "key_body_areas": "Liver, Thighs, Fat, Growth, Metabolism, Nutrient absorption, Glycogen storage"
+    },
+    {
+      "planet": "Venus",
+      "frequency_range": "–",
+      "status": "AFFLICTED",
+      "score": 63.0,
+      "key_body_areas": "Kidneys, Reproductive system, Throat, Hormonal balance, Renal function, Endocrine regulation, Fluid balance"
+    },
+    {
+      "planet": "Saturn",
+      "frequency_range": "–",
+      "status": "AFFLICTED",
+      "score": 51.1,
+      "key_body_areas": "Bones, Joints, Teeth, Chronic conditions, Skeletal structure, Connective tissues, Aging process"
+    },
+    {
+      "planet": "Rahu",
+      "frequency_range": "–",
+      "status": "NORMAL",
+      "score": 75.0,
+      "key_body_areas": "Toxins, Mysterious illnesses, Stress, Sudden ailments, Autoimmune responses, Psychosomatic conditions, Environmental sensitivities"
+    },
+    {
+      "planet": "Ketu",
+      "frequency_range": "–",
+      "status": "EXALTED",
+      "score": 88.0,
+      "key_body_areas": "Digestive system, Subtle body, Healing crises, Gut microbiome, Nutrient assimilation, Digestive enzymes, Intestinal flora"
+    }
+  ],
+  "detailed_planets": [
+    {
+      "planet": "Sun",
+      "status": "EXALTED",
+      "score": 100.0,
+      "archetype": "THE SOUL'S RADIANCE ARCHETYPE",
+      "description": "The Sun represents the soul, vitality, and leadership. In Vedic astrology, it is the king of the planetary court, governing authority, fatherhood, and self‑expression. Its influence on physical health is profound, ruling the heart, spine, and overall vitality.",
+      "positive_traits": [
+        "Warm-hearted",
+        "Confident",
+        "Authoritative",
+        "Vital",
+        "Generous"
+      ],
+      "negative_traits": [
+        "Egoistic",
+        "Domineering",
+        "Arrogant",
+        "Overbearing",
+        "Self-centered"
+      ],
+      "ruled_nakshatras": [
+        {
+          "name": "Krittika",
+          "note": "Sharpness, ambition"
+        },
+        {
+          "name": "Uttara Phalguni",
+          "note": "Leadership, legacy"
+        },
+        {
+          "name": "Uttara Ashadha",
+          "note": "Expansion, achievement"
+        }
+      ],
+      "element": "Fire",
+      "temperament": "Hot & Dry",
+      "body_parts_governed": [
+        "Heart",
+        "Spine",
+        "Eyes",
+        "Head",
+        "General vitality",
+        "Bones",
+        "Immune system",
+        "Circulation",
+        "Body temperature",
+        "Overall energy levels",
+        "Right eye",
+        "Upper back",
+        "Aorta",
+        "Blood pressure",
+        "Metabolism"
+      ],
+      "diseases_weak": [
+        "Heart disease",
+        "Weak eyesight",
+        "Bone disorders",
+        "Headaches",
+        "Fever",
+        "Low immunity",
+        "Chronic fatigue",
+        "Circulatory issues",
+        "Spinal problems",
+        "Anemia",
+        "Migraines",
+        "Cataracts",
+        "Osteoporosis",
+        "Hypertension",
+        "Thyroid disorders"
+      ],
+      "interpretation": "Your Sun is EXALTED. You have exalted health in the areas governed by Sun. Your Warm-hearted are areas needing attention.",
+      "preventive_recommendations": [
+        "Practice for Sun",
+        "Eat Whole grains, Leafy greens, Fresh fruits",
+        "Wear Ruby"
+      ]
+    },
+    {
+      "planet": "Moon",
+      "status": "NORMAL",
+      "score": 84.8,
+      "archetype": "THE MIND'S REFLECTOR ARCHETYPE",
+      "description": "The Moon governs the mind, emotions, and fluids. It reflects our subconscious patterns and intuitive nature. In the body, it rules the mind, breasts, blood, and lymphatic system.",
+      "positive_traits": [
+        "Nurturing",
+        "Emotional",
+        "Intuitive",
+        "Adaptable",
+        "Caring"
+      ],
+      "negative_traits": [
+        "Moody",
+        "Over-sensitive",
+        "Indecisive",
+        "Emotionally unstable",
+        "Clingy"
+      ],
+      "ruled_nakshatras": [
+        {
+          "name": "Rohini",
+          "note": "Creativity, abundance"
+        },
+        {
+          "name": "Hasta",
+          "note": "Skill, dexterity"
+        },
+        {
+          "name": "Shravana",
+          "note": "Learning, listening"
+        }
+      ],
+      "element": "Water",
+      "temperament": "Cold & Moist",
+      "body_parts_governed": [
+        "Mind",
+        "Breasts",
+        "Blood",
+        "Lymphatic system",
+        "Fluids",
+        "Digestion",
+        "Emotional balance",
+        "Hormonal cycles",
+        "Memory",
+        "Intuition",
+        "Cerebrospinal fluid",
+        "Plasma",
+        "Menstrual cycle",
+        "Saliva",
+        "Mucous membranes"
+      ],
+      "diseases_weak": [
+        "Mental illness",
+        "Anemia",
+        "Breast cancer",
+        "Water retention",
+        "Insomnia",
+        "Digestive disorders",
+        "Hormonal imbalances",
+        "Mood disorders",
+        "Fluid imbalance",
+        "Memory issues",
+        "Depression",
+        "Anxiety",
+        "PMS",
+        "Edema",
+        "Lymphatic congestion"
+      ],
+      "interpretation": "Your Moon is NORMAL. You have normal health in the areas governed by Moon. Your Nurturing are accessible and supportive.",
+      "preventive_recommendations": [
+        "Practice for Moon",
+        "Eat Rice, Dairy products, Cucumbers",
+        "Wear Pearl"
+      ]
+    },
+    {
+      "planet": "Mars",
+      "status": "AFFLICTED",
+      "score": 69.6,
+      "archetype": "THE COSMIC WARRIOR ARCHETYPE",
+      "description": "Mars is the cosmic warrior, representing energy, action, and courage. It governs muscles, marrow, blood, and injuries. A strong Mars gives drive and determination.",
+      "positive_traits": [
+        "Courageous",
+        "Energetic",
+        "Assertive",
+        "Passionate",
+        "Protective"
+      ],
+      "negative_traits": [
+        "Aggressive",
+        "Impulsive",
+        "Reckless",
+        "Violent",
+        "Argumentative"
+      ],
+      "ruled_nakshatras": [
+        {
+          "name": "Mrigashirsha",
+          "note": "Seeking, curiosity"
+        },
+        {
+          "name": "Chitra",
+          "note": "Vision, design"
+        },
+        {
+          "name": "Dhanishta",
+          "note": "Fame, rhythm"
+        }
+      ],
+      "element": "Fire",
+      "temperament": "Hot & Dry",
+      "body_parts_governed": [
+        "Muscles",
+        "Marrow",
+        "Injuries",
+        "Bile",
+        "Red blood cells",
+        "Bone marrow production",
+        "Physical strength",
+        "Metabolism",
+        "Inflammatory response",
+        "Testosterone production",
+        "Hemoglobin",
+        "Adrenal glands",
+        "Gallbladder",
+        "Bile ducts",
+        "Blood clotting factors"
+      ],
+      "diseases_weak": [
+        "Inflammations",
+        "Headaches",
+        "Accidents",
+        "Muscle strain",
+        "High blood pressure",
+        "Blood disorders",
+        "Metabolic issues",
+        "Hormonal imbalances",
+        "Weakness",
+        "Fever",
+        "Arthritis",
+        "Bursitis",
+        "Tendonitis",
+        "Gallstones",
+        "Acid reflux"
+      ],
+      "interpretation": "Your Mars is AFFLICTED. You have afflicted health in the areas governed by Mars. Your Aggressive are areas needing attention.",
+      "preventive_recommendations": [
+        "Practice for Mars",
+        "Eat Whole grains, Leafy greens, Fresh fruits",
+        "Wear Red Coral"
+      ]
+    },
+    {
+      "planet": "Mercury",
+      "status": "EXALTED",
+      "score": 93.5,
+      "archetype": "THE DIVINE MESSENGER ARCHETYPE",
+      "description": "Mercury is the divine messenger, ruling communication, intellect, and logic. It governs the nervous system, skin, and speech. Balanced Mercury brings clarity and adaptability.",
+      "positive_traits": [
+        "Intelligent",
+        "Communicative",
+        "Adaptable",
+        "Witty",
+        "Analytical"
+      ],
+      "negative_traits": [
+        "Over-Analytical",
+        "Indecisive",
+        "Nervous",
+        "Deceitful",
+        "Superficial"
+      ],
+      "ruled_nakshatras": [
+        {
+          "name": "Ashlesha",
+          "note": "Intensity, strategy"
+        },
+        {
+          "name": "Jyeshtha",
+          "note": "Protection, seniority"
+        },
+        {
+          "name": "Revati",
+          "note": "Completion, nurturing"
+        }
+      ],
+      "element": "Space",
+      "temperament": "Cold & Dry",
+      "body_parts_governed": [
+        "Skin",
+        "Nervous system",
+        "Speech",
+        "Communication pathways",
+        "Cognitive function",
+        "Coordination",
+        "Sensory organs",
+        "Reflexes",
+        "Neural plasticity",
+        "Intellect",
+        "Cerebellum",
+        "Peripheral nerves",
+        "Vocal cords",
+        "Tongue",
+        "Cerebral cortex"
+      ],
+      "diseases_weak": [
+        "Nervous system disorders",
+        "Speech problems",
+        "Skin issues",
+        "Anxiety",
+        "Learning difficulties",
+        "Cognitive decline",
+        "Neuropathy",
+        "Dermatitis",
+        "Eczema",
+        "Communication disorders",
+        "Stuttering",
+        "Dyslexia",
+        "ADHD",
+        "Insomnia",
+        "Tinnitus"
+      ],
+      "interpretation": "Your Mercury is EXALTED. You have exalted health in the areas governed by Mercury. Your Intelligent are areas needing attention.",
+      "preventive_recommendations": [
+        "Practice for Mercury",
+        "Eat Fresh fruits, Green vegetables, Nuts",
+        "Wear Emerald"
+      ]
+    },
+    {
+      "planet": "Jupiter",
+      "status": "NORMAL",
+      "score": 79.3,
+      "archetype": "THE GURU'S WISDOM ARCHETYPE",
+      "description": "Jupiter is the guru's wisdom, representing expansion, knowledge, and abundance. It rules the liver, thighs, fat, and growth. A benefic Jupiter brings optimism and good fortune.",
+      "positive_traits": [
+        "Wise",
+        "Optimistic",
+        "Generous",
+        "Philosophical",
+        "Expansive"
+      ],
+      "negative_traits": [
+        "Dogmatic",
+        "Excessive",
+        "Overindulgent",
+        "Judgmental",
+        "Wasteful"
+      ],
+      "ruled_nakshatras": [
+        {
+          "name": "Punarvasu",
+          "note": "Renewal, return"
+        },
+        {
+          "name": "Vishakha",
+          "note": "Purpose, focus"
+        },
+        {
+          "name": "Purva Bhadrapada",
+          "note": "Transformation"
+        }
+      ],
+      "element": "Water",
+      "temperament": "Cold & Moist",
+      "body_parts_governed": [
+        "Liver",
+        "Thighs",
+        "Fat",
+        "Growth",
+        "Metabolism",
+        "Nutrient absorption",
+        "Glycogen storage",
+        "Cholesterol regulation",
+        "Cellular regeneration",
+        "Expansion",
+        "Pancreas",
+        "Gallbladder",
+        "Hepatic artery",
+        "Bile production",
+        "Insulin regulation"
+      ],
+      "diseases_weak": [
+        "Liver congestion",
+        "Blood sugar fluctuations",
+        "Weight gain",
+        "Jaundice",
+        "Metabolic syndrome",
+        "Fatty liver",
+        "Diabetes",
+        "Obesity",
+        "Growth disorders",
+        "Nutritional deficiencies",
+        "Hepatitis",
+        "Cirrhosis",
+        "Hypoglycemia",
+        "High cholesterol",
+        "Thyroid disorders"
+      ],
+      "interpretation": "Your Jupiter is NORMAL. You have normal health in the areas governed by Jupiter. Your Wise are accessible and supportive.",
+      "preventive_recommendations": [
+        "Practice for Jupiter",
+        "Eat Yellow foods, Ghee, Dairy",
+        "Wear Yellow Sapphire"
+      ]
+    },
+    {
+      "planet": "Venus",
+      "status": "AFFLICTED",
+      "score": 63.0,
+      "archetype": "THE COSMIC LOVER ARCHETYPE",
+      "description": "Venus is the cosmic lover, governing love, beauty, and relationships. It rules the kidneys, reproductive system, and throat. Strong Venus brings harmony and creativity.",
+      "positive_traits": [
+        "Loving",
+        "Artistic",
+        "Harmonious",
+        "Creative",
+        "Diplomatic"
+      ],
+      "negative_traits": [
+        "Overindulgent",
+        "Lazy",
+        "Possessive",
+        "Vain",
+        "Promiscuous"
+      ],
+      "ruled_nakshatras": [
+        {
+          "name": "Bharani",
+          "note": "Sustenance, bearing"
+        },
+        {
+          "name": "Purva Phalguni",
+          "note": "Romance, enjoyment"
+        },
+        {
+          "name": "Purva Ashadha",
+          "note": "Victory, invincibility"
+        }
+      ],
+      "element": "Water",
+      "temperament": "Cold & Moist",
+      "body_parts_governed": [
+        "Kidneys",
+        "Reproductive system",
+        "Throat",
+        "Hormonal balance",
+        "Renal function",
+        "Endocrine regulation",
+        "Fluid balance",
+        "Skin elasticity",
+        "Beauty",
+        "Sensuality",
+        "Ovaries",
+        "Uterus",
+        "Prostate",
+        "Bladder",
+        "Parathyroid"
+      ],
+      "diseases_weak": [
+        "Reproductive imbalances",
+        "Skin problems",
+        "Kidney weakness",
+        "Diabetes",
+        "Hormonal disorders",
+        "Thyroid issues",
+        "Infertility",
+        "Urinary tract infections",
+        "Sexual dysfunction",
+        "Adrenal fatigue",
+        "PCOS",
+        "Endometriosis",
+        "Kidney stones",
+        "Cystitis",
+        "Impotence"
+      ],
+      "interpretation": "Your Venus is AFFLICTED. You have afflicted health in the areas governed by Venus. Your Overindulgent are areas needing attention.",
+      "preventive_recommendations": [
+        "Practice for Venus",
+        "Eat Fresh fruits, Berries, Dairy",
+        "Wear Diamond or White Sapphire"
+      ]
+    },
+    {
+      "planet": "Saturn",
+      "status": "AFFLICTED",
+      "score": 51.1,
+      "archetype": "THE COSMIC JUDGE ARCHETYPE",
+      "description": "Saturn is the cosmic judge, representing discipline, structure, and karma. It rules bones, joints, teeth, and chronic conditions. A strong Saturn gives endurance and responsibility.",
+      "positive_traits": [
+        "Disciplined",
+        "Responsible",
+        "Patient",
+        "Persistent",
+        "Wise"
+      ],
+      "negative_traits": [
+        "Pessimistic",
+        "Rigid",
+        "Depressed",
+        "Withdrawn",
+        "Fearful"
+      ],
+      "ruled_nakshatras": [
+        {
+          "name": "Pushya",
+          "note": "Nourishment, stability"
+        },
+        {
+          "name": "Anuradha",
+          "note": "Devotion, strategy"
+        },
+        {
+          "name": "Uttara Bhadrapada",
+          "note": "Spiritual anchor"
+        }
+      ],
+      "element": "Earth",
+      "temperament": "Cold & Dry",
+      "body_parts_governed": [
+        "Bones",
+        "Joints",
+        "Teeth",
+        "Chronic conditions",
+        "Skeletal structure",
+        "Connective tissues",
+        "Aging process",
+        "Cellular regeneration",
+        "Mineral absorption",
+        "Durability",
+        "Knees",
+        "Spinal column",
+        "Ligaments",
+        "Tendons",
+        "Cartilage"
+      ],
+      "diseases_weak": [
+        "Arthritis",
+        "Osteoporosis",
+        "Chronic pain",
+        "Tooth decay",
+        "Depression",
+        "Joint disorders",
+        "Bone density loss",
+        "Dental issues",
+        "Autoimmune conditions",
+        "Degenerative diseases",
+        "Rheumatism",
+        "Scoliosis",
+        "Periodontitis",
+        "Fibromyalgia",
+        "Chronic fatigue syndrome"
+      ],
+      "interpretation": "Your Saturn is AFFLICTED. You have afflicted health in the areas governed by Saturn. Your Pessimistic are areas needing attention.",
+      "preventive_recommendations": [
+        "Practice for Saturn",
+        "Eat Black gram, Sesame seeds, Iron-rich foods",
+        "Wear Blue Sapphire"
+      ]
+    },
+    {
+      "planet": "Rahu",
+      "status": "NORMAL",
+      "score": 75.0,
+      "archetype": "THE SHADOW SEEKER ARCHETYPE",
+      "description": "Rahu is the shadow seeker, representing obsession, illusion, and worldly desires. It governs toxins, mysterious illnesses, stress, and sudden ailments.",
+      "positive_traits": [
+        "Ambitious",
+        "Intense",
+        "Innovative",
+        "Perceptive",
+        "Strategic"
+      ],
+      "negative_traits": [
+        "Obsessive",
+        "Confused",
+        "Unconventional",
+        "Manipulative",
+        "Restless"
+      ],
+      "ruled_nakshatras": [
+        {
+          "name": "Ardra",
+          "note": "Emotional depth, storm"
+        },
+        {
+          "name": "Swati",
+          "note": "Independence, movement"
+        },
+        {
+          "name": "Shatabhisha",
+          "note": "Healing, mystery"
+        }
+      ],
+      "element": "Air",
+      "temperament": "Variable",
+      "body_parts_governed": [
+        "Toxins",
+        "Mysterious illnesses",
+        "Stress",
+        "Sudden ailments",
+        "Autoimmune responses",
+        "Psychosomatic conditions",
+        "Environmental sensitivities",
+        "Addiction",
+        "Unexplained symptoms",
+        "Karmic imbalances",
+        "Lymph nodes",
+        "Interstitial fluid",
+        "Cellular waste",
+        "Detoxification pathways",
+        "Nerve endings"
+      ],
+      "diseases_weak": [
+        "Mysterious illnesses",
+        "Toxicity",
+        "Autoimmune disorders",
+        "Addiction",
+        "Stress-related disorders",
+        "Chronic fatigue",
+        "Fibromyalgia",
+        "Lyme disease",
+        "Chemical sensitivities",
+        "Unexplained conditions",
+        "Lupus",
+        "MS",
+        "Chronic infections",
+        "Environmental allergies",
+        "Leaky gut syndrome"
+      ],
+      "interpretation": "Your Rahu is NORMAL. You have normal health in the areas governed by Rahu. Your Ambitious are accessible and supportive.",
+      "preventive_recommendations": [
+        "Practice for Rahu",
+        "Eat Mixed grains, Millet, Coconut",
+        "Wear Gomedh (Hessonite)"
+      ]
+    },
+    {
+      "planet": "Ketu",
+      "status": "EXALTED",
+      "score": 88.0,
+      "archetype": "THE SPIRITUAL LIBERATOR ARCHETYPE",
+      "description": "Ketu is the spiritual liberator, representing detachment, spirituality, and past karma. It rules the digestive system, subtle body, and healing crises.",
+      "positive_traits": [
+        "Spiritual",
+        "Insightful",
+        "Detached",
+        "Mystical",
+        "Healing"
+      ],
+      "negative_traits": [
+        "Confused",
+        "Detached",
+        "Unpredictable",
+        "Reclusive",
+        "Unsettled"
+      ],
+      "ruled_nakshatras": [
+        {
+          "name": "Ashwini",
+          "note": "Speed, healing"
+        },
+        {
+          "name": "Magha",
+          "note": "Royalty, authority"
+        },
+        {
+          "name": "Mula",
+          "note": "Root, foundation"
+        }
+      ],
+      "element": "Fire",
+      "temperament": "Hot & Dry",
+      "body_parts_governed": [
+        "Digestive system",
+        "Subtle body",
+        "Healing crises",
+        "Gut microbiome",
+        "Nutrient assimilation",
+        "Digestive enzymes",
+        "Intestinal flora",
+        "Spiritual wellness",
+        "Detoxification",
+        "Regeneration",
+        "Small intestine",
+        "Large intestine",
+        "Stomach lining",
+        "Digestive acids",
+        "Peristalsis"
+      ],
+      "diseases_weak": [
+        "Digestive disorders",
+        "Spiritual crises",
+        "Healing challenges",
+        "Confusion",
+        "IBS",
+        "Leaky gut",
+        "Malabsorption",
+        "Chronic digestive issues",
+        "Spiritual disconnection",
+        "Healing stagnation",
+        "Crohn's disease",
+        "Colitis",
+        "Celiac disease",
+        "Food sensitivities",
+        "Indigestion"
+      ],
+      "interpretation": "Your Ketu is EXALTED. You have exalted health in the areas governed by Ketu. Your Spiritual are areas needing attention.",
+      "preventive_recommendations": [
+        "Practice for Ketu",
+        "Eat Light foods, Easily digestible foods, Fresh fruits",
+        "Wear Cat's Eye (Lehsunia)"
+      ]
+    }
+  ],
+  "strength_summary": {
+    "energy_distribution": [
+      {
+        "planet": "Sun",
+        "score": 100.0
+      },
+      {
+        "planet": "Moon",
+        "score": 84.8
+      },
+      {
+        "planet": "Mars",
+        "score": 69.6
+      },
+      {
+        "planet": "Mercury",
+        "score": 93.5
+      },
+      {
+        "planet": "Jupiter",
+        "score": 79.3
+      },
+      {
+        "planet": "Venus",
+        "score": 63.0
+      },
+      {
+        "planet": "Saturn",
+        "score": 51.1
+      },
+      {
+        "planet": "Rahu",
+        "score": 75.0
+      },
+      {
+        "planet": "Ketu",
+        "score": 88.0
+      }
+    ],
+    "strongest_planets": [
+      {
+        "planet": "Sun",
+        "score": 100.0,
+        "key_strength": "Warm-hearted"
+      },
+      {
+        "planet": "Mercury",
+        "score": 93.5,
+        "key_strength": "Communicative"
+      },
+      {
+        "planet": "Ketu",
+        "score": 88.0,
+        "key_strength": "Detached"
+      }
+    ],
+    "weakest_planets": [
+      {
+        "planet": "Mars",
+        "score": 69.6,
+        "key_vulnerability": "Aggressive"
+      },
+      {
+        "planet": "Venus",
+        "score": 63.0,
+        "key_vulnerability": "Lazy"
+      },
+      {
+        "planet": "Saturn",
+        "score": 51.1,
+        "key_vulnerability": "Depressed"
+      }
+    ]
+  },
+  "health_mapping": {
+    "body_systems": [
+      {
+        "system": "CARDIOVASCULAR",
+        "planets": [
+          "Sun",
+          "Moon"
+        ],
+        "score": 85.0
+      },
+      {
+        "system": "RESPIRATORY",
+        "planets": [
+          "Mercury",
+          "Venus"
+        ],
+        "score": 72.0
+      },
+      {
+        "system": "DIGESTIVE",
+        "planets": [
+          "Jupiter",
+          "Ketu",
+          "Mars"
+        ],
+        "score": 72.7
+      },
+      {
+        "system": "NERVOUS",
+        "planets": [
+          "Mercury",
+          "Moon"
+        ],
+        "score": 82.0
+      },
+      {
+        "system": "MUSCULOSKELETAL",
+        "planets": [
+          "Mars",
+          "Saturn"
+        ],
+        "score": 55.5
+      },
+      {
+        "system": "REPRODUCTIVE",
+        "planets": [
+          "Venus",
+          "Jupiter"
+        ],
+        "score": 65.5
+      },
+      {
+        "system": "URINARY",
+        "planets": [
+          "Venus",
+          "Saturn"
+        ],
+        "score": 52.5
+      },
+      {
+        "system": "ENDOCRINE",
+        "planets": [
+          "Moon",
+          "Jupiter"
+        ],
+        "score": 75.5
+      },
+      {
+        "system": "IMMUNE",
+        "planets": [
+          "Moon",
+          "Ketu"
+        ],
+        "score": 79.5
+      },
+      {
+        "system": "SKELETAL",
+        "planets": [
+          "Sun",
+          "Saturn"
+        ],
+        "score": 69.5
+      },
+      {
+        "system": "LYMPHATIC",
+        "planets": [
+          "Moon",
+          "Rahu"
+        ],
+        "score": 73.5
+      }
+    ],
+    "body_blueprint": {
+      "strength_areas": [
+        "CARDIOVASCULAR",
+        "RESPIRATORY",
+        "DIGESTIVE",
+        "NERVOUS",
+        "ENDOCRINE",
+        "IMMUNE",
+        "LYMPHATIC"
+      ],
+      "vulnerability_areas": []
+    }
+  },
+  "disease_predispositions": {
+    "high_priority": [
+      {
+        "planet": "Mars",
+        "risk_areas": "Muscles, Marrow, Injuries, Bile, Red blood cells",
+        "preventive_actions": [
+          "Practice Mars remedies",
+          "Regular check-ups with specialist",
+          "Follow dietary guidelines"
+        ]
+      },
+      {
+        "planet": "Venus",
+        "risk_areas": "Kidneys, Reproductive system, Throat, Hormonal balance, Renal function",
+        "preventive_actions": [
+          "Practice Venus remedies",
+          "Regular check-ups with specialist",
+          "Follow dietary guidelines"
+        ]
+      },
+      {
+        "planet": "Saturn",
+        "risk_areas": "Bones, Joints, Teeth, Chronic conditions, Skeletal structure",
+        "preventive_actions": [
+          "Practice Saturn remedies",
+          "Regular check-ups with specialist",
+          "Follow dietary guidelines"
+        ]
+      }
+    ],
+    "moderate_priority": [],
+    "recommended_checkups": [
+      {
+        "checkup": "Complete Blood Count",
+        "frequency": "Every 6 months"
+      },
+      {
+        "checkup": "Lipid Profile",
+        "frequency": "Annual"
+      },
+      {
+        "checkup": "Liver Function Test",
+        "frequency": "Annual"
+      },
+      {
+        "checkup": "Bone Density Scan",
+        "frequency": "Every 2 years (if over 50)"
+      }
+    ]
+  },
+  "karmic_patterns": {
+    "dosha_analysis": [
+      {
+        "dosha_type": "AFFLICTED",
+        "affected_planets": [
+          "Mars"
+        ],
+        "karmic_implication": "Challenges with aggressive - requires conscious growth"
+      },
+      {
+        "dosha_type": "AFFLICTED",
+        "affected_planets": [
+          "Venus"
+        ],
+        "karmic_implication": "Challenges with overindulgent - requires conscious growth"
+      }
+    ],
+    "karmic_life_lessons": [
+      {
+        "lesson": "Learn to balance Mars energy: Aggressive",
+        "planet": "Mars"
+      },
+      {
+        "lesson": "Learn to balance Venus energy: Overindulgent",
+        "planet": "Venus"
+      },
+      {
+        "lesson": "Learn to balance Saturn energy: Pessimistic",
+        "planet": "Saturn"
+      }
+    ]
+  },
+  "remedies": [
+    {
+      "planet": "Mars",
+      "status": "AFFLICTED",
+      "sound_therapy": {
+        "frequency_sound": "/static/sounds/planets/mars.mp3",
+        "beej_mantra": "Om MAR",
+        "planetary_mantra": "Om Marsaya Namah"
+      },
+      "gemstone_therapy": {
+        "gemstone": "Red Coral",
+        "usage": "Wear in gold ring on ring finger after consultation"
+      },
+      "dietary": {
+        "foods_to_favor": [
+          "Whole grains",
+          "Leafy greens",
+          "Fresh fruits",
+          "Coconut water",
+          "Pomegranate"
+        ],
+        "foods_to_avoid": [
+          "Spicy foods",
+          "Red meat",
+          "Alcohol",
+          "Caffeine",
+          "Fried foods"
+        ]
+      },
+      "lifestyle": {
+        "yoga_asanas": "Bhujangasana, Virabhadrasana, Adho Mukha Svanasana",
+        "daily_routine": "Practice grounding exercises, wear red on Tuesdays, avoid overexertion, channel energy through sport..."
+      },
+      "color_aroma": {
+        "color": "Red, Coral, Orange",
+        "essential_oil": "Sandalwood"
+      }
+    },
+    {
+      "planet": "Venus",
+      "status": "AFFLICTED",
+      "sound_therapy": {
+        "frequency_sound": "/static/sounds/planets/venus.mp3",
+        "beej_mantra": "Om VEN",
+        "planetary_mantra": "Om Venusaya Namah"
+      },
+      "gemstone_therapy": {
+        "gemstone": "Diamond or White Sapphire",
+        "usage": "Wear in gold or silver on ring finger after consultation"
+      },
+      "dietary": {
+        "foods_to_favor": [
+          "Fresh fruits",
+          "Berries",
+          "Dairy",
+          "Ghee",
+          "Almonds"
+        ],
+        "foods_to_avoid": [
+          "Bitter foods",
+          "Sour foods",
+          "Processed sugar",
+          "Caffeine",
+          "Stale food"
+        ]
+      },
+      "lifestyle": {
+        "yoga_asanas": "Ushtrasana, Gomukhasana, Baddha Konasana",
+        "daily_routine": "Cultivate beauty in surroundings, wear white or pink on Fridays, practice self-love, creative expres..."
+      },
+      "color_aroma": {
+        "color": "White, Pink, Silver",
+        "essential_oil": "Rose"
+      }
+    },
+    {
+      "planet": "Saturn",
+      "status": "AFFLICTED",
+      "sound_therapy": {
+        "frequency_sound": "/static/sounds/planets/saturn.mp3",
+        "beej_mantra": "Om SAT",
+        "planetary_mantra": "Om Saturnaya Namah"
+      },
+      "gemstone_therapy": {
+        "gemstone": "Blue Sapphire",
+        "usage": "Wear in silver ring on middle finger after consultation"
+      },
+      "dietary": {
+        "foods_to_favor": [
+          "Black gram",
+          "Sesame seeds",
+          "Iron-rich foods",
+          "Leafy greens",
+          "Warm cooked meals"
+        ],
+        "foods_to_avoid": [
+          "Processed foods",
+          "Canned foods",
+          "Excess salt",
+          "Cold raw foods",
+          "Heavy oily foods"
+        ]
+      },
+      "lifestyle": {
+        "yoga_asanas": "Tadasana, Vajrasana, Paschimottanasana",
+        "daily_routine": "Practice consistency, wear black or dark blue on Saturdays, avoid procrastination, serve the elderly..."
+      },
+      "color_aroma": {
+        "color": "Blue, Black, Dark Purple",
+        "essential_oil": "Myrrh"
+      }
+    }
+  ],
+  "balancing_plan": {
+    "month1": {
+      "goal": "Foundation – Stabilizing Core Planets",
+      "focus_planets": [
+        "Mars",
+        "Venus"
+      ],
+      "daily_protocol": {
+        "morning": "Frequency Sounds for Mars, Venus – 20 minutes",
+        "midday": "Beej Mantra chanting – 108 repetitions each",
+        "evening": "Wear recommended gemstones. Follow dietary guidelines strictly"
+      }
+    },
+    "month2": {
+      "goal": "Deepening – Strengthening Secondary Planets",
+      "focus_planets": [
+        "Saturn"
+      ],
+      "daily_protocol": {
+        "morning": "Continue Month 1 frequencies",
+        "midday": "Planetary Mantras for Saturn – 108x each",
+        "lifestyle": "Incorporate recommended yoga asanas. Color therapy: wear focus planet's color"
+      }
+    },
+    "month3": {
+      "goal": "Integration – Holistic Balance",
+      "focus": "All planets, with emphasis on weakest",
+      "daily_protocol": {
+        "morning": "Continue all frequencies",
+        "ongoing": "All previous remedies integrated. Monthly check‑in with yourself"
+      }
+    }
+  },
+  "conclusion": {
+    "strongest_planets": [
+      {
+        "planet": "Sun",
+        "body_areas": "Heart, Spine, Eyes"
+      },
+      {
+        "planet": "Mercury",
+        "body_areas": "Skin, Nervous system, Speech"
+      },
+      {
+        "planet": "Ketu",
+        "body_areas": "Digestive system, Subtle body, Healing crises"
+      }
+    ],
+    "weakest_planets": [
+      {
+        "planet": "Mars",
+        "body_areas": "Muscles, Marrow",
+        "key_practice": "Practice for Mars"
+      },
+      {
+        "planet": "Venus",
+        "body_areas": "Kidneys, Reproductive system",
+        "key_practice": "Practice for Venus"
+      },
+      {
+        "planet": "Saturn",
+        "body_areas": "Bones, Joints",
+        "key_practice": "Practice for Saturn"
+      }
+    ],
+    "karmic_focus": "Learn to balance Mars energy: Aggressive",
+    "invitation": "Your body is not just flesh and bone – it is frequency made manifest. The imbalances revealed in this report are not punishments; they are invitations. Invitations to listen deeper, to heal older, to become more fully yourself.",
+    "quote": "\"The stars write the script. Your voice speaks the lines. Nakshatra Mitra helps you perform your destiny in perfect health.\""
+  },
+  "appendix": {
+    "complete_health_mapping": [
+      {
+        "planet": "Sun",
+        "body_parts": "Heart, Spine, Eyes, Head, General vitality, Bones, Immune system, Circulation...",
+        "diseases": "Heart disease, Weak eyesight, Bone disorders, Headaches, Fever..."
+      },
+      {
+        "planet": "Moon",
+        "body_parts": "Mind, Breasts, Blood, Lymphatic system, Fluids, Digestion, Emotional balance, Hormonal cycles...",
+        "diseases": "Mental illness, Anemia, Breast cancer, Water retention, Insomnia..."
+      },
+      {
+        "planet": "Mars",
+        "body_parts": "Muscles, Marrow, Injuries, Bile, Red blood cells, Bone marrow production, Physical strength, Metabolism...",
+        "diseases": "Inflammations, Headaches, Accidents, Muscle strain, High blood pressure..."
+      },
+      {
+        "planet": "Mercury",
+        "body_parts": "Skin, Nervous system, Speech, Communication pathways, Cognitive function, Coordination, Sensory organs, Reflexes...",
+        "diseases": "Nervous system disorders, Speech problems, Skin issues, Anxiety, Learning difficulties..."
+      },
+      {
+        "planet": "Jupiter",
+        "body_parts": "Liver, Thighs, Fat, Growth, Metabolism, Nutrient absorption, Glycogen storage, Cholesterol regulation...",
+        "diseases": "Liver congestion, Blood sugar fluctuations, Weight gain, Jaundice, Metabolic syndrome..."
+      },
+      {
+        "planet": "Venus",
+        "body_parts": "Kidneys, Reproductive system, Throat, Hormonal balance, Renal function, Endocrine regulation, Fluid balance, Skin elasticity...",
+        "diseases": "Reproductive imbalances, Skin problems, Kidney weakness, Diabetes, Hormonal disorders..."
+      },
+      {
+        "planet": "Saturn",
+        "body_parts": "Bones, Joints, Teeth, Chronic conditions, Skeletal structure, Connective tissues, Aging process, Cellular regeneration...",
+        "diseases": "Arthritis, Osteoporosis, Chronic pain, Tooth decay, Depression..."
+      },
+      {
+        "planet": "Rahu",
+        "body_parts": "Toxins, Mysterious illnesses, Stress, Sudden ailments, Autoimmune responses, Psychosomatic conditions, Environmental sensitivities, Addiction...",
+        "diseases": "Mysterious illnesses, Toxicity, Autoimmune disorders, Addiction, Stress-related disorders..."
+      },
+      {
+        "planet": "Ketu",
+        "body_parts": "Digestive system, Subtle body, Healing crises, Gut microbiome, Nutrient assimilation, Digestive enzymes, Intestinal flora, Spiritual wellness...",
+        "diseases": "Digestive disorders, Spiritual crises, Healing challenges, Confusion, IBS..."
+      }
+    ],
+    "glossary": [
+      {
+        "term": "EXALTED",
+        "definition": "Peak planetary energy – exceptional vitality (score ≥ 85%)"
+      },
+      {
+        "term": "NORMAL",
+        "definition": "Balanced planetary energy – healthy systems (score 70-84%)"
+      },
+      {
+        "term": "AFFLICTED",
+        "definition": "Diminished planetary energy – health vulnerabilities (score 50-69%)"
+      },
+      {
+        "term": "WEAK",
+        "definition": "Low planetary energy – needs attention (score 1-49%)"
+      },
+      {
+        "term": "DEPLETED",
+        "definition": "Severely weak – critical attention needed (score 0%)"
+      },
+      {
+        "term": "KARMIC DOSHA",
+        "definition": "Planetary imbalance with karmic roots affecting health"
+      },
+      {
+        "term": "PLANETARY MANTRA",
+        "definition": "Sacred sound vibration for a specific planet"
+      },
+      {
+        "term": "BIJA MANTRA",
+        "definition": "Seed mantra – core sound of a planet's energy"
+      },
+      {
+        "term": "GEMSTONE THERAPY",
+        "definition": "Wearing specific gems to strengthen planetary energies"
+      }
+    ],
+    "calculation_method": "1. Your voice is analyzed for frequency hits per planet.\n2. The planet with the highest hit count becomes the 100% reference.\n3. All other planets' scores are percentages of that maximum.\n4. Status thresholds:\n   • EXALTED: 85% and above – Peak vitality, superpowers active\n   • NORMAL: 70% – 84% – Balanced, healthy systems\n   • AFFLICTED: 50% – 69% – Diminished energy, needs attention\n   • WEAK: 1% – 49% – Low energy, requires activation\n   • DEPLETED: 0% – Critical, immediate attention needed\n5. Overall Vitality Score = Average of all planet percentages"
+  }
+}

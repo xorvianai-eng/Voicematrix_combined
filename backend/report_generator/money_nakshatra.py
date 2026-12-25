@@ -176,6 +176,7 @@ def money_nakshatra(hit_counts_octave4, client_info=None):
     report = {
         "report_title": "MONEY NAKSHATRA FREQUENCY ANALYSIS",
         "subtitle": "Your Wealth & Abundance Blueprint",
+        "cover": client_info,
         
         "section1_introduction": {
             "what_are_money_nakshatras": "Money Nakshatras are specific lunar mansions with potent energy for wealth, prosperity, and financial success. In Vedic astrology, these 8 Nakshatras are celebrated for their association with abundance, business acumen, and the ability to attract and manage wealth.",
@@ -264,32 +265,32 @@ def money_nakshatra(hit_counts_octave4, client_info=None):
         
         "section11_success_indicators": {
             "baseline": [
-                f"📊 Overall Money Nakshatra Score: {overall_score}%",
-                f"📊 Priority #1 Score: {priority1['current_score'] if priority1 else 0}%",
-                f"📊 Priority #2 Score: {priority2['current_score'] if priority2 else 0}%"
+                f"Overall Money Nakshatra Score: {overall_score}%",
+                f"Priority #1 Score: {priority1['current_score'] if priority1 else 0}%",
+                f"Priority #2 Score: {priority2['current_score'] if priority2 else 0}%"
             ],
             "month1_check_in": [
-                "✅ Overall Score improved by 10%+",
-                f"✅ Priority #1 moved from {priority1['status'] if priority1 else 'Weak'} to Normal" if priority1 else "✅ Priority areas showing improvement",
-                "✅ I notice my financial thought patterns more clearly",
-                "✅ I catch myself before violating Golden Rules",
-                "✅ I remember to do my daily practices consistently"
+                "Overall Score improved by 10%+",
+                f"Priority #1 moved from {priority1['status'] if priority1 else 'Weak'} to Normal" if priority1 else "Priority areas showing improvement",
+                "I notice my financial thought patterns more clearly",
+                "I catch myself before violating Golden Rules",
+                "I remember to do my daily practices consistently"
             ],
             "month2_check_in": [
-                "✅ Overall Score improved by 20%+ from baseline",
-                "✅ Priority #1 moved from Weak to Normal",
-                "✅ Priority #2 moved to Normal" if priority2 else "✅ All priority areas improving",
-                "✅ Golden Rule violations are rare",
-                "✅ My income feels more stable",
-                "✅ I complete projects I previously postponed"
+                "Overall Score improved by 20%+ from baseline",
+                "Priority #1 moved from Weak to Normal",
+                "Priority #2 moved to Normal" if priority2 else "All priority areas improving",
+                "Golden Rule violations are rare",
+                "My income feels more stable",
+                "I complete projects I previously postponed"
             ],
             "month3_check_in": [
-                "✨ Overall Score improved by 30%+ from baseline",
-                "✨ At least one Nakshatra moved to Exalted",
-                "✨ Golden Rules are now intuitive",
-                "✨ I am attracting better financial opportunities",
-                "✨ Financial decisions come more naturally",
-                "✨ I feel aligned with my wealth potential"
+                "Overall Score improved by 30%+ from baseline",
+                "At least one Nakshatra moved to Exalted",
+                "Golden Rules are now intuitive",
+                "I am attracting better financial opportunities",
+                "Financial decisions come more naturally",
+                "I feel aligned with my wealth potential"
             ]
         },
         
