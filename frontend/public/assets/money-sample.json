@@ -60,20 +60,20 @@
     }
   },
   "section3_analysis": {
-    "overall_score": 81.7,
+    "overall_score": 75.6,
     "status_breakdown": {
-      "EXALTED": 0,
-      "NORMAL": 5,
+      "EXALTED": 6,
+      "NORMAL": 2,
       "WEAK": 0,
-      "MALEFIC": 3,
+      "MALEFIC": 0,
       "INACTIVE": 0
     },
     "status_map": [
       {
         "nakshatra": "Pushya",
         "planet": "Jupiter",
-        "score": 100.0,
-        "status": "NORMAL",
+        "score": 92.6,
+        "status": "EXALTED",
         "archetype": "The Nurturing Banker",
         "golden_rule": "Nurture wealth patiently; build systems; protect resources",
         "when_honored": "Steady growth, lasting prosperity, protected assets",
@@ -83,13 +83,13 @@
           "DO NOT: Neglect your existing resources",
           "DO NOT: Be impatient with wealth growth"
         ],
-        "interpretation": "Your Pushya energy is NORMAL. Nurture wealth patiently; build systems; protect resources"
+        "interpretation": "Your Pushya energy is EXALTED. Nurture wealth patiently; build systems; protect resources"
       },
       {
         "nakshatra": "Rohini",
         "planet": "Moon",
-        "score": 81.8,
-        "status": "NORMAL",
+        "score": 75.8,
+        "status": "EXALTED",
         "archetype": "The Creative Magnate",
         "golden_rule": "Create beauty and tangible value; enjoy luxury deservedly",
         "when_honored": "Abundance flows through creativity, luxury manifests naturally",
@@ -99,13 +99,13 @@
           "DO NOT: Copy others instead of creating original value",
           "DO NOT: Undervalue your creative contributions"
         ],
-        "interpretation": "Your Rohini energy is NORMAL. Create beauty and tangible value; enjoy luxury deservedly"
+        "interpretation": "Your Rohini energy is EXALTED. Create beauty and tangible value; enjoy luxury deservedly"
       },
       {
         "nakshatra": "Hasta",
         "planet": "Mercury",
-        "score": 69.3,
-        "status": "MALEFIC",
+        "score": 64.2,
+        "status": "NORMAL",
         "archetype": "The Skilled Artisan",
         "golden_rule": "Develop genuine skill; trade fairly; serve with excellence",
         "when_honored": "Skill commands premium price, opportunities multiply",
@@ -115,13 +115,13 @@
           "DO NOT: Be dishonest in trade or transactions",
           "DO NOT: Let laziness prevent skill development"
         ],
-        "interpretation": "Your Hasta energy is MALEFIC. Develop genuine skill; trade fairly; serve with excellence"
+        "interpretation": "Your Hasta energy is NORMAL. Develop genuine skill; trade fairly; serve with excellence"
       },
       {
         "nakshatra": "Purva Phalguni",
         "planet": "Venus",
-        "score": 85.2,
-        "status": "NORMAL",
+        "score": 78.9,
+        "status": "EXALTED",
         "archetype": "The Partnership Beneficiary",
         "golden_rule": "Form genuine partnerships; share joy and pleasure",
         "when_honored": "Wealth through relationships, social grace attracts abundance",
@@ -131,13 +131,13 @@
           "DO NOT: Keep relationships purely transactional",
           "DO NOT: Isolate yourself from social connections"
         ],
-        "interpretation": "Your Purva Phalguni energy is NORMAL. Form genuine partnerships; share joy and pleasure"
+        "interpretation": "Your Purva Phalguni energy is EXALTED. Form genuine partnerships; share joy and pleasure"
       },
       {
         "nakshatra": "Uttara Phalguni",
         "planet": "Sun",
-        "score": 61.4,
-        "status": "MALEFIC",
+        "score": 56.8,
+        "status": "NORMAL",
         "archetype": "The Legacy Builder",
         "golden_rule": "Lead responsibly; build legacy; serve the greater good",
         "when_honored": "Recognition, authority, lasting impact and legacy",
@@ -147,13 +147,13 @@
           "DO NOT: Lead selfishly without serving others",
           "DO NOT: Ignore the legacy you're building"
         ],
-        "interpretation": "Your Uttara Phalguni energy is MALEFIC. Lead responsibly; build legacy; serve the greater good"
+        "interpretation": "Your Uttara Phalguni energy is NORMAL. Lead responsibly; build legacy; serve the greater good"
       },
       {
         "nakshatra": "Chitra",
         "planet": "Mars",
-        "score": 94.3,
-        "status": "NORMAL",
+        "score": 87.3,
+        "status": "EXALTED",
         "archetype": "The Strategic Visionary",
         "golden_rule": "Design strategically; innovate boldly; execute vision",
         "when_honored": "Success through unique offerings, spectacular achievements",
@@ -163,13 +163,13 @@
           "DO NOT: Act without proper planning",
           "DO NOT: Be impulsive in strategic matters"
         ],
-        "interpretation": "Your Chitra energy is NORMAL. Design strategically; innovate boldly; execute vision"
+        "interpretation": "Your Chitra energy is EXALTED. Design strategically; innovate boldly; execute vision"
       },
       {
         "nakshatra": "Revati",
         "planet": "Mercury",
-        "score": 76.1,
-        "status": "MALEFIC",
+        "score": 70.5,
+        "status": "EXALTED",
         "archetype": "The Adaptive Networker",
         "golden_rule": "Network authentically; serve compassionately; stay adaptable",
         "when_honored": "Opportunities through connections, wealth follows service",
@@ -179,13 +179,13 @@
           "DO NOT: Distrust genuine connections",
           "DO NOT: Hold rigidly to outdated thinking"
         ],
-        "interpretation": "Your Revati energy is MALEFIC. Network authentically; serve compassionately; stay adaptable"
+        "interpretation": "Your Revati energy is EXALTED. Network authentically; serve compassionately; stay adaptable"
       },
       {
         "nakshatra": "Dhanishta",
         "planet": "Mars",
-        "score": 85.2,
-        "status": "NORMAL",
+        "score": 78.9,
+        "status": "EXALTED",
         "archetype": "The Fame-Based Accumulator",
         "golden_rule": "Share credit; build communities; earn through recognition",
         "when_honored": "Fame, collective success, abundance through recognition",
@@ -195,17 +195,16 @@
           "DO NOT: Let ego drive your actions",
           "DO NOT: Compete destructively with others"
         ],
-        "interpretation": "Your Dhanishta energy is NORMAL. Share credit; build communities; earn through recognition"
+        "interpretation": "Your Dhanishta energy is EXALTED. Share credit; build communities; earn through recognition"
       }
     ],
     "classification": {
-      "exalted": [],
-      "normal": [
+      "exalted": [
         {
           "nakshatra": "Pushya",
           "planet": "Jupiter",
-          "score": 100.0,
-          "status": "NORMAL",
+          "score": 92.6,
+          "status": "EXALTED",
           "archetype": "The Nurturing Banker",
           "golden_rule": "Nurture wealth patiently; build systems; protect resources",
           "when_honored": "Steady growth, lasting prosperity, protected assets",
@@ -215,13 +214,13 @@
             "DO NOT: Neglect your existing resources",
             "DO NOT: Be impatient with wealth growth"
           ],
-          "interpretation": "Your Pushya energy is NORMAL. Nurture wealth patiently; build systems; protect resources"
+          "interpretation": "Your Pushya energy is EXALTED. Nurture wealth patiently; build systems; protect resources"
         },
         {
           "nakshatra": "Rohini",
           "planet": "Moon",
-          "score": 81.8,
-          "status": "NORMAL",
+          "score": 75.8,
+          "status": "EXALTED",
           "archetype": "The Creative Magnate",
           "golden_rule": "Create beauty and tangible value; enjoy luxury deservedly",
           "when_honored": "Abundance flows through creativity, luxury manifests naturally",
@@ -231,13 +230,13 @@
             "DO NOT: Copy others instead of creating original value",
             "DO NOT: Undervalue your creative contributions"
           ],
-          "interpretation": "Your Rohini energy is NORMAL. Create beauty and tangible value; enjoy luxury deservedly"
+          "interpretation": "Your Rohini energy is EXALTED. Create beauty and tangible value; enjoy luxury deservedly"
         },
         {
           "nakshatra": "Purva Phalguni",
           "planet": "Venus",
-          "score": 85.2,
-          "status": "NORMAL",
+          "score": 78.9,
+          "status": "EXALTED",
           "archetype": "The Partnership Beneficiary",
           "golden_rule": "Form genuine partnerships; share joy and pleasure",
           "when_honored": "Wealth through relationships, social grace attracts abundance",
@@ -247,13 +246,13 @@
             "DO NOT: Keep relationships purely transactional",
             "DO NOT: Isolate yourself from social connections"
           ],
-          "interpretation": "Your Purva Phalguni energy is NORMAL. Form genuine partnerships; share joy and pleasure"
+          "interpretation": "Your Purva Phalguni energy is EXALTED. Form genuine partnerships; share joy and pleasure"
         },
         {
           "nakshatra": "Chitra",
           "planet": "Mars",
-          "score": 94.3,
-          "status": "NORMAL",
+          "score": 87.3,
+          "status": "EXALTED",
           "archetype": "The Strategic Visionary",
           "golden_rule": "Design strategically; innovate boldly; execute vision",
           "when_honored": "Success through unique offerings, spectacular achievements",
@@ -263,64 +262,13 @@
             "DO NOT: Act without proper planning",
             "DO NOT: Be impulsive in strategic matters"
           ],
-          "interpretation": "Your Chitra energy is NORMAL. Design strategically; innovate boldly; execute vision"
-        },
-        {
-          "nakshatra": "Dhanishta",
-          "planet": "Mars",
-          "score": 85.2,
-          "status": "NORMAL",
-          "archetype": "The Fame-Based Accumulator",
-          "golden_rule": "Share credit; build communities; earn through recognition",
-          "when_honored": "Fame, collective success, abundance through recognition",
-          "when_violated": "Taking all credit, ego, competing destructively → public failure, isolation",
-          "anti_patterns": [
-            "DO NOT: Take all credit for collective success",
-            "DO NOT: Let ego drive your actions",
-            "DO NOT: Compete destructively with others"
-          ],
-          "interpretation": "Your Dhanishta energy is NORMAL. Share credit; build communities; earn through recognition"
-        }
-      ],
-      "weak": [],
-      "malefic_inactive": [
-        {
-          "nakshatra": "Hasta",
-          "planet": "Mercury",
-          "score": 69.3,
-          "status": "MALEFIC",
-          "archetype": "The Skilled Artisan",
-          "golden_rule": "Develop genuine skill; trade fairly; serve with excellence",
-          "when_honored": "Skill commands premium price, opportunities multiply",
-          "when_violated": "Cutting corners, dishonesty, laziness → underearning, missed opportunities",
-          "anti_patterns": [
-            "DO NOT: Cut corners in your work",
-            "DO NOT: Be dishonest in trade or transactions",
-            "DO NOT: Let laziness prevent skill development"
-          ],
-          "interpretation": "Your Hasta energy is MALEFIC. Develop genuine skill; trade fairly; serve with excellence"
-        },
-        {
-          "nakshatra": "Uttara Phalguni",
-          "planet": "Sun",
-          "score": 61.4,
-          "status": "MALEFIC",
-          "archetype": "The Legacy Builder",
-          "golden_rule": "Lead responsibly; build legacy; serve the greater good",
-          "when_honored": "Recognition, authority, lasting impact and legacy",
-          "when_violated": "Ego-driven decisions, selfish leadership → loss of respect, reputation damage",
-          "anti_patterns": [
-            "DO NOT: Make ego-driven decisions",
-            "DO NOT: Lead selfishly without serving others",
-            "DO NOT: Ignore the legacy you're building"
-          ],
-          "interpretation": "Your Uttara Phalguni energy is MALEFIC. Lead responsibly; build legacy; serve the greater good"
+          "interpretation": "Your Chitra energy is EXALTED. Design strategically; innovate boldly; execute vision"
         },
         {
           "nakshatra": "Revati",
           "planet": "Mercury",
-          "score": 76.1,
-          "status": "MALEFIC",
+          "score": 70.5,
+          "status": "EXALTED",
           "archetype": "The Adaptive Networker",
           "golden_rule": "Network authentically; serve compassionately; stay adaptable",
           "when_honored": "Opportunities through connections, wealth follows service",
@@ -330,39 +278,66 @@
             "DO NOT: Distrust genuine connections",
             "DO NOT: Hold rigidly to outdated thinking"
           ],
-          "interpretation": "Your Revati energy is MALEFIC. Network authentically; serve compassionately; stay adaptable"
+          "interpretation": "Your Revati energy is EXALTED. Network authentically; serve compassionately; stay adaptable"
+        },
+        {
+          "nakshatra": "Dhanishta",
+          "planet": "Mars",
+          "score": 78.9,
+          "status": "EXALTED",
+          "archetype": "The Fame-Based Accumulator",
+          "golden_rule": "Share credit; build communities; earn through recognition",
+          "when_honored": "Fame, collective success, abundance through recognition",
+          "when_violated": "Taking all credit, ego, competing destructively → public failure, isolation",
+          "anti_patterns": [
+            "DO NOT: Take all credit for collective success",
+            "DO NOT: Let ego drive your actions",
+            "DO NOT: Compete destructively with others"
+          ],
+          "interpretation": "Your Dhanishta energy is EXALTED. Share credit; build communities; earn through recognition"
         }
-      ]
+      ],
+      "normal": [
+        {
+          "nakshatra": "Hasta",
+          "planet": "Mercury",
+          "score": 64.2,
+          "status": "NORMAL",
+          "archetype": "The Skilled Artisan",
+          "golden_rule": "Develop genuine skill; trade fairly; serve with excellence",
+          "when_honored": "Skill commands premium price, opportunities multiply",
+          "when_violated": "Cutting corners, dishonesty, laziness → underearning, missed opportunities",
+          "anti_patterns": [
+            "DO NOT: Cut corners in your work",
+            "DO NOT: Be dishonest in trade or transactions",
+            "DO NOT: Let laziness prevent skill development"
+          ],
+          "interpretation": "Your Hasta energy is NORMAL. Develop genuine skill; trade fairly; serve with excellence"
+        },
+        {
+          "nakshatra": "Uttara Phalguni",
+          "planet": "Sun",
+          "score": 56.8,
+          "status": "NORMAL",
+          "archetype": "The Legacy Builder",
+          "golden_rule": "Lead responsibly; build legacy; serve the greater good",
+          "when_honored": "Recognition, authority, lasting impact and legacy",
+          "when_violated": "Ego-driven decisions, selfish leadership → loss of respect, reputation damage",
+          "anti_patterns": [
+            "DO NOT: Make ego-driven decisions",
+            "DO NOT: Lead selfishly without serving others",
+            "DO NOT: Ignore the legacy you're building"
+          ],
+          "interpretation": "Your Uttara Phalguni energy is NORMAL. Lead responsibly; build legacy; serve the greater good"
+        }
+      ],
+      "weak": [],
+      "malefic_inactive": []
     }
   },
   "section4_areas_of_concern": {
-    "priority_list": [
-      {
-        "priority": 1,
-        "nakshatra": "Uttara Phalguni",
-        "status": "MALEFIC",
-        "current_score": 61.4,
-        "target_score": 50,
-        "impact": "Your MALEFIC Uttara Phalguni is creating financial blocks: Ego-driven decisions, selfish leadership → loss of respect, reputation damage"
-      },
-      {
-        "priority": 2,
-        "nakshatra": "Hasta",
-        "status": "MALEFIC",
-        "current_score": 69.3,
-        "target_score": 50,
-        "impact": "Your MALEFIC Hasta is creating financial blocks: Cutting corners, dishonesty, laziness → underearning, missed opportunities"
-      },
-      {
-        "priority": 3,
-        "nakshatra": "Revati",
-        "status": "MALEFIC",
-        "current_score": 76.1,
-        "target_score": 50,
-        "impact": "Your MALEFIC Revati is creating financial blocks: Isolation, distrust, rigid thinking → missed chances, loneliness"
-      }
-    ],
-    "combined_impact": "Together, your MALEFIC Uttara Phalguni and MALEFIC energies create a pattern where your malefic uttara phalguni is creating financial blocks: ego-driven decisions, selfish leadership → loss of respect, reputation damage"
+    "priority_list": [],
+    "combined_impact": "Your Money Nakshatras are well-balanced with no immediate areas of concern."
   },
   "section5_golden_rules": [
     {
@@ -418,8 +393,8 @@
     {
       "nakshatra": "Pushya",
       "planet": "Jupiter",
-      "score": 100.0,
-      "status": "NORMAL",
+      "score": 92.6,
+      "status": "EXALTED",
       "archetype": "The Nurturing Banker",
       "golden_rule": "Nurture wealth patiently; build systems; protect resources",
       "when_honored": "Steady growth, lasting prosperity, protected assets",
@@ -429,13 +404,13 @@
         "DO NOT: Neglect your existing resources",
         "DO NOT: Be impatient with wealth growth"
       ],
-      "interpretation": "Your Pushya energy is NORMAL. Nurture wealth patiently; build systems; protect resources"
+      "interpretation": "Your Pushya energy is EXALTED. Nurture wealth patiently; build systems; protect resources"
     },
     {
       "nakshatra": "Rohini",
       "planet": "Moon",
-      "score": 81.8,
-      "status": "NORMAL",
+      "score": 75.8,
+      "status": "EXALTED",
       "archetype": "The Creative Magnate",
       "golden_rule": "Create beauty and tangible value; enjoy luxury deservedly",
       "when_honored": "Abundance flows through creativity, luxury manifests naturally",
@@ -445,13 +420,13 @@
         "DO NOT: Copy others instead of creating original value",
         "DO NOT: Undervalue your creative contributions"
       ],
-      "interpretation": "Your Rohini energy is NORMAL. Create beauty and tangible value; enjoy luxury deservedly"
+      "interpretation": "Your Rohini energy is EXALTED. Create beauty and tangible value; enjoy luxury deservedly"
     },
     {
       "nakshatra": "Hasta",
       "planet": "Mercury",
-      "score": 69.3,
-      "status": "MALEFIC",
+      "score": 64.2,
+      "status": "NORMAL",
       "archetype": "The Skilled Artisan",
       "golden_rule": "Develop genuine skill; trade fairly; serve with excellence",
       "when_honored": "Skill commands premium price, opportunities multiply",
@@ -461,13 +436,13 @@
         "DO NOT: Be dishonest in trade or transactions",
         "DO NOT: Let laziness prevent skill development"
       ],
-      "interpretation": "Your Hasta energy is MALEFIC. Develop genuine skill; trade fairly; serve with excellence"
+      "interpretation": "Your Hasta energy is NORMAL. Develop genuine skill; trade fairly; serve with excellence"
     },
     {
       "nakshatra": "Purva Phalguni",
       "planet": "Venus",
-      "score": 85.2,
-      "status": "NORMAL",
+      "score": 78.9,
+      "status": "EXALTED",
       "archetype": "The Partnership Beneficiary",
       "golden_rule": "Form genuine partnerships; share joy and pleasure",
       "when_honored": "Wealth through relationships, social grace attracts abundance",
@@ -477,13 +452,13 @@
         "DO NOT: Keep relationships purely transactional",
         "DO NOT: Isolate yourself from social connections"
       ],
-      "interpretation": "Your Purva Phalguni energy is NORMAL. Form genuine partnerships; share joy and pleasure"
+      "interpretation": "Your Purva Phalguni energy is EXALTED. Form genuine partnerships; share joy and pleasure"
     },
     {
       "nakshatra": "Uttara Phalguni",
       "planet": "Sun",
-      "score": 61.4,
-      "status": "MALEFIC",
+      "score": 56.8,
+      "status": "NORMAL",
       "archetype": "The Legacy Builder",
       "golden_rule": "Lead responsibly; build legacy; serve the greater good",
       "when_honored": "Recognition, authority, lasting impact and legacy",
@@ -493,13 +468,13 @@
         "DO NOT: Lead selfishly without serving others",
         "DO NOT: Ignore the legacy you're building"
       ],
-      "interpretation": "Your Uttara Phalguni energy is MALEFIC. Lead responsibly; build legacy; serve the greater good"
+      "interpretation": "Your Uttara Phalguni energy is NORMAL. Lead responsibly; build legacy; serve the greater good"
     },
     {
       "nakshatra": "Chitra",
       "planet": "Mars",
-      "score": 94.3,
-      "status": "NORMAL",
+      "score": 87.3,
+      "status": "EXALTED",
       "archetype": "The Strategic Visionary",
       "golden_rule": "Design strategically; innovate boldly; execute vision",
       "when_honored": "Success through unique offerings, spectacular achievements",
@@ -509,13 +484,13 @@
         "DO NOT: Act without proper planning",
         "DO NOT: Be impulsive in strategic matters"
       ],
-      "interpretation": "Your Chitra energy is NORMAL. Design strategically; innovate boldly; execute vision"
+      "interpretation": "Your Chitra energy is EXALTED. Design strategically; innovate boldly; execute vision"
     },
     {
       "nakshatra": "Revati",
       "planet": "Mercury",
-      "score": 76.1,
-      "status": "MALEFIC",
+      "score": 70.5,
+      "status": "EXALTED",
       "archetype": "The Adaptive Networker",
       "golden_rule": "Network authentically; serve compassionately; stay adaptable",
       "when_honored": "Opportunities through connections, wealth follows service",
@@ -525,13 +500,13 @@
         "DO NOT: Distrust genuine connections",
         "DO NOT: Hold rigidly to outdated thinking"
       ],
-      "interpretation": "Your Revati energy is MALEFIC. Network authentically; serve compassionately; stay adaptable"
+      "interpretation": "Your Revati energy is EXALTED. Network authentically; serve compassionately; stay adaptable"
     },
     {
       "nakshatra": "Dhanishta",
       "planet": "Mars",
-      "score": 85.2,
-      "status": "NORMAL",
+      "score": 78.9,
+      "status": "EXALTED",
       "archetype": "The Fame-Based Accumulator",
       "golden_rule": "Share credit; build communities; earn through recognition",
       "when_honored": "Fame, collective success, abundance through recognition",
@@ -541,73 +516,21 @@
         "DO NOT: Let ego drive your actions",
         "DO NOT: Compete destructively with others"
       ],
-      "interpretation": "Your Dhanishta energy is NORMAL. Share credit; build communities; earn through recognition"
+      "interpretation": "Your Dhanishta energy is EXALTED. Share credit; build communities; earn through recognition"
     }
   ],
   "section7_dosha_analysis": {
-    "dosha_nakshatras": [
-      {
-        "nakshatra": "Hasta",
-        "violated_rule": "Develop genuine skill; trade fairly; serve with excellence",
-        "financial_consequence": "Cutting corners, dishonesty, laziness → underearning, missed opportunities"
-      },
-      {
-        "nakshatra": "Uttara Phalguni",
-        "violated_rule": "Lead responsibly; build legacy; serve the greater good",
-        "financial_consequence": "Ego-driven decisions, selfish leadership → loss of respect, reputation damage"
-      },
-      {
-        "nakshatra": "Revati",
-        "violated_rule": "Network authentically; serve compassionately; stay adaptable",
-        "financial_consequence": "Isolation, distrust, rigid thinking → missed chances, loneliness"
-      }
-    ],
+    "dosha_nakshatras": [],
     "root_causes": {
-      "violated_rules": [
-        "Hasta: Develop genuine skill; trade fairly; serve with excellence",
-        "Uttara Phalguni: Lead responsibly; build legacy; serve the greater good",
-        "Revati: Network authentically; serve compassionately; stay adaptable"
-      ],
-      "psychological_patterns": [
-        "Hasta: Limiting beliefs around wealth and self-worth",
-        "Uttara Phalguni: Limiting beliefs around wealth and self-worth",
-        "Revati: Limiting beliefs around wealth and self-worth"
-      ],
-      "emotional_blocks": [
-        "Hasta: Fear of financial insecurity and scarcity mindset",
-        "Uttara Phalguni: Fear of financial insecurity and scarcity mindset",
-        "Revati: Fear of financial insecurity and scarcity mindset"
-      ],
-      "karmic_lessons": [
-        "Hasta: Learning to trust the flow of abundance",
-        "Uttara Phalguni: Learning to trust the flow of abundance",
-        "Revati: Learning to trust the flow of abundance"
-      ]
+      "violated_rules": [],
+      "psychological_patterns": [],
+      "emotional_blocks": [],
+      "karmic_lessons": []
     },
-    "cost_of_violation": [
-      "Hasta: Cutting corners, dishonesty, laziness → underearning, missed opportunities",
-      "Uttara Phalguni: Ego-driven decisions, selfish leadership → loss of respect, reputation damage",
-      "Revati: Isolation, distrust, rigid thinking → missed chances, loneliness"
-    ]
+    "cost_of_violation": []
   },
   "section8_remediation": {
-    "first_principles": [
-      {
-        "nakshatra": "Hasta",
-        "stop": "Cutting corners, dishonesty, laziness",
-        "start": "Develop genuine skill, trade fairly"
-      },
-      {
-        "nakshatra": "Uttara Phalguni",
-        "stop": "Ego-driven decisions, selfish leadership",
-        "start": "Lead responsibly, build legacy"
-      },
-      {
-        "nakshatra": "Revati",
-        "stop": "Isolation, distrust, rigid thinking",
-        "start": "Network authentically, stay adaptable"
-      }
-    ],
+    "first_principles": [],
     "activation_plan": {
       "month1": {
         "title": "MONTH 1: FOUNDATION",
@@ -703,13 +626,8 @@
         ]
       }
     },
-    "month1_focus": [
-      "Uttara Phalguni",
-      "Hasta"
-    ],
-    "month2_focus": [
-      "Revati"
-    ]
+    "month1_focus": [],
+    "month2_focus": []
   },
   "section9_daily_practices": {
     "morning_ritual": [
@@ -777,13 +695,13 @@
   ],
   "section11_success_indicators": {
     "baseline": [
-      "Overall Money Nakshatra Score: 81.7%",
-      "Priority #1 Score: 61.4%",
-      "Priority #2 Score: 69.3%"
+      "Overall Money Nakshatra Score: 75.6%",
+      "Priority #1 Score: 0%",
+      "Priority #2 Score: 0%"
     ],
     "month1_check_in": [
       "Overall Score improved by 10%+",
-      "Priority #1 moved from MALEFIC to Normal",
+      "Priority areas showing improvement",
       "I notice my financial thought patterns more clearly",
       "I catch myself before violating Golden Rules",
       "I remember to do my daily practices consistently"
@@ -791,7 +709,7 @@
     "month2_check_in": [
       "Overall Score improved by 20%+ from baseline",
       "Priority #1 moved from Weak to Normal",
-      "Priority #2 moved to Normal",
+      "All priority areas improving",
       "Golden Rule violations are rare",
       "My income feels more stable",
       "I complete projects I previously postponed"
@@ -806,19 +724,15 @@
     ]
   },
   "section12_conclusion": {
-    "overall_score": 81.7,
-    "wealth_superpowers": [],
-    "growth_areas": [
-      "Hasta",
-      "Uttara Phalguni",
-      "Revati"
+    "overall_score": 75.6,
+    "wealth_superpowers": [
+      "Pushya",
+      "Rohini",
+      "Purva Phalguni"
     ],
-    "primary_golden_rule": "Develop genuine skill; trade fairly; serve with excellence",
-    "price_of_violation": [
-      "DO NOT: Cut corners in your work",
-      "DO NOT: Make ego-driven decisions",
-      "DO NOT: Isolate yourself from networks"
-    ],
+    "growth_areas": [],
+    "primary_golden_rule": "Balance all Money Nakshatras",
+    "price_of_violation": [],
     "immediate_actions": [
       "Download your prescribed frequency tracks",
       "Begin daily 10-minute practice for your lowest category",
