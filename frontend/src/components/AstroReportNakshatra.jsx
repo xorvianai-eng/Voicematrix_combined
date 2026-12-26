@@ -10,6 +10,7 @@ import {
 import RemedyCrossSell from "@/components/RemedyCrossSell";
 import { CareerSections } from "@/components/career/CareerSections";
 import { ReportSections } from "@/components/report/ReportSections";
+import { MoneySections } from "@/components/money/MoneySections";
 import "@/report.css";
 import "@/career.css";
 
@@ -190,8 +191,8 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
         </div>
       )}
       {type === "money" && (
-        <div className="career-shell career-app universal-report-app">
-          <ReportSections type={type} report={report} />
+        <div className="career-shell career-app">
+          <MoneySections report={report} />
         </div>
       )}
     </div>

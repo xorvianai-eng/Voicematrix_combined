@@ -21,6 +21,9 @@ if _RG_DIR not in sys.path:
 import tempfile
 from report_generator.render_career_reportlab import render as render_career_pdf
 from report_generator.render_career_charts import make_career_charts
+from report_generator.render_money_charts import make_money_charts
+from report_generator.render_money_reportlab import render as render_money_pdf
+
 from report_generator.render_premium_charts import make_premium_charts
 from report_generator.render_premium_reportlab import render as render_premium_pdf
 
@@ -145,6 +148,22 @@ async def astro_pdf(scan_id: str, report_type: str, user: dict = Depends(get_cur
             charts = make_career_charts(report, tmp_path)
             out = tmp_path / "career.pdf"
             render_career_pdf(report, charts, out)
+            buf.write(out.read_bytes())
+    elif report_type == "money":
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            report = dict(doc["report"])
+            if not report.get("cover") and not report.get("cover_page"):
+                ci = doc.get("client_info", {}) or {}
+                report["cover"] = {
+                    "client_name": ci.get("client_name", "Client"),
+                    "age_gender": ci.get("age_gender", "—"),
+                    "scan_date": ci.get("scan_date", ""),
+                    "report_id": ci.get("report_id", str(scan_id)[-8:].upper()),
+                }
+            charts = make_money_charts(report, tmp_path)
+            out = tmp_path / "money.pdf"
+            render_money_pdf(report, charts, out)
             buf.write(out.read_bytes())
     else:
         with tempfile.TemporaryDirectory() as tmp:

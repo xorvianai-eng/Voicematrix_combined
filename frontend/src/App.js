@@ -35,6 +35,7 @@ import Refund from "@/pages/Refund";
 import Disclaimer from "@/pages/Disclaimer";
 import PublicScan from "@/pages/PublicScan";
 import CareerReport from "@/pages/CareerReport";
+import MoneyReport from "@/pages/MoneyReport";
 import UniversalReport from "@/pages/UniversalReport";
 
 function App() {
@@ -65,7 +66,7 @@ function App() {
           </Route>
           <Route path="/career" element={<CareerReport />} />
           <Route path="/planetary" element={<UniversalReport type="planetary" />} />
-          <Route path="/money" element={<UniversalReport type="money" />} />
+          <Route path="/money" element={<MoneyReport />} />
           <Route path="/relationship" element={<UniversalReport type="relationship" />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
