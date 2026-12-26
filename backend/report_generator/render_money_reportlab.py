@@ -217,7 +217,6 @@ def render(report: dict, charts: dict[str, Path], output: Path):
     visual('score_matrix', 'Visual 3 · Nakshatra score matrix · all readings against status thresholds.', 90 * mm)
     visual('strength_ladder', 'Visual 4 · Strength ladder · strongest to weakest signal.', 65 * mm)
     visual('element_radar', 'Visual 5 · Four-axis element balance across Money Nakshatras.', 62 * mm)
-    add(PageBreak())
 
     # ---------- 04 Areas of Concern ----------
     break_and_heading('concerns', '04 · Areas of Concern')
