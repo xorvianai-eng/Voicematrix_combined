@@ -400,17 +400,17 @@ def full_planet(hit_counts, client_info=None):
 
     # Physical health mapping - Body systems
     body_systems = [
-        {"system": "CARDIOVASCULAR", "planets": ["Sun", "Moon"], "score": round((planets_raw["Sun"] + planets_raw["Moon"])/2, 1)},
-        {"system": "RESPIRATORY", "planets": ["Mercury", "Venus"], "score": round((planets_raw["Mercury"] + planets_raw["Venus"])/2, 1)},
-        {"system": "DIGESTIVE", "planets": ["Jupiter", "Ketu", "Mars"], "score": round((planets_raw["Jupiter"] + planets_raw["Ketu"] + planets_raw["Mars"])/3, 1)},
-        {"system": "NERVOUS", "planets": ["Mercury", "Moon"], "score": round((planets_raw["Mercury"] + planets_raw["Moon"])/2, 1)},
-        {"system": "MUSCULOSKELETAL", "planets": ["Mars", "Saturn"], "score": round((planets_raw["Mars"] + planets_raw["Saturn"])/2, 1)},
-        {"system": "REPRODUCTIVE", "planets": ["Venus", "Jupiter"], "score": round((planets_raw["Venus"] + planets_raw["Jupiter"])/2, 1)},
-        {"system": "URINARY", "planets": ["Venus", "Saturn"], "score": round((planets_raw["Venus"] + planets_raw["Saturn"])/2, 1)},
-        {"system": "ENDOCRINE", "planets": ["Moon", "Jupiter"], "score": round((planets_raw["Moon"] + planets_raw["Jupiter"])/2, 1)},
-        {"system": "IMMUNE", "planets": ["Moon", "Ketu"], "score": round((planets_raw["Moon"] + planets_raw["Ketu"])/2, 1)},
-        {"system": "SKELETAL", "planets": ["Sun", "Saturn"], "score": round((planets_raw["Sun"] + planets_raw["Saturn"])/2, 1)},
-        {"system": "LYMPHATIC", "planets": ["Moon", "Rahu"], "score": round((planets_raw["Moon"] + planets_raw["Rahu"])/2, 1)}
+        {"system": "CARDIOVASCULAR", "planets": ["Sun", "Moon"], "score": round((planet_scores["Sun"] + planet_scores["Moon"])/2, 1)},
+        {"system": "RESPIRATORY", "planets": ["Mercury", "Venus"], "score": round((planet_scores["Mercury"] + planet_scores["Venus"])/2, 1)},
+        {"system": "DIGESTIVE", "planets": ["Jupiter", "Ketu", "Mars"], "score": round((planet_scores["Jupiter"] + planet_scores["Ketu"] + planet_scores["Mars"])/3, 1)},
+        {"system": "NERVOUS", "planets": ["Mercury", "Moon"], "score": round((planet_scores["Mercury"] + planet_scores["Moon"])/2, 1)},
+        {"system": "MUSCULOSKELETAL", "planets": ["Mars", "Saturn"], "score": round((planet_scores["Mars"] + planet_scores["Saturn"])/2, 1)},
+        {"system": "REPRODUCTIVE", "planets": ["Venus", "Jupiter"], "score": round((planet_scores["Venus"] + planet_scores["Jupiter"])/2, 1)},
+        {"system": "URINARY", "planets": ["Venus", "Saturn"], "score": round((planet_scores["Venus"] + planet_scores["Saturn"])/2, 1)},
+        {"system": "ENDOCRINE", "planets": ["Moon", "Jupiter"], "score": round((planet_scores["Moon"] + planet_scores["Jupiter"])/2, 1)},
+        {"system": "IMMUNE", "planets": ["Moon", "Ketu"], "score": round((planet_scores["Moon"] + planet_scores["Ketu"])/2, 1)},
+        {"system": "SKELETAL", "planets": ["Sun", "Saturn"], "score": round((planet_scores["Sun"] + planet_scores["Saturn"])/2, 1)},
+        {"system": "LYMPHATIC", "planets": ["Moon", "Rahu"], "score": round((planet_scores["Moon"] + planet_scores["Rahu"])/2, 1)}
     ]
 
     # Strength areas and vulnerability areas
@@ -647,7 +647,7 @@ def full_planet(hit_counts, client_info=None):
                 "temperament": planetary_data[planet]['temperament'] if planet in planetary_data else "",
                 "body_parts_governed": planetary_data[planet]['body_parts'] if planet in planetary_data else [],
                 "diseases_weak": planetary_data[planet]['diseases'] if planet in planetary_data else [],
-                "interpretation": f"Your {planet} is {planet_status[planet]}. You have {planet_status[planet].lower()} health in the areas governed by {planet}. Your {planetary_data[planet]['positive'][0] if planet in planetary_data and planet_status[planet] in ['EXALTED', 'NORMAL'] else (planetary_data[planet]['negative'][0] if planet in planetary_data else '')} are {planet_status[planet].lower() == 'normal' and 'accessible and supportive' or 'areas needing attention'}.",
+                "interpretation": f"Your {planet} is {planet_status[planet]}. You have {planet_status[planet].lower()} health in the areas governed by {planet}. Your {planetary_data[planet]['positive'][0] if planet in planetary_data and planet_status[planet] in ['EXALTED', 'NORMAL'] else (planetary_data[planet]['negative'][0] if planet in planetary_data else '')} are {'accessible and supportive' if planet_status[planet] in ['EXALTED', 'NORMAL'] else 'areas needing attention'}.",
                 "preventive_recommendations": [
                     f"Practice for {planet}",
                     f"Eat {', '.join(planetary_data[planet]['remedies']['diet_favor'][:3]) if planet in planetary_data else ''}",
