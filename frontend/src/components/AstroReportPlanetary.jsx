@@ -8,6 +8,8 @@ import {
   Panel, ScoreRing, Spectrum, NoteWheel, StatusDonut, StrengthBars, StatusPill, vizColor,
 } from "@/components/viz/ReportViz";
 import RemedyCrossSell from "@/components/RemedyCrossSell";
+import { PlanetarySections } from "@/components/planetary/PlanetarySections";
+import "@/career.css";
 
 const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 
@@ -69,28 +71,8 @@ export default function AstroReportPlanetary({ scanId, report, grid }) {
 
       <RemedyCrossSell keywords={["Full Astro-Planet", "Starter Planet", "Complete VoiceStrology"]} />
 
-      <div>
-        <h3 className="text-xl mb-4 text-slate-50" style={{ fontFamily: "Outfit, sans-serif" }}>Your nine planets</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {detailed.map((p, i) => (
-            <motion.div key={p.planet} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }}
-              className="rounded-2xl border border-white/[0.06] bg-[#0C1017] p-5" data-testid={`planet-${p.planet}`}>
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-lg text-slate-100" style={{ fontFamily: "Outfit, sans-serif" }}>{p.planet}</span>
-                <StatusPill status={p.status} score={p.score} />
-              </div>
-              <p className="text-xs text-slate-400 mb-3">{p.archetype} · {p.element}</p>
-              <div className="h-1.5 rounded-full bg-white/[0.05] overflow-hidden mb-3">
-                <div className="h-full rounded-full" style={{ width: `${p.score}%`, background: vizColor(p.status), boxShadow: `0 0 8px ${vizColor(p.status)}88` }} />
-              </div>
-              <div className="text-xs text-slate-400 space-y-1">
-                {p.positive_traits?.length > 0 && <p><span className="text-slate-300">Strengths:</span> {p.positive_traits.slice(0, 3).join(", ")}</p>}
-                {p.body_parts_governed?.length > 0 && <p><span className="text-slate-300">Governs:</span> {p.body_parts_governed.slice(0, 4).join(", ")}</p>}
-                {p.preventive_recommendations?.length > 0 && <p><span className="text-slate-300">Remedy:</span> {p.preventive_recommendations.slice(0, 2).join(" · ")}</p>}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+      <div className="career-shell career-app">
+        <PlanetarySections report={report} />
       </div>
     </div>
   );

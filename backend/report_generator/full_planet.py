@@ -4,6 +4,9 @@
 from datetime import datetime
 from .data_loader import bar_from_score
 
+# Calibration: top score ~92.6% instead of 100%
+DENOMINATOR_FACTOR = 1.08
+
 def full_planet(hit_counts, client_info=None):
     """
     Generate complete 9‑planet astro analysis report.
@@ -34,10 +37,10 @@ def full_planet(hit_counts, client_info=None):
     # Find maximum hit count among planets (avoid division by zero)
     max_hit = max(planets_raw.values()) if any(planets_raw.values()) else 1
 
-    # Convert to percentages (0–100 scale)
+    # Convert to percentages (0–100 scale) with 1.08 calibration
     planet_scores = {}
     for planet, hits in planets_raw.items():
-        pct = round((hits / max_hit) * 100, 1) if hits > 0 else 0.0
+        pct = round((hits / (max_hit * DENOMINATOR_FACTOR)) * 100, 1) if hits > 0 else 0.0
         planet_scores[planet] = pct
 
     # Status thresholds (same as career nakshatra report)
