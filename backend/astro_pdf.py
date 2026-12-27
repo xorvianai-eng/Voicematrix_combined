@@ -33,6 +33,7 @@ TITLE_MAP = {
     "money": ("Money Nakshatra Frequency Analysis", "Your Wealth & Abundance Blueprint"),
     "career": ("Career Nakshatra Frequency Analysis", "Your Professional Destiny Blueprint"),
     "relationship": ("Relationship Nakshatra Frequency Analysis", "Your Blueprint for Love, Connection & Harmony"),
+    "nakshatra": ("Full Nakshatra Frequency Analysis", "Your Complete Cosmic Blueprint – 27 Nakshatras"),
 }
 
 

@@ -18,6 +18,7 @@ const TABS = [
   { key: "emotional", label: "Emotional" },
   { key: "blood", label: "Blood" },
   { key: "planetary", label: "Planetary" },
+    { key: "nakshatra", label: "Nakshatra" },
   { key: "money", label: "Money" },
   { key: "career", label: "Career" },
   { key: "relationship", label: "Relationship" },
@@ -170,6 +171,7 @@ export default function Scan() {
                 {active === "emotional" && (health.emotional ? <ReportView report={health.emotional} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>)}
                 {active === "blood" && (health.blood ? <ReportView report={health.blood} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>)}
                 {active === "planetary" && (astro.planetary ? <AstroReportPlanetary scanId={scanId} report={astro.planetary} grid={grid} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>)}
+                {active === "nakshatra" && (astro.nakshatra ? <AstroReportNakshatra scanId={scanId} type="nakshatra" report={astro.nakshatra} grid={grid} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>)}
                 {active === "money" && (astro.money ? <AstroReportNakshatra scanId={scanId} type="money" report={astro.money} grid={grid} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>)}
                 {active === "career" && (astro.career ? <AstroReportNakshatra scanId={scanId} type="career" report={astro.career} grid={grid} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>)}
                 {active === "relationship" && (astro.relationship ? <AstroReportNakshatra scanId={scanId} type="relationship" report={astro.relationship} grid={grid} /> : <div className="py-12 grid place-items-center"><Loader2 className="animate-spin text-primary" strokeWidth={1.5} /></div>)}

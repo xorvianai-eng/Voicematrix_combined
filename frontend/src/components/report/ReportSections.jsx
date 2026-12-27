@@ -66,7 +66,7 @@ function AnalysisContent({ value }) {
 }
 
 function SectionContent({ sectionKey, value }) {
-  if (['detailed_planets', 'section6_detailed_analysis', 'section7_detailed_analysis'].includes(sectionKey) && Array.isArray(value)) return <DetailedProfiles rows={value} />;
+  if (['detailed_planets', 'detailed_nakshatras', 'section6_detailed_analysis', 'section7_detailed_analysis'].includes(sectionKey) && Array.isArray(value)) return <DetailedProfiles rows={value} />;
   if (['section3_analysis', 'section4_analysis'].includes(sectionKey) && value && typeof value === 'object') return <AnalysisContent value={value} />;
   const content = <RenderValue value={value} />;
   if (value == null || value === '' || (Array.isArray(value) && !value.length) || (typeof value === 'object' && !Array.isArray(value) && !Object.keys(value || {}).length)) {

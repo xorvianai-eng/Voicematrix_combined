@@ -12,6 +12,7 @@ from report_generator.money_nakshatra import money_nakshatra
 from report_generator.career_nakshatra import career_nakshatra
 from report_generator.relationship_nakshatra import relationship_nakshatra
 from report_generator.full_planet import full_planet
+from report_generator.full_nakshatra import full_nakshatra
 from astro_pdf import build_report_pdf
 import sys
 from pathlib import Path
@@ -38,7 +39,7 @@ PLANET_NOTE = {
     "venus": "A", "saturn": "D#", "rahu": "C#", "ketu": "C#",
 }
 
-REPORT_TYPES = ("planetary", "money", "career", "relationship")
+REPORT_TYPES = ("planetary", "money", "career", "relationship", "nakshatra")
 
 
 class GenBody(BaseModel):
@@ -82,6 +83,8 @@ def _build(report_type: str, grid: dict, client_info: dict) -> dict:
         return career_nakshatra(o4, client_info)
     if report_type == "relationship":
         return relationship_nakshatra(o4, client_info)
+    if report_type == "nakshatra":
+        return full_nakshatra(o4, client_info)
     raise HTTPException(status_code=400, detail="Unknown report type")
 
 
@@ -184,6 +187,8 @@ async def astro_pdf(scan_id: str, report_type: str, user: dict = Depends(get_cur
             out = tmp_path / "planetary.pdf"
             render_planetary_pdf(report, charts, out)
             buf.write(out.read_bytes())
+    elif report_type == "nakshatra":
+        build_report_pdf(buf, "nakshatra", doc["report"], doc.get("client_info", {}))
     else:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

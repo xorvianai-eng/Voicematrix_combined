@@ -62,6 +62,29 @@ export const REPORT_CONFIGS = {
       ['appendix', 'Appendix', 'Complete mapping, glossary, and calculation method'],
     ],
   },
+
+  nakshatra: {
+    label: 'Nakshatra', title: 'Full Nakshatra', accent: 'Frequency Analysis',
+    subtitle: 'Your complete cosmic blueprint across 27 Nakshatras.',
+    scoreLabel: 'Overall nakshatra score', pointLabel: 'Nakshatras', path: '/nakshatra', filePrefix: 'Nakshatra',
+    sections: [
+      ['introduction', 'Introduction', '27 Nakshatras and the voice as a cosmic instrument'],
+      ['voice_reveals', 'What Your Voice Reveals', 'Four states and how each Nakshatra is measured'],
+      ['executive_summary', 'Executive Summary', 'Overall score and status breakdown'],
+      ['profile_at_a_glance', 'Profile at a Glance', '27-Nakshatra status matrix'],
+      ['detailed_nakshatras', 'Detailed Nakshatra Analysis', 'Complete interpretation for each Nakshatra'],
+      ['planetary_summary', 'Planetary Summary', 'Average score per ruling planet'],
+      ['emotional_mapping', 'Emotional Mapping', 'Missing frequencies and emotional patterns'],
+      ['chakra_balance', 'Chakra Balance', 'Seven-chakra scores'],
+      ['elements_balance', 'Elements Balance', 'Five-element scores'],
+      ['areas_of_concern', 'Areas of Concern', 'Priority Nakshatras for activation'],
+      ['soundscape', 'Soundscape', 'Multi-layer sound remedy protocol'],
+      ['activation_plan', 'Activation Plan', 'Three-month activation protocol'],
+      ['transformation_roadmap', 'Transformation Roadmap', 'Seven milestones and success indicators'],
+      ['conclusion', 'Conclusion', 'Strengths, growth edge, and immediate actions'],
+      ['appendix', 'Appendix', 'Complete mapping, glossary, and calculation method'],
+    ],
+  },
 };
 
 export function reportCover(report) {
