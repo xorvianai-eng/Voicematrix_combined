@@ -26,6 +26,8 @@ from report_generator.render_money_charts import make_money_charts
 from report_generator.render_money_reportlab import render as render_money_pdf
 from report_generator.render_planetary_charts import make_planetary_charts
 from report_generator.render_planetary_reportlab import render as render_planetary_pdf
+from report_generator.render_nakshatra_charts import make_nakshatra_charts
+from report_generator.render_nakshatra_reportlab import render as render_nakshatra_pdf
 
 
 from report_generator.render_premium_charts import make_premium_charts
@@ -188,7 +190,21 @@ async def astro_pdf(scan_id: str, report_type: str, user: dict = Depends(get_cur
             render_planetary_pdf(report, charts, out)
             buf.write(out.read_bytes())
     elif report_type == "nakshatra":
-        build_report_pdf(buf, "nakshatra", doc["report"], doc.get("client_info", {}))
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            report = dict(doc["report"])
+            if not report.get("cover") and not report.get("cover_page"):
+                ci = doc.get("client_info", {}) or {}
+                report["cover"] = {
+                    "client_name": ci.get("client_name", "Client"),
+                    "age_gender": ci.get("age_gender", "—"),
+                    "scan_date": ci.get("scan_date", ""),
+                    "report_id": ci.get("report_id", str(scan_id)[-8:].upper()),
+                }
+            charts = make_nakshatra_charts(report, tmp_path)
+            out = tmp_path / "nakshatra.pdf"
+            render_nakshatra_pdf(report, charts, out)
+            buf.write(out.read_bytes())
     else:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
