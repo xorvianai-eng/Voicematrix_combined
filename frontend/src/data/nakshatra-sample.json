@@ -1,0 +1,2262 @@
+{
+  "report_title": "FULL NAKSHATRA FREQUENCY ANALYSIS",
+  "subtitle": "Your Complete Cosmic Blueprint – 27 Nakshatras",
+  "cover": {
+    "client_name": "Demo Client",
+    "age_gender": "Sample preview",
+    "scan_date": "2026-12-27 14:00",
+    "report_id": "VMNAKPREVIEW01"
+  },
+  "introduction": {
+    "what_are_nakshatras": "The 27 Nakshatras (lunar mansions) are the most precise tool in Vedic astrology for understanding your soul's blueprint. Each Nakshatra represents a specific cosmic energy that influences your personality, life path, relationships, and destiny. Unlike the 12 zodiac signs that provide a broad overview, the 27 Nakshatras offer surgical precision – each representing a specific frequency, archetype, and life domain.",
+    "how_nakshatra_mitra_works": "Unlike traditional astrology that only reads your birth chart, Nakshatra Mitra analyzes your VOICE – the living expression of your current energetic state. Through advanced spectral analysis, we measure which Nakshatra frequencies are: ACTIVE (Normal), WEAK (Malefic), PEAK (Exalted), or DORMANT (Inactive). This is the world's first technology to provide real-time, actionable insights into your cosmic alignment.",
+    "science_behind": "Every Nakshatra has a specific frequency range within the fundamental human vocal range. When you speak, your voice emits these frequencies. Nakshatra Mitra's proprietary algorithms map your vocal patterns against the 27 Nakshatra frequencies to create your personalized cosmic blueprint. Your birth chart shows your POTENTIAL. Your voice shows your CURRENT REALITY. This report bridges the two."
+  },
+  "voice_reveals": {
+    "key_aspects": [
+      "1. PITCH & RESONANCE – reveals planetary strengths and Nakshatra activation levels",
+      "2. VOCAL TEXTURE – indicates elemental balance and constitution",
+      "3. SPEECH RHYTHM – reflects Nakshatra qualities and life patterns",
+      "4. EMOTIONAL TONE – uncovers hidden emotional patterns and blocks"
+    ],
+    "four_states": [
+      {
+        "status": "EXALTED",
+        "condition": "≥ 1.5 × Average Hits",
+        "meaning": "Peak performance – your superpowers are active and available"
+      },
+      {
+        "status": "NORMAL",
+        "condition": "Average to < 1.5× Average",
+        "meaning": "Balanced energy – steady support in your life"
+      },
+      {
+        "status": "MALEFIC",
+        "condition": "> 0 but < Average",
+        "meaning": "Weak frequency – active obstacle needing attention"
+      },
+      {
+        "status": "INACTIVE",
+        "condition": "0 hits",
+        "meaning": "Completely missing – dormant gift waiting to be awakened"
+      }
+    ],
+    "avg_hits_calculation": "*Average Hits = Total hits across all 27 Nakshatras ÷ 27"
+  },
+  "executive_summary": {
+    "overall_score": 72.2,
+    "overall_score_bar": "████████░░",
+    "breakdown": {
+      "exalted": 5,
+      "normal": 7,
+      "malefic": 15,
+      "inactive": 0
+    },
+    "top_strengths": [
+      {
+        "nakshatra": "Ashwini",
+        "score": 92.6,
+        "key_trait": "Swift"
+      },
+      {
+        "nakshatra": "Magha",
+        "score": 92.6,
+        "key_trait": "Royal"
+      },
+      {
+        "nakshatra": "Hasta",
+        "score": 92.6,
+        "key_trait": "Skilled"
+      }
+    ],
+    "top_growth_areas": [
+      {
+        "nakshatra": "Bharani",
+        "score": 28.1,
+        "key_challenge": "Possessive"
+      },
+      {
+        "nakshatra": "Rohini",
+        "score": 16.1,
+        "key_challenge": "Indulgent"
+      },
+      {
+        "nakshatra": "Mrigashirsha",
+        "score": 26.0,
+        "key_challenge": "Indecisive"
+      }
+    ]
+  },
+  "profile_at_a_glance": [
+    {
+      "nakshatra": "Ashwini",
+      "planet": "Ketu",
+      "status": "EXALTED",
+      "score": 92.6,
+      "key_trait": "The Pioneer"
+    },
+    {
+      "nakshatra": "Bharani",
+      "planet": "Venus",
+      "status": "MALEFIC",
+      "score": 28.1,
+      "key_trait": "The Sustainer"
+    },
+    {
+      "nakshatra": "Krittika",
+      "planet": "Sun",
+      "status": "NORMAL",
+      "score": 80.0,
+      "key_trait": "The Burning Ambition"
+    },
+    {
+      "nakshatra": "Rohini",
+      "planet": "Moon",
+      "status": "MALEFIC",
+      "score": 16.1,
+      "key_trait": "The Creative Magnate"
+    },
+    {
+      "nakshatra": "Mrigashirsha",
+      "planet": "Mars",
+      "status": "MALEFIC",
+      "score": 26.0,
+      "key_trait": "The Seeker"
+    },
+    {
+      "nakshatra": "Ardra",
+      "planet": "Rahu",
+      "status": "NORMAL",
+      "score": 57.5,
+      "key_trait": "The Emotional Transformer"
+    },
+    {
+      "nakshatra": "Punarvasu",
+      "planet": "Jupiter",
+      "status": "MALEFIC",
+      "score": 42.1,
+      "key_trait": "The Renewer"
+    },
+    {
+      "nakshatra": "Pushya",
+      "planet": "Saturn",
+      "status": "MALEFIC",
+      "score": 36.5,
+      "key_trait": "The Nurturer"
+    },
+    {
+      "nakshatra": "Ashlesha",
+      "planet": "Mercury",
+      "status": "MALEFIC",
+      "score": 46.3,
+      "key_trait": "The Strategist"
+    },
+    {
+      "nakshatra": "Magha",
+      "planet": "Ketu",
+      "status": "EXALTED",
+      "score": 92.6,
+      "key_trait": "The Royal Authority"
+    },
+    {
+      "nakshatra": "Purva Phalguni",
+      "planet": "Venus",
+      "status": "MALEFIC",
+      "score": 50.5,
+      "key_trait": "The Romantic"
+    },
+    {
+      "nakshatra": "Uttara Phalguni",
+      "planet": "Sun",
+      "status": "NORMAL",
+      "score": 77.9,
+      "key_trait": "The Leader"
+    },
+    {
+      "nakshatra": "Hasta",
+      "planet": "Moon",
+      "status": "EXALTED",
+      "score": 92.6,
+      "key_trait": "The Artisan"
+    },
+    {
+      "nakshatra": "Chitra",
+      "planet": "Mars",
+      "status": "MALEFIC",
+      "score": 28.1,
+      "key_trait": "The Visionary"
+    },
+    {
+      "nakshatra": "Swati",
+      "planet": "Rahu",
+      "status": "NORMAL",
+      "score": 80.0,
+      "key_trait": "The Independent"
+    },
+    {
+      "nakshatra": "Vishakha",
+      "planet": "Jupiter",
+      "status": "MALEFIC",
+      "score": 16.1,
+      "key_trait": "The Purposeful"
+    },
+    {
+      "nakshatra": "Anuradha",
+      "planet": "Saturn",
+      "status": "MALEFIC",
+      "score": 26.0,
+      "key_trait": "The Devoted"
+    },
+    {
+      "nakshatra": "Jyeshtha",
+      "planet": "Mercury",
+      "status": "NORMAL",
+      "score": 57.5,
+      "key_trait": "The Senior"
+    },
+    {
+      "nakshatra": "Mula",
+      "planet": "Ketu",
+      "status": "MALEFIC",
+      "score": 42.1,
+      "key_trait": "The Root"
+    },
+    {
+      "nakshatra": "Purva Ashadha",
+      "planet": "Venus",
+      "status": "MALEFIC",
+      "score": 36.5,
+      "key_trait": "The Victor"
+    },
+    {
+      "nakshatra": "Uttara Ashadha",
+      "planet": "Sun",
+      "status": "MALEFIC",
+      "score": 46.3,
+      "key_trait": "The Achiever"
+    },
+    {
+      "nakshatra": "Shravana",
+      "planet": "Moon",
+      "status": "EXALTED",
+      "score": 92.6,
+      "key_trait": "The Listener"
+    },
+    {
+      "nakshatra": "Dhanishta",
+      "planet": "Mars",
+      "status": "MALEFIC",
+      "score": 50.5,
+      "key_trait": "The Famous"
+    },
+    {
+      "nakshatra": "Shatabhisha",
+      "planet": "Rahu",
+      "status": "NORMAL",
+      "score": 77.9,
+      "key_trait": "The Healer"
+    },
+    {
+      "nakshatra": "Purva Bhadrapada",
+      "planet": "Jupiter",
+      "status": "EXALTED",
+      "score": 92.6,
+      "key_trait": "The Transformer"
+    },
+    {
+      "nakshatra": "Uttara Bhadrapada",
+      "planet": "Saturn",
+      "status": "MALEFIC",
+      "score": 28.1,
+      "key_trait": "The Anchor"
+    },
+    {
+      "nakshatra": "Revati",
+      "planet": "Mercury",
+      "status": "NORMAL",
+      "score": 80.0,
+      "key_trait": "The Completer"
+    }
+  ],
+  "detailed_nakshatras": [
+    {
+      "nakshatra": "Ashwini",
+      "planet": "Ketu",
+      "note": "C",
+      "hits": 132,
+      "status": "EXALTED",
+      "score": 92.6,
+      "bar": "██████████",
+      "base_score": 1.0,
+      "archetype": "The Pioneer",
+      "description": "Ashwini is the first nakshatra, ruled by the Ashwini Kumaras, the divine physicians. It represents swiftness, healing, and new beginnings. Those born under Ashwini are natural pioneers, always ready to explore new territories and initiate fresh starts.",
+      "positive_traits": [
+        "Swift",
+        "Healing",
+        "Pioneering",
+        "Energetic",
+        "Independent"
+      ],
+      "negative_traits": [],
+      "chakra": "Third Eye",
+      "element": "Earth",
+      "deity": "Ashwini Kumaras",
+      "symbol": "Horse head",
+      "bija_mantra": "Om Ashwini",
+      "name_mantra": "Om Ashwiniya Namah",
+      "emotional_positive": [
+        "Grounded",
+        "Stable",
+        "Rooted",
+        "Secure"
+      ],
+      "emotional_negative": [
+        "Insecure",
+        "Unstable",
+        "Fearful"
+      ],
+      "interpretation": "Your Ashwini energy is EXALTED. You naturally excel at Swift. This gives you a superpower in your life journey."
+    },
+    {
+      "nakshatra": "Bharani",
+      "planet": "Venus",
+      "note": "C#",
+      "hits": 40,
+      "status": "MALEFIC",
+      "score": 28.1,
+      "bar": "███░░░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Sustainer",
+      "description": "Bharani is ruled by Yama, the god of death and transformation. It symbolizes the cycle of life, death, and rebirth. This nakshatra grants the strength to endure, transform, and carry heavy responsibilities with grace.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Possessive",
+        "Secretive",
+        "Intense",
+        "Dramatic",
+        "Controlling"
+      ],
+      "chakra": "Sacral",
+      "element": "Earth",
+      "deity": "Yama",
+      "symbol": "Yoni",
+      "bija_mantra": "Om Bharani",
+      "name_mantra": "Om Bharanya Namah",
+      "emotional_positive": [
+        "Intense",
+        "Passionate",
+        "Transforming"
+      ],
+      "emotional_negative": [
+        "Destructive",
+        "Volatile",
+        "Angry"
+      ],
+      "interpretation": "Your Bharani energy is MALEFIC. You may struggle with Possessive. This is a key area for growth and activation.",
+      "impact": "You may feel Possessive in areas related to Bharani."
+    },
+    {
+      "nakshatra": "Krittika",
+      "planet": "Sun",
+      "note": "D",
+      "hits": 114,
+      "status": "NORMAL",
+      "score": 80.0,
+      "bar": "█████████░",
+      "base_score": 1.0,
+      "archetype": "The Burning Ambition",
+      "description": "Krittika is ruled by Agni, the fire god. It represents sharpness, purification, and the cutting edge of ambition. This nakshatra burns away what is no longer needed, leaving only what is essential and true.",
+      "positive_traits": [
+        "Sharp",
+        "Ambitious",
+        "Courageous",
+        "Determined",
+        "Cutting-edge"
+      ],
+      "negative_traits": [],
+      "chakra": "Solar Plexus",
+      "element": "Fire",
+      "deity": "Agni",
+      "symbol": "Razor",
+      "bija_mantra": "Om Krittika",
+      "name_mantra": "Om Krittikaya Namah",
+      "emotional_positive": [
+        "Balanced",
+        "Harmonious",
+        "Centered"
+      ],
+      "emotional_negative": [
+        "Unbalanced",
+        "Disharmonious",
+        "Indecisive"
+      ],
+      "interpretation": "Your Krittika energy is NORMAL. You have balanced access to the The Burning Ambition qualities within you."
+    },
+    {
+      "nakshatra": "Rohini",
+      "planet": "Moon",
+      "note": "D#",
+      "hits": 23,
+      "status": "MALEFIC",
+      "score": 16.1,
+      "bar": "██░░░░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Creative Magnate",
+      "description": "Rohini is ruled by Prajapati (Brahma) and is the star of creation, fertility, and material abundance. It bestows creativity, sensuality, and the ability to manifest dreams into physical reality.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Indulgent",
+        "Materialistic",
+        "Possessive",
+        "Stubborn",
+        "Complacent"
+      ],
+      "chakra": "Heart",
+      "element": "Earth",
+      "deity": "Brahma",
+      "symbol": "Chariot",
+      "bija_mantra": "Om Rohini",
+      "name_mantra": "Om Rohinya Namah",
+      "emotional_positive": [
+        "Creative",
+        "Abundant",
+        "Nurturing"
+      ],
+      "emotional_negative": [
+        "Indulgent",
+        "Possessive",
+        "Greedy"
+      ],
+      "interpretation": "Your Rohini energy is MALEFIC. You may struggle with Indulgent. This is a key area for growth and activation.",
+      "impact": "You may feel Indulgent in areas related to Rohini."
+    },
+    {
+      "nakshatra": "Mrigashirsha",
+      "planet": "Mars",
+      "note": "E",
+      "hits": 37,
+      "status": "MALEFIC",
+      "score": 26.0,
+      "bar": "███░░░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Seeker",
+      "description": "Mrigashirsha is ruled by Soma, the moon god, and represents searching, curiosity, and gentle exploration. Like a deer in the forest, those influenced by this nakshatra are constantly seeking new experiences and knowledge.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Indecisive",
+        "Scattered",
+        "Restless",
+        "Superficial",
+        "Elusive"
+      ],
+      "chakra": "Throat",
+      "element": "Earth",
+      "deity": "Soma",
+      "symbol": "Deer head",
+      "bija_mantra": "Om Mrigashirsha",
+      "name_mantra": "Om Mrigashirshaya Namah",
+      "emotional_positive": [
+        "Curious",
+        "Exploring",
+        "Open"
+      ],
+      "emotional_negative": [
+        "Restless",
+        "Scattered",
+        "Superficial"
+      ],
+      "interpretation": "Your Mrigashirsha energy is MALEFIC. You may struggle with Indecisive. This is a key area for growth and activation.",
+      "impact": "You may feel Indecisive in areas related to Mrigashirsha."
+    },
+    {
+      "nakshatra": "Ardra",
+      "planet": "Rahu",
+      "note": "F",
+      "hits": 82,
+      "status": "NORMAL",
+      "score": 57.5,
+      "bar": "██████░░░░",
+      "base_score": 1.0,
+      "archetype": "The Emotional Transformer",
+      "description": "Ardra is ruled by Rudra, the storm god, and brings emotional intensity, transformation, and tears. This nakshatra cleanses through emotional release, making way for profound renewal.",
+      "positive_traits": [
+        "Intense",
+        "Transformative",
+        "Profound",
+        "Determined",
+        "Honest"
+      ],
+      "negative_traits": [],
+      "chakra": "Third Eye",
+      "element": "Water",
+      "deity": "Rudra",
+      "symbol": "Teardrop",
+      "bija_mantra": "Om Ardra",
+      "name_mantra": "Om Ardraya Namah",
+      "emotional_positive": [
+        "Intense",
+        "Profound",
+        "Transformative"
+      ],
+      "emotional_negative": [
+        "Destructive",
+        "Hurtful",
+        "Volatile"
+      ],
+      "interpretation": "Your Ardra energy is NORMAL. You have balanced access to the The Emotional Transformer qualities within you."
+    },
+    {
+      "nakshatra": "Punarvasu",
+      "planet": "Jupiter",
+      "note": "F#",
+      "hits": 60,
+      "status": "MALEFIC",
+      "score": 42.1,
+      "bar": "█████░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Renewer",
+      "description": "Punarvasu is ruled by Aditi, the mother goddess, and represents renewal, return, and expansiveness. It brings the energy of coming home to oneself and starting again with wisdom.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Over-optimistic",
+        "Unfocused",
+        "Restless",
+        "Indulgent",
+        "Naive"
+      ],
+      "chakra": "Heart",
+      "element": "Air",
+      "deity": "Aditi",
+      "symbol": "Quiver",
+      "bija_mantra": "Om Punarvasu",
+      "name_mantra": "Om Punarvasave Namah",
+      "emotional_positive": [
+        "Renewing",
+        "Optimistic",
+        "Expanding"
+      ],
+      "emotional_negative": [
+        "Unfocused",
+        "Restless",
+        "Naive"
+      ],
+      "interpretation": "Your Punarvasu energy is MALEFIC. You may struggle with Over-optimistic. This is a key area for growth and activation.",
+      "impact": "You may feel Over-optimistic in areas related to Punarvasu."
+    },
+    {
+      "nakshatra": "Pushya",
+      "planet": "Saturn",
+      "note": "G",
+      "hits": 52,
+      "status": "MALEFIC",
+      "score": 36.5,
+      "bar": "████░░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Nurturer",
+      "description": "Pushya is the most auspicious nakshatra, ruled by Brihaspati (Jupiter). It symbolizes nourishment, strength, and spiritual growth. This is the star of blessing, protection, and sacred nourishment.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Overprotective",
+        "Clingy",
+        "Possessive",
+        "Rigid",
+        "Self-righteous"
+      ],
+      "chakra": "Sacral",
+      "element": "Water",
+      "deity": "Brihaspati",
+      "symbol": "Circle",
+      "bija_mantra": "Om Pushya",
+      "name_mantra": "Om Pushyaya Namah",
+      "emotional_positive": [
+        "Nurturing",
+        "Strong",
+        "Supportive"
+      ],
+      "emotional_negative": [
+        "Overprotective",
+        "Possessive",
+        "Rigid"
+      ],
+      "interpretation": "Your Pushya energy is MALEFIC. You may struggle with Overprotective. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Ashlesha",
+      "planet": "Mercury",
+      "note": "G#",
+      "hits": 66,
+      "status": "MALEFIC",
+      "score": 46.3,
+      "bar": "█████░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Strategist",
+      "description": "Ashlesha is ruled by the Nagas (serpents) and represents cunning, intensity, and healing through transformation. It holds the power to shed old skin and emerge renewed.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Manipulative",
+        "Deceptive",
+        "Cunning",
+        "Jealous",
+        "Secretive"
+      ],
+      "chakra": "Solar Plexus",
+      "element": "Water",
+      "deity": "Nagas",
+      "symbol": "Serpent",
+      "bija_mantra": "Om Ashlesha",
+      "name_mantra": "Om Ashleshaya Namah",
+      "emotional_positive": [
+        "Strategic",
+        "Intense",
+        "Wise"
+      ],
+      "emotional_negative": [
+        "Manipulative",
+        "Deceptive",
+        "Cunning"
+      ],
+      "interpretation": "Your Ashlesha energy is MALEFIC. You may struggle with Manipulative. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Magha",
+      "planet": "Ketu",
+      "note": "A",
+      "hits": 132,
+      "status": "EXALTED",
+      "score": 92.6,
+      "bar": "██████████",
+      "base_score": 1.0,
+      "archetype": "The Royal Authority",
+      "description": "Magha is ruled by the Pitris (ancestors) and represents royalty, authority, and ancestral legacy. It carries the weight of lineage and the responsibility of those who came before.",
+      "positive_traits": [
+        "Royal",
+        "Authoritative",
+        "Proud",
+        "Honorable",
+        "Dignified"
+      ],
+      "negative_traits": [],
+      "chakra": "Root",
+      "element": "Water",
+      "deity": "Pitris",
+      "symbol": "Throne",
+      "bija_mantra": "Om Magha",
+      "name_mantra": "Om Maghaya Namah",
+      "emotional_positive": [
+        "Proud",
+        "Dignified",
+        "Authoritative"
+      ],
+      "emotional_negative": [
+        "Arrogant",
+        "Domineering",
+        "Elitist"
+      ],
+      "interpretation": "Your Magha energy is EXALTED. You naturally excel at Royal. This gives you a superpower in your life journey."
+    },
+    {
+      "nakshatra": "Purva Phalguni",
+      "planet": "Venus",
+      "note": "A#",
+      "hits": 72,
+      "status": "MALEFIC",
+      "score": 50.5,
+      "bar": "██████░░░░",
+      "base_score": 0.5,
+      "archetype": "The Romantic",
+      "description": "Purva Phalguni is ruled by Bhaga, the god of enjoyment, and symbolizes romance, pleasure, and creativity. It governs the pleasures of life, creative expression, and joyful celebration.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Indulgent",
+        "Superficial",
+        "Self-centered",
+        "Lazy",
+        "Promiscuous"
+      ],
+      "chakra": "Sacral",
+      "element": "Earth",
+      "deity": "Bhaga",
+      "symbol": "Swing",
+      "bija_mantra": "Om Purva Phalguni",
+      "name_mantra": "Om Purva Phalgunya Namah",
+      "emotional_positive": [
+        "Romantic",
+        "Creative",
+        "Enjoying"
+      ],
+      "emotional_negative": [
+        "Indulgent",
+        "Superficial",
+        "Self-centered"
+      ],
+      "interpretation": "Your Purva Phalguni energy is MALEFIC. You may struggle with Indulgent. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Uttara Phalguni",
+      "planet": "Sun",
+      "note": "B",
+      "hits": 111,
+      "status": "NORMAL",
+      "score": 77.9,
+      "bar": "████████░░",
+      "base_score": 1.0,
+      "archetype": "The Leader",
+      "description": "Uttara Phalguni is ruled by Aryaman, the god of contracts, and represents marriage, partnerships, and lasting bonds. It brings the energy of commitment, loyalty, and shared prosperity.",
+      "positive_traits": [
+        "Leader",
+        "Ambitious",
+        "Generous",
+        "Responsible",
+        "Steady"
+      ],
+      "negative_traits": [],
+      "chakra": "Heart",
+      "element": "Earth",
+      "deity": "Aryaman",
+      "symbol": "Four legs",
+      "bija_mantra": "Om Uttara Phalguni",
+      "name_mantra": "Om Uttara Phalgunya Namah",
+      "emotional_positive": [
+        "Leader",
+        "Ambitious",
+        "Generous"
+      ],
+      "emotional_negative": [
+        "Controlling",
+        "Workaholic",
+        "Rigid"
+      ],
+      "interpretation": "Your Uttara Phalguni energy is NORMAL. You have balanced access to the The Leader qualities within you."
+    },
+    {
+      "nakshatra": "Hasta",
+      "planet": "Moon",
+      "note": "C",
+      "hits": 132,
+      "status": "EXALTED",
+      "score": 92.6,
+      "bar": "██████████",
+      "base_score": 1.0,
+      "archetype": "The Artisan",
+      "description": "Hasta is ruled by Savitar, the sun god, and represents skill, dexterity, and craftsmanship. It blesses the hands with the ability to create, heal, and manifest.",
+      "positive_traits": [
+        "Skilled",
+        "Clever",
+        "Resourceful",
+        "Adaptable",
+        "Artful"
+      ],
+      "negative_traits": [],
+      "chakra": "Throat",
+      "element": "Earth",
+      "deity": "Savitar",
+      "symbol": "Hand",
+      "bija_mantra": "Om Hasta",
+      "name_mantra": "Om Hastaya Namah",
+      "emotional_positive": [
+        "Grounded",
+        "Stable",
+        "Rooted",
+        "Secure"
+      ],
+      "emotional_negative": [
+        "Insecure",
+        "Unstable",
+        "Fearful"
+      ],
+      "interpretation": "Your Hasta energy is EXALTED. You naturally excel at Skilled. This gives you a superpower in your life journey."
+    },
+    {
+      "nakshatra": "Chitra",
+      "planet": "Mars",
+      "note": "C#",
+      "hits": 40,
+      "status": "MALEFIC",
+      "score": 28.1,
+      "bar": "███░░░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Visionary",
+      "description": "Chitra is ruled by Vishvakarma, the divine architect, and represents creativity, design, and materialization. It holds the blueprint of how to bring beauty and structure into the world.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Perfectionist",
+        "Vain",
+        "Showy",
+        "Illusory",
+        "Prideful"
+      ],
+      "chakra": "Solar Plexus",
+      "element": "Fire",
+      "deity": "Vishvakarma",
+      "symbol": "Bright",
+      "bija_mantra": "Om Chitra",
+      "name_mantra": "Om Chitraya Namah",
+      "emotional_positive": [
+        "Intense",
+        "Passionate",
+        "Transforming"
+      ],
+      "emotional_negative": [
+        "Destructive",
+        "Volatile",
+        "Angry"
+      ],
+      "interpretation": "Your Chitra energy is MALEFIC. You may struggle with Perfectionist. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Swati",
+      "planet": "Rahu",
+      "note": "D",
+      "hits": 114,
+      "status": "NORMAL",
+      "score": 80.0,
+      "bar": "█████████░",
+      "base_score": 1.0,
+      "archetype": "The Independent",
+      "description": "Swati is ruled by Vayu, the wind god, and represents independence, movement, and flexibility. Like the wind, it cannot be confined and moves freely through all boundaries.",
+      "positive_traits": [
+        "Independent",
+        "Flexible",
+        "Adaptable",
+        "Balanced",
+        "Diplomatic"
+      ],
+      "negative_traits": [],
+      "chakra": "Throat",
+      "element": "Air",
+      "deity": "Vayu",
+      "symbol": "Coral",
+      "bija_mantra": "Om Swati",
+      "name_mantra": "Om Swataya Namah",
+      "emotional_positive": [
+        "Balanced",
+        "Harmonious",
+        "Centered"
+      ],
+      "emotional_negative": [
+        "Unbalanced",
+        "Disharmonious",
+        "Indecisive"
+      ],
+      "interpretation": "Your Swati energy is NORMAL. You have balanced access to the The Independent qualities within you."
+    },
+    {
+      "nakshatra": "Vishakha",
+      "planet": "Jupiter",
+      "note": "D#",
+      "hits": 23,
+      "status": "MALEFIC",
+      "score": 16.1,
+      "bar": "██░░░░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Purposeful",
+      "description": "Vishakha is ruled by Indra and Agni, and represents purpose, focus, and achievement through effort. It is the star of determined action and goal-oriented striving.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Obsessive",
+        "Fixated",
+        "Competitive",
+        "Aggressive",
+        "Uncompromising"
+      ],
+      "chakra": "Solar Plexus",
+      "element": "Fire",
+      "deity": "Indra & Agni",
+      "symbol": "Archway",
+      "bija_mantra": "Om Vishakha",
+      "name_mantra": "Om Vishakhaya Namah",
+      "emotional_positive": [
+        "Creative",
+        "Abundant",
+        "Nurturing"
+      ],
+      "emotional_negative": [
+        "Indulgent",
+        "Possessive",
+        "Greedy"
+      ],
+      "interpretation": "Your Vishakha energy is MALEFIC. You may struggle with Obsessive. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Anuradha",
+      "planet": "Saturn",
+      "note": "E",
+      "hits": 37,
+      "status": "MALEFIC",
+      "score": 26.0,
+      "bar": "███░░░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Devoted",
+      "description": "Anuradha is ruled by Mitra, the god of friendship, and represents devotion, loyalty, and partnership. It governs the ability to form deep, meaningful connections and work in harmony with others.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Possessive",
+        "Controlling",
+        "Dependent",
+        "Jealous",
+        "Secretive"
+      ],
+      "chakra": "Heart",
+      "element": "Fire",
+      "deity": "Mitra",
+      "symbol": "Lotus",
+      "bija_mantra": "Om Anuradha",
+      "name_mantra": "Om Anuradhaya Namah",
+      "emotional_positive": [
+        "Curious",
+        "Exploring",
+        "Open"
+      ],
+      "emotional_negative": [
+        "Restless",
+        "Scattered",
+        "Superficial"
+      ],
+      "interpretation": "Your Anuradha energy is MALEFIC. You may struggle with Possessive. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Jyeshtha",
+      "planet": "Mercury",
+      "note": "F",
+      "hits": 82,
+      "status": "NORMAL",
+      "score": 57.5,
+      "bar": "██████░░░░",
+      "base_score": 1.0,
+      "archetype": "The Senior",
+      "description": "Jyeshtha is ruled by Indra, and represents seniority, protection, and responsibility. It carries the energy of leadership, guardianship, and the weight of being the eldest.",
+      "positive_traits": [
+        "Protective",
+        "Responsible",
+        "Senior",
+        "Wise",
+        "Authoritative"
+      ],
+      "negative_traits": [],
+      "chakra": "Root",
+      "element": "Water",
+      "deity": "Indra",
+      "symbol": "Earring",
+      "bija_mantra": "Om Jyeshtha",
+      "name_mantra": "Om Jyeshthaya Namah",
+      "emotional_positive": [
+        "Intense",
+        "Profound",
+        "Transformative"
+      ],
+      "emotional_negative": [
+        "Destructive",
+        "Hurtful",
+        "Volatile"
+      ],
+      "interpretation": "Your Jyeshtha energy is NORMAL. You have balanced access to the The Senior qualities within you."
+    },
+    {
+      "nakshatra": "Mula",
+      "planet": "Ketu",
+      "note": "F#",
+      "hits": 60,
+      "status": "MALEFIC",
+      "score": 42.1,
+      "bar": "█████░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Root",
+      "description": "Mula is ruled by Nirriti, the goddess of destruction, and represents roots, foundations, and deep transformation. It goes to the very root of any matter, unearthing what is hidden.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Destructive",
+        "Extreme",
+        "Nihilistic",
+        "Skeptical",
+        "Harsh"
+      ],
+      "chakra": "Root",
+      "element": "Water",
+      "deity": "Nirriti",
+      "symbol": "Roots",
+      "bija_mantra": "Om Mula",
+      "name_mantra": "Om Mulaya Namah",
+      "emotional_positive": [
+        "Renewing",
+        "Optimistic",
+        "Expanding"
+      ],
+      "emotional_negative": [
+        "Unfocused",
+        "Restless",
+        "Naive"
+      ],
+      "interpretation": "Your Mula energy is MALEFIC. You may struggle with Destructive. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Purva Ashadha",
+      "planet": "Venus",
+      "note": "G",
+      "hits": 52,
+      "status": "MALEFIC",
+      "score": 36.5,
+      "bar": "████░░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Victor",
+      "description": "Purva Ashadha is ruled by Apas (water gods) and represents victory, invincibility, and purification. It carries the energy of triumph and the power to overcome any obstacle.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Arrogant",
+        "Conceited",
+        "Aggressive",
+        "Overconfident",
+        "Domineering"
+      ],
+      "chakra": "Sacral",
+      "element": "Water",
+      "deity": "Apas",
+      "symbol": "Elephant tusk",
+      "bija_mantra": "Om Purva Ashadha",
+      "name_mantra": "Om Purva Ashadhaya Namah",
+      "emotional_positive": [
+        "Nurturing",
+        "Strong",
+        "Supportive"
+      ],
+      "emotional_negative": [
+        "Overprotective",
+        "Possessive",
+        "Rigid"
+      ],
+      "interpretation": "Your Purva Ashadha energy is MALEFIC. You may struggle with Arrogant. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Uttara Ashadha",
+      "planet": "Sun",
+      "note": "G#",
+      "hits": 66,
+      "status": "MALEFIC",
+      "score": 46.3,
+      "bar": "█████░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Achiever",
+      "description": "Uttara Ashadha is ruled by the Vishvadevas and represents expansion, achievement, and universal reach. It brings lasting success that benefits the many, not just the few.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Overambitious",
+        "Workaholic",
+        "Rigid",
+        "Proud",
+        "Uncompromising"
+      ],
+      "chakra": "Solar Plexus",
+      "element": "Water",
+      "deity": "Vishvadevas",
+      "symbol": "Plank",
+      "bija_mantra": "Om Uttara Ashadha",
+      "name_mantra": "Om Uttara Ashadhaya Namah",
+      "emotional_positive": [
+        "Strategic",
+        "Intense",
+        "Wise"
+      ],
+      "emotional_negative": [
+        "Manipulative",
+        "Deceptive",
+        "Cunning"
+      ],
+      "interpretation": "Your Uttara Ashadha energy is MALEFIC. You may struggle with Overambitious. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Shravana",
+      "planet": "Moon",
+      "note": "A",
+      "hits": 132,
+      "status": "EXALTED",
+      "score": 92.6,
+      "bar": "██████████",
+      "base_score": 1.0,
+      "archetype": "The Listener",
+      "description": "Shravana is ruled by Vishnu and represents listening, learning, and accumulation of knowledge. It is the star of deep listening, both to others and to the divine within.",
+      "positive_traits": [
+        "Listener",
+        "Learner",
+        "Wise",
+        "Communicative",
+        "Intuitive"
+      ],
+      "negative_traits": [],
+      "chakra": "Throat",
+      "element": "Air",
+      "deity": "Vishnu",
+      "symbol": "Ear",
+      "bija_mantra": "Om Shravana",
+      "name_mantra": "Om Shravanaya Namah",
+      "emotional_positive": [
+        "Proud",
+        "Dignified",
+        "Authoritative"
+      ],
+      "emotional_negative": [
+        "Arrogant",
+        "Domineering",
+        "Elitist"
+      ],
+      "interpretation": "Your Shravana energy is EXALTED. You naturally excel at Listener. This gives you a superpower in your life journey."
+    },
+    {
+      "nakshatra": "Dhanishta",
+      "planet": "Mars",
+      "note": "A#",
+      "hits": 72,
+      "status": "MALEFIC",
+      "score": 50.5,
+      "bar": "██████░░░░",
+      "base_score": 0.5,
+      "archetype": "The Famous",
+      "description": "Dhanishta is ruled by the Vasus (deities of abundance) and represents fame, rhythm, and prosperity. It brings recognition, wealth, and the rhythm of success.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Showy",
+        "Materialistic",
+        "Loud",
+        "Competitive",
+        "Reckless"
+      ],
+      "chakra": "Third Eye",
+      "element": "Air",
+      "deity": "Vasus",
+      "symbol": "Drum",
+      "bija_mantra": "Om Dhanishta",
+      "name_mantra": "Om Dhanishtaya Namah",
+      "emotional_positive": [
+        "Romantic",
+        "Creative",
+        "Enjoying"
+      ],
+      "emotional_negative": [
+        "Indulgent",
+        "Superficial",
+        "Self-centered"
+      ],
+      "interpretation": "Your Dhanishta energy is MALEFIC. You may struggle with Showy. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Shatabhisha",
+      "planet": "Rahu",
+      "note": "B",
+      "hits": 111,
+      "status": "NORMAL",
+      "score": 77.9,
+      "bar": "████████░░",
+      "base_score": 1.0,
+      "archetype": "The Healer",
+      "description": "Shatabhisha is ruled by Varuna, the god of cosmic waters, and represents healing, mystery, and hidden knowledge. It holds the keys to the unseen realms and the power of healing.",
+      "positive_traits": [
+        "Healer",
+        "Mysterious",
+        "Researcher",
+        "Deep",
+        "Intuitive"
+      ],
+      "negative_traits": [],
+      "chakra": "Third Eye",
+      "element": "Air",
+      "deity": "Varuna",
+      "symbol": "Circle",
+      "bija_mantra": "Om Shatabhisha",
+      "name_mantra": "Om Shatabhishaya Namah",
+      "emotional_positive": [
+        "Leader",
+        "Ambitious",
+        "Generous"
+      ],
+      "emotional_negative": [
+        "Controlling",
+        "Workaholic",
+        "Rigid"
+      ],
+      "interpretation": "Your Shatabhisha energy is NORMAL. You have balanced access to the The Healer qualities within you."
+    },
+    {
+      "nakshatra": "Purva Bhadrapada",
+      "planet": "Jupiter",
+      "note": "C",
+      "hits": 132,
+      "status": "EXALTED",
+      "score": 92.6,
+      "bar": "██████████",
+      "base_score": 1.0,
+      "archetype": "The Transformer",
+      "description": "Purva Bhadrapada is ruled by Aja Ekapada and represents transformation, asceticism, and spiritual fire. It burns through illusion, revealing the truth beneath.",
+      "positive_traits": [
+        "Transformative",
+        "Ascetic",
+        "Spiritual",
+        "Intense",
+        "Wise"
+      ],
+      "negative_traits": [],
+      "chakra": "Crown",
+      "element": "Fire",
+      "deity": "Aja Ekapada",
+      "symbol": "Sword",
+      "bija_mantra": "Om Purva Bhadrapada",
+      "name_mantra": "Om Purva Bhadrapadaya Namah",
+      "emotional_positive": [
+        "Grounded",
+        "Stable",
+        "Rooted",
+        "Secure"
+      ],
+      "emotional_negative": [
+        "Insecure",
+        "Unstable",
+        "Fearful"
+      ],
+      "interpretation": "Your Purva Bhadrapada energy is EXALTED. You naturally excel at Transformative. This gives you a superpower in your life journey."
+    },
+    {
+      "nakshatra": "Uttara Bhadrapada",
+      "planet": "Saturn",
+      "note": "C#",
+      "hits": 40,
+      "status": "MALEFIC",
+      "score": 28.1,
+      "bar": "███░░░░░░░",
+      "base_score": 0.5,
+      "archetype": "The Anchor",
+      "description": "Uttara Bhadrapada is ruled by Ahir Budhnya and represents depth, spirituality, and the cosmic serpent. It grounds spiritual wisdom into practical reality.",
+      "positive_traits": [],
+      "negative_traits": [
+        "Lazy",
+        "Slow",
+        "Withdrawn",
+        "Resistant",
+        "Pessimistic"
+      ],
+      "chakra": "Crown",
+      "element": "Fire",
+      "deity": "Ahir Budhnya",
+      "symbol": "Serpent",
+      "bija_mantra": "Om Uttara Bhadrapada",
+      "name_mantra": "Om Uttara Bhadrapadaya Namah",
+      "emotional_positive": [
+        "Intense",
+        "Passionate",
+        "Transforming"
+      ],
+      "emotional_negative": [
+        "Destructive",
+        "Volatile",
+        "Angry"
+      ],
+      "interpretation": "Your Uttara Bhadrapada energy is MALEFIC. You may struggle with Lazy. This is a key area for growth and activation."
+    },
+    {
+      "nakshatra": "Revati",
+      "planet": "Mercury",
+      "note": "D",
+      "hits": 114,
+      "status": "NORMAL",
+      "score": 80.0,
+      "bar": "█████████░",
+      "base_score": 1.0,
+      "archetype": "The Completer",
+      "description": "Revati is ruled by Pushan, the nourisher, and represents completion, nurturing, and compassionate guidance. It brings cycles to a close with grace and guides others home.",
+      "positive_traits": [
+        "Completer",
+        "Nurturing",
+        "Compassionate",
+        "Gentle",
+        "Guiding"
+      ],
+      "negative_traits": [],
+      "chakra": "Crown",
+      "element": "Earth",
+      "deity": "Pushan",
+      "symbol": "Fish",
+      "bija_mantra": "Om Revati",
+      "name_mantra": "Om Revataya Namah",
+      "emotional_positive": [
+        "Balanced",
+        "Harmonious",
+        "Centered"
+      ],
+      "emotional_negative": [
+        "Unbalanced",
+        "Disharmonious",
+        "Indecisive"
+      ],
+      "interpretation": "Your Revati energy is NORMAL. You have balanced access to the The Completer qualities within you."
+    }
+  ],
+  "planetary_summary": {
+    "planet_scores": [
+      {
+        "planet": "Sun",
+        "avg_score": 68.1,
+        "individual_nakshatras": [
+          {
+            "nakshatra": "Krittika",
+            "score": 80.0
+          },
+          {
+            "nakshatra": "Uttara Phalguni",
+            "score": 77.9
+          },
+          {
+            "nakshatra": "Uttara Ashadha",
+            "score": 46.3
+          }
+        ]
+      },
+      {
+        "planet": "Moon",
+        "avg_score": 67.1,
+        "individual_nakshatras": [
+          {
+            "nakshatra": "Rohini",
+            "score": 16.1
+          },
+          {
+            "nakshatra": "Hasta",
+            "score": 92.6
+          },
+          {
+            "nakshatra": "Shravana",
+            "score": 92.6
+          }
+        ]
+      },
+      {
+        "planet": "Mars",
+        "avg_score": 34.9,
+        "individual_nakshatras": [
+          {
+            "nakshatra": "Mrigashirsha",
+            "score": 26.0
+          },
+          {
+            "nakshatra": "Chitra",
+            "score": 28.1
+          },
+          {
+            "nakshatra": "Dhanishta",
+            "score": 50.5
+          }
+        ]
+      },
+      {
+        "planet": "Mercury",
+        "avg_score": 61.3,
+        "individual_nakshatras": [
+          {
+            "nakshatra": "Ashlesha",
+            "score": 46.3
+          },
+          {
+            "nakshatra": "Jyeshtha",
+            "score": 57.5
+          },
+          {
+            "nakshatra": "Revati",
+            "score": 80.0
+          }
+        ]
+      },
+      {
+        "planet": "Jupiter",
+        "avg_score": 50.3,
+        "individual_nakshatras": [
+          {
+            "nakshatra": "Punarvasu",
+            "score": 42.1
+          },
+          {
+            "nakshatra": "Vishakha",
+            "score": 16.1
+          },
+          {
+            "nakshatra": "Purva Bhadrapada",
+            "score": 92.6
+          }
+        ]
+      },
+      {
+        "planet": "Venus",
+        "avg_score": 38.4,
+        "individual_nakshatras": [
+          {
+            "nakshatra": "Bharani",
+            "score": 28.1
+          },
+          {
+            "nakshatra": "Purva Phalguni",
+            "score": 50.5
+          },
+          {
+            "nakshatra": "Purva Ashadha",
+            "score": 36.5
+          }
+        ]
+      },
+      {
+        "planet": "Saturn",
+        "avg_score": 30.2,
+        "individual_nakshatras": [
+          {
+            "nakshatra": "Pushya",
+            "score": 36.5
+          },
+          {
+            "nakshatra": "Anuradha",
+            "score": 26.0
+          },
+          {
+            "nakshatra": "Uttara Bhadrapada",
+            "score": 28.1
+          }
+        ]
+      },
+      {
+        "planet": "Rahu",
+        "avg_score": 71.8,
+        "individual_nakshatras": [
+          {
+            "nakshatra": "Ardra",
+            "score": 57.5
+          },
+          {
+            "nakshatra": "Swati",
+            "score": 80.0
+          },
+          {
+            "nakshatra": "Shatabhisha",
+            "score": 77.9
+          }
+        ]
+      },
+      {
+        "planet": "Ketu",
+        "avg_score": 75.8,
+        "individual_nakshatras": [
+          {
+            "nakshatra": "Ashwini",
+            "score": 92.6
+          },
+          {
+            "nakshatra": "Magha",
+            "score": 92.6
+          },
+          {
+            "nakshatra": "Mula",
+            "score": 42.1
+          }
+        ]
+      }
+    ],
+    "interpretation_guide": [
+      "• 70% and above: The planet's energy is STRONG and supportive. You naturally express these qualities.",
+      "• 40% – 69%: The planet's energy is MODERATE. It provides some support but needs strengthening.",
+      "• Below 40%: The planet's energy is WEAK. It represents an area of life where you face active challenges."
+    ]
+  },
+  "emotional_mapping": {
+    "missing_frequencies": {
+      "C#": {
+        "nakshatras": [
+          "Bharani",
+          "Chitra",
+          "Uttara Bhadrapada"
+        ],
+        "negative_emotions": [
+          "Destructive",
+          "Volatile",
+          "Angry"
+        ],
+        "positive_to_cultivate": [
+          "Intense",
+          "Passionate",
+          "Transforming"
+        ]
+      },
+      "D#": {
+        "nakshatras": [
+          "Rohini",
+          "Vishakha"
+        ],
+        "negative_emotions": [
+          "Indulgent",
+          "Possessive",
+          "Greedy"
+        ],
+        "positive_to_cultivate": [
+          "Creative",
+          "Abundant",
+          "Nurturing"
+        ]
+      },
+      "E": {
+        "nakshatras": [
+          "Mrigashirsha",
+          "Anuradha"
+        ],
+        "negative_emotions": [
+          "Restless",
+          "Scattered",
+          "Superficial"
+        ],
+        "positive_to_cultivate": [
+          "Curious",
+          "Exploring",
+          "Open"
+        ]
+      },
+      "F#": {
+        "nakshatras": [
+          "Punarvasu",
+          "Mula"
+        ],
+        "negative_emotions": [
+          "Unfocused",
+          "Restless",
+          "Naive"
+        ],
+        "positive_to_cultivate": [
+          "Renewing",
+          "Optimistic",
+          "Expanding"
+        ]
+      },
+      "G": {
+        "nakshatras": [
+          "Pushya",
+          "Purva Ashadha"
+        ],
+        "negative_emotions": [
+          "Overprotective",
+          "Possessive",
+          "Rigid"
+        ],
+        "positive_to_cultivate": [
+          "Nurturing",
+          "Strong",
+          "Supportive"
+        ]
+      },
+      "G#": {
+        "nakshatras": [
+          "Ashlesha",
+          "Uttara Ashadha"
+        ],
+        "negative_emotions": [
+          "Manipulative",
+          "Deceptive",
+          "Cunning"
+        ],
+        "positive_to_cultivate": [
+          "Strategic",
+          "Intense",
+          "Wise"
+        ]
+      },
+      "A#": {
+        "nakshatras": [
+          "Purva Phalguni",
+          "Dhanishta"
+        ],
+        "negative_emotions": [
+          "Indulgent",
+          "Superficial",
+          "Self-centered"
+        ],
+        "positive_to_cultivate": [
+          "Romantic",
+          "Creative",
+          "Enjoying"
+        ]
+      }
+    },
+    "emotional_summary": "Your emotional frequency map reveals that the missing frequencies in C#, D#, E, F#, G, G#, A# may bring challenges like Destructive. "
+  },
+  "chakra_balance": [
+    {
+      "chakra": "Root",
+      "score": 64.1,
+      "status": "Moderate",
+      "interpretation": "Root chakra is moderate."
+    },
+    {
+      "chakra": "Sacral",
+      "score": 37.9,
+      "status": "Weak",
+      "interpretation": "Sacral chakra is weak."
+    },
+    {
+      "chakra": "Solar Plexus",
+      "score": 43.4,
+      "status": "Moderate",
+      "interpretation": "Solar Plexus chakra is moderate."
+    },
+    {
+      "chakra": "Heart",
+      "score": 40.5,
+      "status": "Moderate",
+      "interpretation": "Heart chakra is moderate."
+    },
+    {
+      "chakra": "Throat",
+      "score": 72.8,
+      "status": "Strong",
+      "interpretation": "Throat chakra is strong."
+    },
+    {
+      "chakra": "Third Eye",
+      "score": 69.6,
+      "status": "Moderate",
+      "interpretation": "Third Eye chakra is moderate."
+    },
+    {
+      "chakra": "Crown",
+      "score": 66.9,
+      "status": "Moderate",
+      "interpretation": "Crown chakra is moderate."
+    }
+  ],
+  "elements_balance": {
+    "elements": [
+      {
+        "element": "Fire",
+        "score": 45.1
+      },
+      {
+        "element": "Earth",
+        "score": 58.0
+      },
+      {
+        "element": "Air",
+        "score": 68.6
+      },
+      {
+        "element": "Water",
+        "score": 51.9
+      },
+      {
+        "element": "Space",
+        "score": 0
+      }
+    ],
+    "interpretation": "Your elemental balance: Moderate Fire, Moderate Earth, Moderate Air, Moderate Water, Weak Space."
+  },
+  "areas_of_concern": {
+    "list": [
+      {
+        "nakshatra": "Bharani",
+        "planet": "Venus",
+        "note": "C#",
+        "hits": 40,
+        "status": "MALEFIC",
+        "score": 28.1,
+        "bar": "███░░░░░░░",
+        "base_score": 0.5,
+        "archetype": "The Sustainer",
+        "description": "Bharani is ruled by Yama, the god of death and transformation. It symbolizes the cycle of life, death, and rebirth. This nakshatra grants the strength to endure, transform, and carry heavy responsibilities with grace.",
+        "positive_traits": [],
+        "negative_traits": [
+          "Possessive",
+          "Secretive",
+          "Intense",
+          "Dramatic",
+          "Controlling"
+        ],
+        "chakra": "Sacral",
+        "element": "Earth",
+        "deity": "Yama",
+        "symbol": "Yoni",
+        "bija_mantra": "Om Bharani",
+        "name_mantra": "Om Bharanya Namah",
+        "emotional_positive": [
+          "Intense",
+          "Passionate",
+          "Transforming"
+        ],
+        "emotional_negative": [
+          "Destructive",
+          "Volatile",
+          "Angry"
+        ],
+        "interpretation": "Your Bharani energy is MALEFIC. You may struggle with Possessive. This is a key area for growth and activation.",
+        "impact": "You may feel Possessive in areas related to Bharani."
+      },
+      {
+        "nakshatra": "Rohini",
+        "planet": "Moon",
+        "note": "D#",
+        "hits": 23,
+        "status": "MALEFIC",
+        "score": 16.1,
+        "bar": "██░░░░░░░░",
+        "base_score": 0.5,
+        "archetype": "The Creative Magnate",
+        "description": "Rohini is ruled by Prajapati (Brahma) and is the star of creation, fertility, and material abundance. It bestows creativity, sensuality, and the ability to manifest dreams into physical reality.",
+        "positive_traits": [],
+        "negative_traits": [
+          "Indulgent",
+          "Materialistic",
+          "Possessive",
+          "Stubborn",
+          "Complacent"
+        ],
+        "chakra": "Heart",
+        "element": "Earth",
+        "deity": "Brahma",
+        "symbol": "Chariot",
+        "bija_mantra": "Om Rohini",
+        "name_mantra": "Om Rohinya Namah",
+        "emotional_positive": [
+          "Creative",
+          "Abundant",
+          "Nurturing"
+        ],
+        "emotional_negative": [
+          "Indulgent",
+          "Possessive",
+          "Greedy"
+        ],
+        "interpretation": "Your Rohini energy is MALEFIC. You may struggle with Indulgent. This is a key area for growth and activation.",
+        "impact": "You may feel Indulgent in areas related to Rohini."
+      },
+      {
+        "nakshatra": "Mrigashirsha",
+        "planet": "Mars",
+        "note": "E",
+        "hits": 37,
+        "status": "MALEFIC",
+        "score": 26.0,
+        "bar": "███░░░░░░░",
+        "base_score": 0.5,
+        "archetype": "The Seeker",
+        "description": "Mrigashirsha is ruled by Soma, the moon god, and represents searching, curiosity, and gentle exploration. Like a deer in the forest, those influenced by this nakshatra are constantly seeking new experiences and knowledge.",
+        "positive_traits": [],
+        "negative_traits": [
+          "Indecisive",
+          "Scattered",
+          "Restless",
+          "Superficial",
+          "Elusive"
+        ],
+        "chakra": "Throat",
+        "element": "Earth",
+        "deity": "Soma",
+        "symbol": "Deer head",
+        "bija_mantra": "Om Mrigashirsha",
+        "name_mantra": "Om Mrigashirshaya Namah",
+        "emotional_positive": [
+          "Curious",
+          "Exploring",
+          "Open"
+        ],
+        "emotional_negative": [
+          "Restless",
+          "Scattered",
+          "Superficial"
+        ],
+        "interpretation": "Your Mrigashirsha energy is MALEFIC. You may struggle with Indecisive. This is a key area for growth and activation.",
+        "impact": "You may feel Indecisive in areas related to Mrigashirsha."
+      },
+      {
+        "nakshatra": "Punarvasu",
+        "planet": "Jupiter",
+        "note": "F#",
+        "hits": 60,
+        "status": "MALEFIC",
+        "score": 42.1,
+        "bar": "█████░░░░░",
+        "base_score": 0.5,
+        "archetype": "The Renewer",
+        "description": "Punarvasu is ruled by Aditi, the mother goddess, and represents renewal, return, and expansiveness. It brings the energy of coming home to oneself and starting again with wisdom.",
+        "positive_traits": [],
+        "negative_traits": [
+          "Over-optimistic",
+          "Unfocused",
+          "Restless",
+          "Indulgent",
+          "Naive"
+        ],
+        "chakra": "Heart",
+        "element": "Air",
+        "deity": "Aditi",
+        "symbol": "Quiver",
+        "bija_mantra": "Om Punarvasu",
+        "name_mantra": "Om Punarvasave Namah",
+        "emotional_positive": [
+          "Renewing",
+          "Optimistic",
+          "Expanding"
+        ],
+        "emotional_negative": [
+          "Unfocused",
+          "Restless",
+          "Naive"
+        ],
+        "interpretation": "Your Punarvasu energy is MALEFIC. You may struggle with Over-optimistic. This is a key area for growth and activation.",
+        "impact": "You may feel Over-optimistic in areas related to Punarvasu."
+      }
+    ],
+    "combined_impact": "Together, these Malefic and Inactive Nakshatras create a pattern where you may experience Possessive and need to focus on Bharani."
+  },
+  "soundscape": {
+    "layer1_frequency": [
+      {
+        "nakshatra": "Bharani",
+        "mp3": "/static/sounds/nakshatra/Bharani.mp3",
+        "instruction": "Listen 15 minutes daily"
+      },
+      {
+        "nakshatra": "Rohini",
+        "mp3": "/static/sounds/nakshatra/Rohini.mp3",
+        "instruction": "Listen 15 minutes daily"
+      },
+      {
+        "nakshatra": "Mrigashirsha",
+        "mp3": "/static/sounds/nakshatra/Mrigashirsha.mp3",
+        "instruction": "Listen 15 minutes daily"
+      }
+    ],
+    "layer2_name_mantra": [
+      {
+        "nakshatra": "Bharani",
+        "mantra": "Om Bharanya Namah",
+        "instruction": "Chant 108 times daily"
+      },
+      {
+        "nakshatra": "Rohini",
+        "mantra": "Om Rohinya Namah",
+        "instruction": "Chant 108 times daily"
+      },
+      {
+        "nakshatra": "Mrigashirsha",
+        "mantra": "Om Mrigashirshaya Namah",
+        "instruction": "Chant 108 times daily"
+      }
+    ],
+    "layer3_note_music": [
+      {
+        "note": "C#",
+        "mp3": "/static/sounds/notes/C#_music.mp3",
+        "instruction": "Listen 30 minutes daily"
+      },
+      {
+        "note": "D#",
+        "mp3": "/static/sounds/notes/D#_music.mp3",
+        "instruction": "Listen 30 minutes daily"
+      },
+      {
+        "note": "E",
+        "mp3": "/static/sounds/notes/E_music.mp3",
+        "instruction": "Listen 30 minutes daily"
+      }
+    ],
+    "layer4_deity_mantra": [
+      {
+        "nakshatra": "Bharani",
+        "mantra": "Om Yamaya Namah",
+        "instruction": "Chant 108 times daily"
+      },
+      {
+        "nakshatra": "Rohini",
+        "mantra": "Om Brahmaya Namah",
+        "instruction": "Chant 108 times daily"
+      },
+      {
+        "nakshatra": "Mrigashirsha",
+        "mantra": "Om Somaya Namah",
+        "instruction": "Chant 108 times daily"
+      }
+    ],
+    "layer5_bija_mantra": [
+      {
+        "nakshatra": "Bharani",
+        "mantra": "Om Bharani",
+        "instruction": "Chant 108 times daily"
+      },
+      {
+        "nakshatra": "Rohini",
+        "mantra": "Om Rohini",
+        "instruction": "Chant 108 times daily"
+      },
+      {
+        "nakshatra": "Mrigashirsha",
+        "mantra": "Om Mrigashirsha",
+        "instruction": "Chant 108 times daily"
+      }
+    ],
+    "additional": {
+      "dietary": "Eat foods corresponding to the elements of weak nakshatras",
+      "crystals": "Use crystals associated with the ruling planets",
+      "aroma": "Diffuse essential oils matching the chakras",
+      "rudraksha": "Consider wearing appropriate Rudraksha beads"
+    }
+  },
+  "activation_plan": {
+    "month1": {
+      "goal": "Foundation – Raising Low Frequencies to Normal",
+      "focus": [
+        "Bharani",
+        "Rohini"
+      ],
+      "daily_protocol": {
+        "morning": "Frequency Sounds for Bharani, Rohini – 20 minutes",
+        "midday": "Name Mantras chanting – 108 repetitions each",
+        "evening": "Reflection journal: 'What shifts am I noticing today?'",
+        "dietary": "Incorporate grounding foods, avoid processed sugars"
+      }
+    },
+    "month2": {
+      "goal": "Deepening – Stabilizing Normal frequencies",
+      "focus": [
+        "Mrigashirsha"
+      ],
+      "daily_protocol": {
+        "morning": "Continue Month 1 frequencies, add Note Music – 10 minutes",
+        "midday": "Deity Mantras chanting – 108 repetitions each",
+        "crystal": "Wear crystals associated with ruling planets"
+      }
+    },
+    "month3": {
+      "goal": "Integration – Elevating to High Frequencies",
+      "focus": "All priority Nakshatras",
+      "daily_protocol": {
+        "morning": "All previous layers + Bija Mantras – 108x each",
+        "rudraksha": "Wear appropriate Rudraksha beads",
+        "aroma": "Diffuse essential oils matching the chakras",
+        "integration": "Practice all remedies combined"
+      }
+    }
+  },
+  "transformation_roadmap": {
+    "roadmap": [
+      {
+        "timeline": "Week 1-2",
+        "expectation": "AWARENESS – You begin to notice your patterns without judgment."
+      },
+      {
+        "timeline": "Week 3-4",
+        "expectation": "CLARITY – The reasons behind your life challenges become clear."
+      },
+      {
+        "timeline": "Week 5-6",
+        "expectation": "FIRST SHIFTS – Small synchronicities appear."
+      },
+      {
+        "timeline": "Week 7-8",
+        "expectation": "MOMENTUM – Life starts to flow more easily."
+      },
+      {
+        "timeline": "Week 9-10",
+        "expectation": "BREAKTHROUGH – A major shift or opportunity emerges."
+      },
+      {
+        "timeline": "Week 11-12",
+        "expectation": "ALIGNMENT – New frequencies become your norm."
+      },
+      {
+        "timeline": "Month 4-6",
+        "expectation": "MASTERY – You embody your cosmic blueprint."
+      }
+    ],
+    "success_indicators": [
+      "I notice my emotional patterns more clearly",
+      "I feel more grounded and centered",
+      "Synchronicities and 'coincidences' are increasing",
+      "Old challenges feel less overwhelming",
+      "I am attracting better opportunities",
+      "People respond to me differently",
+      "I feel more aligned with my purpose"
+    ]
+  },
+  "conclusion": {
+    "key_strengths": [
+      {
+        "nakshatra": "Ashwini",
+        "explanation": "Swift"
+      },
+      {
+        "nakshatra": "Magha",
+        "explanation": "Royal"
+      },
+      {
+        "nakshatra": "Hasta",
+        "explanation": "Skilled"
+      }
+    ],
+    "growth_edge": "Bharani",
+    "growth_explanation": "Possessive",
+    "immediate_actions": [
+      "BEGIN MONTH 1 PROTOCOL TOMORROW MORNING – start with frequency sounds",
+      "PREPARE YOUR SPACE – create a quiet corner for daily practice",
+      "JOURNAL DAILY – track synchronicities, emotional shifts, and changes",
+      "SCHEDULE FOLLOW-UP – book a progress review in 30 days"
+    ],
+    "quote": "\"The cosmos speaks through your voice. Nakshatra Mitra translates. Your destiny isn't something you find – it's something you sound out.\""
+  },
+  "appendix": {
+    "complete_mapping": [
+      {
+        "nakshatra": "Ashwini",
+        "planet": "Ketu",
+        "element": "Earth",
+        "chakra": "Third Eye",
+        "deity": "Ashwini Kumaras",
+        "symbol": "Horse head"
+      },
+      {
+        "nakshatra": "Bharani",
+        "planet": "Venus",
+        "element": "Earth",
+        "chakra": "Sacral",
+        "deity": "Yama",
+        "symbol": "Yoni"
+      },
+      {
+        "nakshatra": "Krittika",
+        "planet": "Sun",
+        "element": "Fire",
+        "chakra": "Solar Plexus",
+        "deity": "Agni",
+        "symbol": "Razor"
+      },
+      {
+        "nakshatra": "Rohini",
+        "planet": "Moon",
+        "element": "Earth",
+        "chakra": "Heart",
+        "deity": "Brahma",
+        "symbol": "Chariot"
+      },
+      {
+        "nakshatra": "Mrigashirsha",
+        "planet": "Mars",
+        "element": "Earth",
+        "chakra": "Throat",
+        "deity": "Soma",
+        "symbol": "Deer head"
+      },
+      {
+        "nakshatra": "Ardra",
+        "planet": "Rahu",
+        "element": "Water",
+        "chakra": "Third Eye",
+        "deity": "Rudra",
+        "symbol": "Teardrop"
+      },
+      {
+        "nakshatra": "Punarvasu",
+        "planet": "Jupiter",
+        "element": "Air",
+        "chakra": "Heart",
+        "deity": "Aditi",
+        "symbol": "Quiver"
+      },
+      {
+        "nakshatra": "Pushya",
+        "planet": "Saturn",
+        "element": "Water",
+        "chakra": "Sacral",
+        "deity": "Brihaspati",
+        "symbol": "Circle"
+      },
+      {
+        "nakshatra": "Ashlesha",
+        "planet": "Mercury",
+        "element": "Water",
+        "chakra": "Solar Plexus",
+        "deity": "Nagas",
+        "symbol": "Serpent"
+      },
+      {
+        "nakshatra": "Magha",
+        "planet": "Ketu",
+        "element": "Water",
+        "chakra": "Root",
+        "deity": "Pitris",
+        "symbol": "Throne"
+      },
+      {
+        "nakshatra": "Purva Phalguni",
+        "planet": "Venus",
+        "element": "Earth",
+        "chakra": "Sacral",
+        "deity": "Bhaga",
+        "symbol": "Swing"
+      },
+      {
+        "nakshatra": "Uttara Phalguni",
+        "planet": "Sun",
+        "element": "Earth",
+        "chakra": "Heart",
+        "deity": "Aryaman",
+        "symbol": "Four legs"
+      },
+      {
+        "nakshatra": "Hasta",
+        "planet": "Moon",
+        "element": "Earth",
+        "chakra": "Throat",
+        "deity": "Savitar",
+        "symbol": "Hand"
+      },
+      {
+        "nakshatra": "Chitra",
+        "planet": "Mars",
+        "element": "Fire",
+        "chakra": "Solar Plexus",
+        "deity": "Vishvakarma",
+        "symbol": "Bright"
+      },
+      {
+        "nakshatra": "Swati",
+        "planet": "Rahu",
+        "element": "Air",
+        "chakra": "Throat",
+        "deity": "Vayu",
+        "symbol": "Coral"
+      },
+      {
+        "nakshatra": "Vishakha",
+        "planet": "Jupiter",
+        "element": "Fire",
+        "chakra": "Solar Plexus",
+        "deity": "Indra & Agni",
+        "symbol": "Archway"
+      },
+      {
+        "nakshatra": "Anuradha",
+        "planet": "Saturn",
+        "element": "Fire",
+        "chakra": "Heart",
+        "deity": "Mitra",
+        "symbol": "Lotus"
+      },
+      {
+        "nakshatra": "Jyeshtha",
+        "planet": "Mercury",
+        "element": "Water",
+        "chakra": "Root",
+        "deity": "Indra",
+        "symbol": "Earring"
+      },
+      {
+        "nakshatra": "Mula",
+        "planet": "Ketu",
+        "element": "Water",
+        "chakra": "Root",
+        "deity": "Nirriti",
+        "symbol": "Roots"
+      },
+      {
+        "nakshatra": "Purva Ashadha",
+        "planet": "Venus",
+        "element": "Water",
+        "chakra": "Sacral",
+        "deity": "Apas",
+        "symbol": "Elephant tusk"
+      },
+      {
+        "nakshatra": "Uttara Ashadha",
+        "planet": "Sun",
+        "element": "Water",
+        "chakra": "Solar Plexus",
+        "deity": "Vishvadevas",
+        "symbol": "Plank"
+      },
+      {
+        "nakshatra": "Shravana",
+        "planet": "Moon",
+        "element": "Air",
+        "chakra": "Throat",
+        "deity": "Vishnu",
+        "symbol": "Ear"
+      },
+      {
+        "nakshatra": "Dhanishta",
+        "planet": "Mars",
+        "element": "Air",
+        "chakra": "Third Eye",
+        "deity": "Vasus",
+        "symbol": "Drum"
+      },
+      {
+        "nakshatra": "Shatabhisha",
+        "planet": "Rahu",
+        "element": "Air",
+        "chakra": "Third Eye",
+        "deity": "Varuna",
+        "symbol": "Circle"
+      },
+      {
+        "nakshatra": "Purva Bhadrapada",
+        "planet": "Jupiter",
+        "element": "Fire",
+        "chakra": "Crown",
+        "deity": "Aja Ekapada",
+        "symbol": "Sword"
+      },
+      {
+        "nakshatra": "Uttara Bhadrapada",
+        "planet": "Saturn",
+        "element": "Fire",
+        "chakra": "Crown",
+        "deity": "Ahir Budhnya",
+        "symbol": "Serpent"
+      },
+      {
+        "nakshatra": "Revati",
+        "planet": "Mercury",
+        "element": "Earth",
+        "chakra": "Crown",
+        "deity": "Pushan",
+        "symbol": "Fish"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "NAKSHATRA",
+        "definition": "Lunar mansion; one of 27 divisions of the sky used in Vedic astrology"
+      },
+      {
+        "term": "EXALTED",
+        "definition": "Peak frequency (≥ 1.5× average) – your superpowers are active"
+      },
+      {
+        "term": "NORMAL",
+        "definition": "Balanced frequency (average to 1.5× average) – steady support"
+      },
+      {
+        "term": "MALEFIC",
+        "definition": "Weak frequency (>0 but < average) – active obstacle"
+      },
+      {
+        "term": "INACTIVE",
+        "definition": "Missing frequency (0 hits) – dormant gift waiting to awaken"
+      },
+      {
+        "term": "FREQUENCY SOUND",
+        "definition": "Pure tone matching a Nakshatra's frequency for healing"
+      },
+      {
+        "term": "MANTRA",
+        "definition": "Sacred sound vibration for healing and alignment"
+      },
+      {
+        "term": "BIJA MANTRA",
+        "definition": "Seed mantra – the core sound of a Nakshatra"
+      },
+      {
+        "term": "DEITY MANTRA",
+        "definition": "Mantra to invoke the presiding deity of the Nakshatra"
+      },
+      {
+        "term": "CHAKRA",
+        "definition": "Energy center in the subtle body associated with specific Nakshatras"
+      }
+    ],
+    "calculation_method": "1. Your voice is analyzed for frequency hits per Nakshatra range.\n2. Average hits = Total hits across all 27 Nakshatras ÷ 27\n3. Status is determined by comparing each Nakshatra's hits to average:\n   • 0 hits → Inactive (Score 0.0)\n   • >0 but < average → Malefic (Score 0.5)\n   • average to < 1.5×average → Normal (Score 1.0)\n   • ≥ 1.5×average → Exalted (Score 1.0)\n4. Overall Score = (Sum of all scores ÷ 27) × 100%"
+  }
+}
