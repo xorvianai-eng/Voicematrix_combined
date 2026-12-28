@@ -40,7 +40,7 @@ function DetailedProfiles({ rows }) {
   return <div className="planet-detail-list">{rows.map((item, index) => {
     const name = item.nakshatra || item.planet;
     const description = item.interpretation || item.description;
-    const omitted = ['nakshatra', 'planet', 'score', 'status', 'archetype', 'category', 'interpretation', 'description'];
+    const omitted = ['nakshatra', 'planet', 'score', 'status', 'archetype', 'category', 'interpretation', 'description', 'note'];
     return <article className="planet-detail" key={name || index}><header className="planet-detail-header"><div className="planet-number">{String(index + 1).padStart(2, '0')}</div><div><h3>{name}</h3><p>{[item.archetype, item.category, item.planet && item.nakshatra ? item.planet : null].filter(Boolean).join(' · ')}</p></div><div className="planet-detail-score"><strong>{Number(item.score || 0).toFixed(1)}%</strong><StatusPill status={item.status} /></div></header>
       <div className="mini-score-track"><i style={{ width: `${item.score || 0}%`, background: vizColor(item.status), boxShadow: `0 0 14px ${vizColor(item.status)}55` }} /><span>{Number(item.score || 0).toFixed(1)}%</span></div>
       {description && <div className="interpretation-block"><h4>Generated interpretation</h4><p>{description}</p></div>}
@@ -76,9 +76,18 @@ function SectionContent({ sectionKey, value }) {
 }
 
 export function ReportSections({ type, report }) {
-  return <div className="full-report career-full-report">{reportSections(type).map((section) => <section id={section.id} className="report-section" key={section.key}>
-    <div className="report-section-title"><div className="section-index">{section.index}</div><div><h2>{section.title}</h2><p>{section.subtitle}</p></div></div>
-    <ReportSectionVisual type={type} report={report} sectionKey={section.key} />
-    <SectionContent sectionKey={section.key} value={report[section.key]} />
-  </section>)}</div>;
+  return <div className="full-report career-full-report">{reportSections(type).map((section) => {
+    let value = report[section.key];
+    // Hide calculation_method for nakshatra appendix (scoring internals - not for clients)
+    if (type === 'nakshatra' && section.key === 'appendix' && value && typeof value === 'object' && !Array.isArray(value)) {
+      const filtered = { ...value };
+      delete filtered.calculation_method;
+      value = filtered;
+    }
+    return <section id={section.id} className="report-section" key={section.key}>
+      <div className="report-section-title"><div className="section-index">{section.index}</div><div><h2>{section.title}</h2><p>{section.subtitle}</p></div></div>
+      <ReportSectionVisual type={type} report={report} sectionKey={section.key} />
+      <SectionContent sectionKey={section.key} value={value} />
+    </section>;
+  })}</div>;
 }
