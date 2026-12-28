@@ -24,7 +24,32 @@ const CROSS_SELL = {
 
 export default function AstroReportNakshatra({ scanId, type, report, grid }) {
   const [pdfLoading, setPdfLoading] = useState(false);
-  const analysis = report.section3_analysis || report.section4_analysis || {};
+  let analysis;
+  if (type === "nakshatra") {
+    const exec = report.executive_summary || {};
+    const nkBreakdown = exec.breakdown || {};
+    const profile = report.profile_at_a_glance || [];
+    const elem = report.elements_balance?.elements || [];
+    const elemBreakdown = elem.length
+      ? Object.fromEntries(elem.map((e) => [e.element.toLowerCase(), { score: e.score, nakshatras: [] }]))
+      : null;
+    analysis = {
+      overall_score: exec.overall_score,
+      status_breakdown: {
+        EXALTED: nkBreakdown.exalted || 0,
+        NORMAL: nkBreakdown.normal || 0,
+        MALEFIC: nkBreakdown.malefic || 0,
+        INACTIVE: nkBreakdown.inactive || 0,
+      },
+      status_map: profile.map((p) => ({
+        ...p,
+        archetype: p.archetype || p.key_trait || "",
+      })),
+      category_breakdown: elemBreakdown,
+    };
+  } else {
+    analysis = report.section3_analysis || report.section4_analysis || {};
+  }
   const concern = report.section4_areas_of_concern || report.section5_areas_of_concern || {};
   const detailed = report.section6_detailed_analysis || report.section7_detailed_analysis || [];
   const reco = report.section9_career_recommendations;

@@ -96,6 +96,26 @@ export function reportPoints(type, report) {
   if (type === 'planetary') rows = report.profile_at_a_glance || [];
   if (type === 'money') rows = report.section3_analysis?.status_map || [];
   if (type === 'relationship') rows = report.section4_analysis?.status_map || [];
+  if (type === 'nakshatra') rows = report.profile_at_a_glance || [];
+
+  if (type === 'nakshatra') {
+    const details = report.detailed_nakshatras || [];
+    return rows.map((item) => {
+      const name = item.nakshatra || item.planet || item.name;
+      const detail = details.find((entry) => entry.nakshatra === name) || {};
+      return {
+        ...detail, ...item,
+        name,
+        nakshatra: name,
+        planet: item.planet,
+        rulingPlanet: item.planet,
+        archetype: detail.archetype || item.key_trait || item.archetype || '',
+        score: Number(item.score || 0),
+        status: item.status || 'INACTIVE',
+      };
+    });
+  }
+
   const details = type === 'planetary' ? report.detailed_planets || [] : [];
   return rows.map((item) => {
     const name = item.nakshatra || item.planet || item.name;
@@ -113,6 +133,19 @@ export function reportAnalysis(type, report) {
       status_breakdown: Object.fromEntries(Object.entries(counts).map(([key, value]) => [key.toUpperCase(), value])),
     };
   }
+  if (type === 'nakshatra') {
+    const summary = report.executive_summary || {};
+    const counts = summary.breakdown || {};
+    return {
+      overall_score: Number(summary.overall_score || 0),
+      status_breakdown: {
+        EXALTED: counts.exalted || 0,
+        NORMAL: counts.normal || 0,
+        MALEFIC: counts.malefic || 0,
+        INACTIVE: counts.inactive || 0,
+      },
+    };
+  }
   const analysis = type === 'money' ? report.section3_analysis : report.section4_analysis;
   return { overall_score: Number(analysis?.overall_score || 0), status_breakdown: analysis?.status_breakdown || {} };
 }
@@ -123,6 +156,18 @@ export function reportCategories(type, report) {
     return Object.entries(report.section4_analysis?.category_breakdown || {}).map(([key, value]) => ({
       key, label: key, score: Number(value.score || 0),
       members: points.filter((point) => point.category?.toLowerCase() === key).map((point) => point.name),
+    }));
+  }
+  if (type === 'nakshatra') {
+    const groups = {};
+    points.forEach((point) => {
+      const key = point.rulingPlanet || point.planet || 'Unknown';
+      groups[key] ||= [];
+      groups[key].push(point);
+    });
+    return Object.entries(groups).map(([key, members]) => ({
+      key, label: key, members: members.map((p) => p.name),
+      score: Number((members.reduce((sum, p) => sum + p.score, 0) / members.length).toFixed(1)),
     }));
   }
   const groupKey = type === 'planetary' ? 'element' : 'planet';
@@ -145,6 +190,18 @@ export function reportConcerns(type, report) {
       ...item, nakshatra: item.planet, priority: index + 1, current_score: item.score, target_score: 70,
       status: report.profile_at_a_glance?.find((point) => point.planet === item.planet)?.status || 'WEAK',
       impact: item.key_risk || item.body_areas || 'Priority balancing area',
+    }));
+  }
+  if (type === 'nakshatra') {
+    const list = report.areas_of_concern?.list || [];
+    return list.map((item, index) => ({
+      ...item,
+      priority: index + 1,
+      nakshatra: item.nakshatra,
+      current_score: Number(item.score ?? item.current_score ?? 0),
+      target_score: item.target_score ?? 70,
+      status: item.status || 'MALEFIC',
+      impact: item.impact || '',
     }));
   }
   const key = type === 'money' ? 'section4_areas_of_concern' : 'section5_areas_of_concern';
