@@ -18,6 +18,16 @@ from remedies import router as remedies_router
 from public_scan import router as public_scan_router
 from razorpay_gateway import router as razorpay_router
 from voice_sessions import router as voice_sessions_router
+from sound_therapy.api import router as sound_therapy_router
+from sound_therapy.migrations import apply_sound_therapy_migrations
+from sound_therapy.recommendation_migrations import apply_programme_recommendation_migrations
+from sound_therapy.recommendation_api import router as sound_therapy_recommendation_router
+from sound_therapy.assembly_migrations import apply_programme_assembly_migrations
+from sound_therapy.assembly_api import router as sound_therapy_assembly_router
+from sound_therapy.delivery_migrations import apply_programme_delivery_migrations
+from sound_therapy.delivery_api import router as sound_therapy_delivery_router
+from sound_therapy.outcome_migrations import apply_programme_outcome_migrations
+from sound_therapy.outcome_api import router as sound_therapy_outcome_router
 
 logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
@@ -77,6 +87,11 @@ api_router.include_router(remedies_router)
 api_router.include_router(public_scan_router)
 api_router.include_router(razorpay_router)
 api_router.include_router(voice_sessions_router)
+api_router.include_router(sound_therapy_router)
+api_router.include_router(sound_therapy_recommendation_router)
+api_router.include_router(sound_therapy_assembly_router)
+api_router.include_router(sound_therapy_delivery_router)
+api_router.include_router(sound_therapy_outcome_router)
 
 # --- ADDED: Register the live 3D scan route ---
 api_router.include_router(analyze_v2_router)
@@ -135,6 +150,12 @@ async def on_startup():
     logger.info("VoiceMatrix AI API started.")
 
 
+
+    await apply_sound_therapy_migrations(db)
+    await apply_programme_recommendation_migrations(db)
+    await apply_programme_assembly_migrations(db)
+    await apply_programme_delivery_migrations(db)
+    await apply_programme_outcome_migrations(db)
 
 @app.on_event("shutdown")
 async def on_shutdown():

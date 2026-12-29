@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import SoundTherapyAdmin from "@/components/admin/SoundTherapyAdmin";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { Plus, Pencil, Trash2, Loader2, Upload, ImageOff, Settings } from "lucide-react";
@@ -57,11 +58,15 @@ export default function Admin() {
           <TabsList className="bg-secondary rounded-full p-1 flex-wrap h-auto">
             {KINDS.map((k) => <TabsTrigger key={k.key} value={k.key} className="rounded-full" data-testid={`admin-tab-${k.key}`}>{k.label}</TabsTrigger>)}
             <TabsTrigger value="free-scans" className="rounded-full" data-testid="admin-tab-free-scans">Free scans</TabsTrigger>
+            <TabsTrigger value="sound-therapy" className="rounded-full" data-testid="admin-tab-sound-therapy">Sound Therapy</TabsTrigger>
           </TabsList>
           <TabsContent value="free-scans" className="pt-8"><AdminScanList /></TabsContent>
           {KINDS.map((k) => (
             <TabsContent key={k.key} value={k.key} className="pt-8"><KindManager kind={k} /></TabsContent>
           ))}
+                  <TabsContent value="sound-therapy" className="pt-8">
+            <SoundTherapyAdmin />
+          </TabsContent>
         </Tabs>
       </div>
     </div>
