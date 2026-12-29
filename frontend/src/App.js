@@ -8,6 +8,7 @@ import Team from "@/pages/Team";
 import Products from "@/pages/Products";
 import ProductsHealth from "@/pages/ProductsHealth";
 import ProductsAstro from "@/pages/ProductsAstro";
+import ActivationProductPage from "@/pages/ActivationProductPage";
 import ProductsDownloads from "@/pages/ProductsDownloads";
 import AstroRemedies from "@/pages/AstroRemedies";
 import Workshops from "@/pages/Workshops";
@@ -53,6 +54,7 @@ function App() {
             <Route path="/products" element={<Products />} />
             <Route path="/products/health" element={<ProductsHealth />} />
             <Route path="/products/astro" element={<ProductsAstro />} />
+            <Route path="/products/astro/nakshatra" element={<ActivationProductPage trackKey="nakshatra" />} />
             <Route path="/products/downloads" element={<ProductsDownloads />} />
             <Route path="/products/:slug" element={<ProductDetail />} />
             <Route path="/remedies" element={<AstroRemedies />} />

@@ -264,3 +264,18 @@ export const activationTracks = [
     ]
   }
 ];
+
+// A report can expose only its own activation family. Keep this explicit so a
+// catalogue-order change can never put another report's protocols on the page.
+export const REPORT_ACTIVATION_KEYS = {
+  planetary: "planetary",
+  money: "wealth",
+  career: "career",
+  relationship: "relationship",
+  nakshatra: "nakshatra"
+};
+
+export function activationForReport(reportType) {
+  const activationKey = REPORT_ACTIVATION_KEYS[reportType];
+  return activationTracks.find((track) => track.key === activationKey) || null;
+}

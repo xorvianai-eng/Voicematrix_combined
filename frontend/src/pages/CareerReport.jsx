@@ -9,6 +9,7 @@ import { PlanetSpectrum3D } from '@/components/career/PlanetSpectrum3D';
 import { ReportSwitcher } from '@/components/career/ReportSwitcher';
 import { careerCategoryPoints, careerPoints, downloadCareerJson } from '@/lib/career';
 import '@/career.css';
+import ReportActivation from '@/components/ReportActivation';
 const demoFrames = careerFrameData;
 const sections = [
     ['career-overview', 'Overview'], ['career-introduction', '01 · Introduction'],
@@ -191,6 +192,7 @@ export default function CareerReport() {
           </div>
 
           <CareerSections report={report}/>
+          <ReportActivation reportType="career" />
         </main>
       </div>
       <footer className="site-footer"><span>VoiceMatrix Report Studio · Career series</span><span>Interactive 3D · real-time demo · complete PDF layout</span></footer>

@@ -7,6 +7,7 @@ import { NakshatraSections } from '@/components/nakshatra/NakshatraSections';
 import { ElementBars, ChakraBars, PlanetarySummaryBars, StatusPie, VisualPanel } from '@/components/nakshatra/NakshatraCharts';
 import { nakshatraPoints, nakshatraChakraPoints, nakshatraBreakdown, downloadNakshatraJson } from '@/lib/nakshatra';
 import '@/career.css';
+import ReportActivation from '@/components/ReportActivation';
 
 const sections = [
   ['nakshatra-overview', 'Overview'],
@@ -150,6 +151,7 @@ export default function NakshatraReport() {
           </div>
 
           <NakshatraSections report={report} />
+          <ReportActivation reportType="nakshatra" />
         </main>
       </div>
       <footer className="site-footer"><span>VoiceMatrix Report Studio · Full nakshatra series</span><span>Interactive 3D · complete PDF layout</span></footer>

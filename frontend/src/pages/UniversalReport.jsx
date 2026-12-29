@@ -14,6 +14,7 @@ import { ReportSections } from '@/components/report/ReportSections';
 import { downloadReportJson, reportAnalysis, reportCover, reportPoints, reportSections, REPORT_CONFIGS } from '@/lib/report';
 import '@/career.css';
 import '@/report.css';
+import ReportActivation from '@/components/ReportActivation';
 
 const DATA = {
   planetary: { sample: planetarySample, frames: planetaryFrames },
@@ -84,6 +85,7 @@ export default function UniversalReport({ type }) {
         </section>
         <div className="complete-report-heading"><div><span>Complete output</span><h2>Full {config.label.toLowerCase()} report</h2><p>Every generated section, nested list, mapping, protocol, and appendix entry.</p></div><div className="completion-seal"><strong>{sections.length} / {sections.length}</strong><span>section coverage</span></div></div>
         <ReportSections type={type} report={report} />
+        <ReportActivation reportType={type} />
       </main></div>
     <footer className="site-footer"><span>VoiceMatrix Report Studio · {config.label} series</span><span>Shared premium template · interactive 3D · real-time demo</span></footer>
   </div>;

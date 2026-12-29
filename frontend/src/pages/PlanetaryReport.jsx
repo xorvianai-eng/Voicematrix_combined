@@ -9,6 +9,7 @@ import { PlanetSpectrum3D } from '@/components/career/PlanetSpectrum3D';
 import { ReportSwitcher } from '@/components/career/ReportSwitcher';
 import { planetaryPoints, planetaryElementPoints, planetaryBreakdown, downloadPlanetaryJson } from '@/lib/planetary';
 import '@/career.css';
+import ReportActivation from '@/components/ReportActivation';
 
 const demoFrames = planetaryFrameData;
 
@@ -203,6 +204,7 @@ export default function PlanetaryReport() {
           </div>
 
           <PlanetarySections report={report} />
+          <ReportActivation reportType="planetary" />
         </main>
       </div>
       <footer className="site-footer"><span>VoiceMatrix Report Studio · Astro planetary series</span><span>Interactive 3D · real-time demo · complete PDF layout</span></footer>

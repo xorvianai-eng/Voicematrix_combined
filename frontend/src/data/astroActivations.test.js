@@ -1,4 +1,4 @@
-import { activationTracks } from "./astroActivations";
+import { activationForReport, activationTracks, REPORT_ACTIVATION_KEYS } from "./astroActivations";
 
 const expectedFocus = {
   nakshatra: [
@@ -66,5 +66,24 @@ describe("shared astro activation catalogue", () => {
       "relationship-shakti": "https://rzp.io/rzp/relationshipshakti",
       "relationship-siddhi": "https://rzp.io/rzp/relationshipsiddhi"
     });
+  });
+
+  test("each report resolves to exactly one matching activation family", () => {
+    expect(REPORT_ACTIVATION_KEYS).toEqual({
+      planetary: "planetary",
+      money: "wealth",
+      career: "career",
+      relationship: "relationship",
+      nakshatra: "nakshatra"
+    });
+    Object.entries(REPORT_ACTIVATION_KEYS).forEach(([reportType, activationKey]) => {
+      const selected = activationForReport(reportType);
+      expect(selected.key).toBe(activationKey);
+      expect(selected.tiers).toHaveLength(3);
+      activationTracks.filter((track) => track.key !== activationKey).forEach((otherTrack) => {
+        expect(selected.title).not.toBe(otherTrack.title);
+      });
+    });
+    expect(activationForReport("unknown")).toBeNull();
   });
 });

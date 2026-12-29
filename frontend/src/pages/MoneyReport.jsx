@@ -9,6 +9,7 @@ import { PlanetSpectrum3D } from '@/components/career/PlanetSpectrum3D';
 import { ReportSwitcher } from '@/components/career/ReportSwitcher';
 import { moneyPoints, moneyElementPoints, downloadMoneyJson } from '@/lib/money';
 import '@/career.css';
+import ReportActivation from '@/components/ReportActivation';
 
 const demoFrames = moneyFrameData;
 
@@ -201,6 +202,7 @@ export default function MoneyReport() {
           </div>
 
           <MoneySections report={report} />
+          <ReportActivation reportType="money" />
         </main>
       </div>
       <footer className="site-footer"><span>VoiceMatrix Report Studio · Money series</span><span>Interactive 3D · real-time demo · complete PDF layout</span></footer>
