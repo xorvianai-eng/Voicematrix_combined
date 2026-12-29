@@ -99,7 +99,7 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Panel title="Octave-4 note wheel"><NoteWheel data={noteWheel} color="#8B5CF6" /></Panel>
+        {type !== "nakshatra" && (<Panel title="Octave-4 note wheel"><NoteWheel data={noteWheel} color="#8B5CF6" /></Panel>)}
         {catData
           ? <Panel title="Category balance"><CategoryRadar data={catData} /></Panel>
           : <Panel title="Nakshatra strength"><StrengthBars rows={statusMap.map((n) => ({ name: n.nakshatra, score: n.score, status: n.status }))} /></Panel>}

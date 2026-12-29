@@ -78,11 +78,22 @@ function SectionContent({ sectionKey, value }) {
 export function ReportSections({ type, report }) {
   return <div className="full-report career-full-report">{reportSections(type).map((section) => {
     let value = report[section.key];
-    // Hide calculation_method for nakshatra appendix (scoring internals - not for clients)
-    if (type === 'nakshatra' && section.key === 'appendix' && value && typeof value === 'object' && !Array.isArray(value)) {
-      const filtered = { ...value };
-      delete filtered.calculation_method;
-      value = filtered;
+    // Nakshatra client-facing cleanup: deep-strip scoring internals + musical notes
+    if (type === 'nakshatra') {
+      const STRIP_KEYS = ['note', 'hits', 'bar', 'base_score', 'calculation_method', 'avg_hits_calculation', 'layer3_note_music'];
+      const strip = (o) => {
+        if (Array.isArray(o)) return o.map(strip);
+        if (o && typeof o === 'object') {
+          const out = {};
+          for (const [k, v] of Object.entries(o)) {
+            if (STRIP_KEYS.includes(k)) continue;
+            out[k] = strip(v);
+          }
+          return out;
+        }
+        return o;
+      };
+      value = strip(value);
     }
     return <section id={section.id} className="report-section" key={section.key}>
       <div className="report-section-title"><div className="section-index">{section.index}</div><div><h2>{section.title}</h2><p>{section.subtitle}</p></div></div>
