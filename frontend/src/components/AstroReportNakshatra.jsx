@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ReportActivation from "@/components/ReportActivation";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Download, Loader2 } from "lucide-react";
@@ -225,6 +226,9 @@ export default function AstroReportNakshatra({ scanId, type, report, grid }) {
         <div className="career-shell career-app universal-report-app">
           <ReportSections type={type} report={report} />
         </div>
+      )}
+      {(type === "career" || type === "money" || type === "relationship" || type === "nakshatra") && (
+        <div className="career-shell career-app"><ReportActivation reportType={type} /></div>
       )}
     </div>
   );

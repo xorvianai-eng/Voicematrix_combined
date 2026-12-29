@@ -8,6 +8,7 @@ import {
   Panel, ScoreRing, Spectrum, NoteWheel, StatusDonut, StrengthBars, StatusPill, vizColor,
 } from "@/components/viz/ReportViz";
 import RemedyCrossSell from "@/components/RemedyCrossSell";
+import ReportActivation from "@/components/ReportActivation";
 import { PlanetarySections } from "@/components/planetary/PlanetarySections";
 import "@/career.css";
 
@@ -74,6 +75,7 @@ export default function AstroReportPlanetary({ scanId, report, grid }) {
       <div className="career-shell career-app">
         <PlanetarySections report={report} />
       </div>
+      <div className="career-shell career-app"><ReportActivation reportType="planetary" /></div>
     </div>
   );
 }
