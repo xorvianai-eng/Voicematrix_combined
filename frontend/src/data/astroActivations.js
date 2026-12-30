@@ -10,7 +10,7 @@ export const activationTracks = [
         duration: "30 Days",
         price: "₹2,999",
         theme: "The Foundation & Sound Healing",
-        href: "https://rzp.io/rzp/astroelite",
+        href: null,
         aim: "Establish a strong cosmic foundation by identifying and beginning to heal your 3 weakest planets.",
         features: [
           "Focus: 3 Weak/Missing Planets",
@@ -26,7 +26,7 @@ export const activationTracks = [
         duration: "60 Days",
         price: "₹3,999",
         theme: "The Lifestyle & Aroma Reset",
-        href: "https://rzp.io/rzp/Shaktielite",
+        href: null,
         popular: true,
         aim: "Deepen your alignment by integrating advanced sound therapy, aromas, and lifestyle changes.",
         features: [
@@ -43,7 +43,7 @@ export const activationTracks = [
         duration: "90 Days",
         price: "₹4,999",
         theme: "The Complete 360° Cosmic Alignment",
-        href: "https://rzp.io/rzp/siddhielite",
+        href: null,
         aim: "Achieve total cosmic alignment using physical remedies (crystals/rudraksha) and complete Nakshatra activation.",
         features: [
           "Focus: 6+ Weak/Missing Planets (All)",
@@ -67,7 +67,7 @@ export const activationTracks = [
         duration: "30 days",
         price: "₹2,999",
         theme: "The Resonance Foundation",
-        href: "https://rzp.io/rzp/nakshatraprarambh",
+        href: null,
         aim: "Establish a consistent listening rhythm and begin your personalised Nakshatra resonance protocol.",
         features: [
           "Focus: 1-9 Weak/Missing Nakshatras",
@@ -81,7 +81,7 @@ export const activationTracks = [
         duration: "60 days",
         price: "₹3,999",
         theme: "The Resonance Expansion",
-        href: "https://rzp.io/rzp/nakshatrashakti",
+        href: null,
         popular: true,
         aim: "Broaden the practice with additional sound sessions and two voice check-ins for mid-course review.",
         features: [
@@ -96,7 +96,7 @@ export const activationTracks = [
         duration: "90 days",
         price: "₹4,999",
         theme: "The Complete Nakshatra Protocol",
-        href: "https://rzp.io/rzp/nakshatrasiddhi",
+        href: null,
         aim: "Follow the extended protocol with the complete listed audio collection and three scheduled voice check-ins.",
         features: [
           "Focus: 18+ Weak/Missing Nakshatras",
@@ -118,7 +118,7 @@ export const activationTracks = [
         duration: "30 days",
         price: "₹2,999",
         theme: "The Money Resonance Foundation",
-        href: "https://rzp.io/rzp/wealthprarambh",
+        href: null,
         aim: "Begin a structured money Nakshatra and planetary listening practice with a Day 15 voice check-in.",
         features: [
           "Focus: 1-4 Weak/Missing Money Nakshatras",
@@ -133,7 +133,7 @@ export const activationTracks = [
         duration: "60 days",
         price: "₹3,999",
         theme: "The Wealth Rhythm Reset",
-        href: "https://rzp.io/rzp/wealthshakti",
+        href: null,
         popular: true,
         aim: "Expand the combined Nakshatra and planetary protocol with four sound sessions and two voice check-ins.",
         features: [
@@ -149,7 +149,7 @@ export const activationTracks = [
         duration: "90 days",
         price: "₹4,999",
         theme: "The Complete Wealth Flow Protocol",
-        href: "https://rzp.io/rzp/wealthsiddhi",
+        href: null,
         aim: "Carry the full listed money Nakshatra and planetary practice through an extended three-check-in programme.",
         features: [
           "Focus: 10+ Weak/Missing Money Nakshatras",
@@ -172,7 +172,7 @@ export const activationTracks = [
         duration: "30 days",
         price: "₹2,999",
         theme: "The Professional Resonance Foundation",
-        href: "https://rzp.io/rzp/careerprarambh",
+        href: null,
         aim: "Start a focused career Nakshatra listening routine supported by two sound sessions and a voice check-in.",
         features: [
           "Focus: 1-3 Weak/Missing Career Nakshatras",
@@ -186,7 +186,7 @@ export const activationTracks = [
         duration: "60 days",
         price: "₹3,999",
         theme: "The Career Momentum Protocol",
-        href: "https://rzp.io/rzp/careershakti",
+        href: null,
         popular: true,
         aim: "Build continuity with four guided sound sessions and two scheduled opportunities to review your voice.",
         features: [
@@ -201,7 +201,7 @@ export const activationTracks = [
         duration: "90 days",
         price: "₹4,999",
         theme: "The Complete Career Alignment",
-        href: "https://rzp.io/rzp/careersiddhi",
+        href: null,
         aim: "Follow the full listed career Nakshatra protocol across six sound sessions and three voice check-ins.",
         features: [
           "Focus: 8+ Weak/Missing Career Nakshatras",
@@ -223,7 +223,7 @@ export const activationTracks = [
         duration: "30 days",
         price: "₹2,999",
         theme: "The Connection & Harmony Foundation",
-        href: "https://rzp.io/rzp/relationshipprarambh",
+        href: null,
         aim: "Begin a guided relationship Nakshatra listening practice with space for a Day 15 voice check-in.",
         features: [
           "Focus: 1-3 Weak/Missing Relationship Nakshatras",
@@ -237,7 +237,7 @@ export const activationTracks = [
         duration: "60 days",
         price: "₹3,999",
         theme: "The Harmony Deepening Practice",
-        href: "https://rzp.io/rzp/relationshipshakti",
+        href: null,
         popular: true,
         aim: "Deepen the listening routine with four sound sessions and two scheduled voice check-ins.",
         features: [
@@ -252,7 +252,7 @@ export const activationTracks = [
         duration: "90 days",
         price: "₹4,999",
         theme: "The Complete Relationship Protocol",
-        href: "https://rzp.io/rzp/relationshipsiddhi",
+        href: null,
         aim: "Move through the extended relationship Nakshatra programme with six sound sessions and three voice check-ins.",
         features: [
           "Focus: 8+ Weak/Missing Relationship Nakshatras",

@@ -71,17 +71,17 @@ export default function ActivationTrack({ track, trackIndex }) {
                 <p className="text-sm leading-6 text-muted-foreground">{tier.aim}</p>
               </div>
 
-              <Button asChild className="mt-auto h-11 w-full rounded-full bg-primary font-semibold text-primary-foreground shadow-none hover:bg-primary/85">
-                <a
-                  href={tier.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Buy ${track.title} — ${tier.name}`}
-                  data-testid={`activation-buy-${track.key}-${tier.name.toLowerCase()}`}
-                >
-                  Buy <ArrowRight size={15} strokeWidth={1.6} />
-                </a>
-              </Button>
+              {tier.href ? (
+                <Button asChild className="mt-auto h-11 w-full rounded-full bg-primary font-semibold text-primary-foreground shadow-none hover:bg-primary/85">
+                  <a href={tier.href} target="_blank" rel="noopener noreferrer" aria-label={`Buy ${track.title} — ${tier.name}`} data-testid={`activation-buy-${track.key}-${tier.name.toLowerCase()}`}>
+                    Buy <ArrowRight size={15} strokeWidth={1.6} />
+                  </a>
+                </Button>
+              ) : (
+                <Button disabled className="mt-auto h-11 w-full rounded-full bg-secondary font-semibold text-muted-foreground cursor-not-allowed" aria-label={`${track.title} — ${tier.name} payments coming soon`} data-testid={`activation-buy-${track.key}-${tier.name.toLowerCase()}`}>
+                  Payments launching soon
+                </Button>
+              )}
             </div>
           </motion.article>
         ))}

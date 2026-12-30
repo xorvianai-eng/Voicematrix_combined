@@ -15,7 +15,7 @@ const tracks = [
         duration: "30 Days",
         price: "₹2,999",
         theme: "The Foundation & Sound Healing",
-        href: "https://rzp.io/rzp/astroelite",
+        href: null,
         image: "/products/astro-planet-30.jpg",
         aim: "Establish a strong cosmic foundation by identifying and beginning to heal your 3 weakest planets.",
         features: [
@@ -32,7 +32,7 @@ const tracks = [
         duration: "60 Days",
         price: "₹3,999",
         theme: "The Lifestyle & Aroma Reset",
-        href: "https://rzp.io/rzp/Shaktielite",
+        href: null,
         image: "/products/astro-planet-60.jpg",
         popular: true,
         aim: "Deepen your alignment by integrating advanced sound therapy, aromas, and lifestyle changes.",
@@ -50,7 +50,7 @@ const tracks = [
         duration: "90 Days",
         price: "₹4,999",
         theme: "The Complete 360° Cosmic Alignment",
-        href: "https://rzp.io/rzp/siddhielite",
+        href: null,
         image: "/products/astro-planet-90.jpg",
         aim: "Achieve total cosmic alignment using physical remedies (crystals/rudraksha) and complete Nakshatra activation.",
         features: [
@@ -70,7 +70,7 @@ const tracks = [
     tiers: [
       {
         name: "Prarambh", duration: "30 days", price: "₹2,999",
-        href: "https://rzp.io/rzp/nakshatraprarambh", image: "/products/astro-nakshatra-30.jpg",
+        href: null, image: "/products/astro-nakshatra-30.jpg",
         features: [
           "Focus: 1-9 Weak/Missing Nakshatras",
           "2 Sound Therapy Sessions",
@@ -80,7 +80,7 @@ const tracks = [
       },
       {
         name: "Shakti", duration: "60 days", price: "₹3,999",
-        href: "https://rzp.io/rzp/nakshatrashakti", image: "/products/astro-nakshatra-60.jpg", popular: true,
+        href: null, image: "/products/astro-nakshatra-60.jpg", popular: true,
         features: [
           "Focus: 10-18 Weak/Missing Nakshatras",
           "4 Sound Therapy Sessions",
@@ -90,7 +90,7 @@ const tracks = [
       },
       {
         name: "Siddhi", duration: "90 days", price: "₹4,999",
-        href: "https://rzp.io/rzp/nakshatrasiddhi", image: "/products/astro-nakshatra-90.jpg",
+        href: null, image: "/products/astro-nakshatra-90.jpg",
         features: [
           "Focus: 18+ Weak/Missing Nakshatras",
           "6 Sound Therapy Sessions",
@@ -106,7 +106,7 @@ const tracks = [
     tiers: [
       {
         name: "Prarambh", duration: "30 days", price: "₹2,999",
-        href: "https://rzp.io/rzp/wealthprarambh", image: "/products/astro-wealth-30.jpg",
+        href: null, image: "/products/astro-wealth-30.jpg",
         features: [
           "Focus: 1-4 Weak/Missing Money Nakshatras",
           "Planets: 3 Weak/Missing Planets",
@@ -117,7 +117,7 @@ const tracks = [
       },
       {
         name: "Shakti", duration: "60 days", price: "₹3,999",
-        href: "https://rzp.io/rzp/wealthshakti", image: "/products/astro-wealth-60.jpg", popular: true,
+        href: null, image: "/products/astro-wealth-60.jpg", popular: true,
         features: [
           "Focus: 5-9 Weak/Missing Money Nakshatras",
           "Planets: 5-6 Weak/Missing Planets",
@@ -128,7 +128,7 @@ const tracks = [
       },
       {
         name: "Siddhi", duration: "90 days", price: "₹4,999",
-        href: "https://rzp.io/rzp/wealthsiddhi", image: "/products/astro-wealth-90.jpg",
+        href: null, image: "/products/astro-wealth-90.jpg",
         features: [
           "Focus: 10+ Weak/Missing Money Nakshatras",
           "Planets: 6+ Weak/Missing Planets (All)",
@@ -145,7 +145,7 @@ const tracks = [
     tiers: [
       {
         name: "Prarambh", duration: "30 days", price: "₹2,999",
-        href: "https://rzp.io/rzp/careerprarambh", image: "/products/astro-career-30.jpg",
+        href: null, image: "/products/astro-career-30.jpg",
         features: [
           "Focus: 1-3 Weak/Missing Career Nakshatras",
           "2 Sound Therapy Sessions",
@@ -155,7 +155,7 @@ const tracks = [
       },
       {
         name: "Shakti", duration: "60 days", price: "₹3,999",
-        href: "https://rzp.io/rzp/careershakti", image: "/products/astro-career-60.jpg", popular: true,
+        href: null, image: "/products/astro-career-60.jpg", popular: true,
         features: [
           "Focus: 4-7 Weak/Missing Career Nakshatras",
           "4 Sound Therapy Sessions",
@@ -165,7 +165,7 @@ const tracks = [
       },
       {
         name: "Siddhi", duration: "90 days", price: "₹4,999",
-        href: "https://rzp.io/rzp/careersiddhi", image: "/products/astro-career-90.jpg",
+        href: null, image: "/products/astro-career-90.jpg",
         features: [
           "Focus: 8+ Weak/Missing Career Nakshatras",
           "6 Sound Therapy Sessions",
@@ -181,7 +181,7 @@ const tracks = [
     tiers: [
       {
         name: "Prarambh", duration: "30 days", price: "₹2,999",
-        href: "https://rzp.io/rzp/relationshipprarambh", image: "/products/astro-relationship-30.jpg",
+        href: null, image: "/products/astro-relationship-30.jpg",
         features: [
           "Focus: 1-3 Weak/Missing Relationship Nakshatras",
           "2 Sound Therapy Sessions",
@@ -191,7 +191,7 @@ const tracks = [
       },
       {
         name: "Shakti", duration: "60 days", price: "₹3,999",
-        href: "https://rzp.io/rzp/relationshipshakti", image: "/products/astro-relationship-60.jpg", popular: true,
+        href: null, image: "/products/astro-relationship-60.jpg", popular: true,
         features: [
           "Focus: 4-7 Weak/Missing Relationship Nakshatras",
           "4 Sound Therapy Sessions",
@@ -201,7 +201,7 @@ const tracks = [
       },
       {
         name: "Siddhi", duration: "90 days", price: "₹4,999",
-        href: "https://rzp.io/rzp/relationshipsiddhi", image: "/products/astro-relationship-90.jpg",
+        href: null, image: "/products/astro-relationship-90.jpg",
         features: [
           "Focus: 8+ Weak/Missing Relationship Nakshatras",
           "6 Sound Therapy Sessions",
@@ -214,10 +214,10 @@ const tracks = [
 ];
 
 const reports = [
-  { title: "Planetary Report", price: "₹0", href: "https://rzp.io/l/astrofreqpackage", image: "/products/report-planetary.jpg", description: "Nine-planet vitality & karmic blueprint." },
-  { title: "Money Nakshatra Report", price: "₹0", href: "https://rzp.io/l/moneynakshatra", image: "/products/report-money.jpg", description: "Wealth & abundance frequency analysis." },
-  { title: "Career Nakshatra Report", price: "₹0", href: "https://rzp.io/l/voicecareer", image: "/products/report-career.jpg", description: "Professional growth & direction map." },
-  { title: "Relationship Nakshatra Report", price: "₹0", href: "https://rzp.io/rzp/relnakshatra", image: "/products/report-relationship.jpg", description: "Love, connection & harmony frequencies." },
+  { title: "Planetary Report", price: "₹2,499.99", href: null, image: "/products/report-planetary.jpg", description: "Nine-planet vitality & karmic blueprint." },
+  { title: "Money Nakshatra Report", price: "₹2,499.99", href: null, image: "/products/report-money.jpg", description: "Wealth & abundance frequency analysis." },
+  { title: "Career Nakshatra Report", price: "₹2,499.99", href: null, image: "/products/report-career.jpg", description: "Professional growth & direction map." },
+  { title: "Relationship Nakshatra Report", price: "₹2,499.99", href: null, image: "/products/report-relationship.jpg", description: "Love, connection & harmony frequencies." },
 ];
 
 export default function ProductsAstro() {
@@ -241,7 +241,7 @@ export default function ProductsAstro() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
             {track.tiers.map((tier) => (
-              <a key={tier.name} href={tier.href} target="_blank" rel="noopener noreferrer"
+              <div key={tier.name}
                 className={`group rounded-2xl border overflow-hidden flex flex-col hover:-translate-y-1 transition-transform ${tier.popular ? "border-2 border-primary bg-primary/5" : "border-border bg-card"}`}>
                 <div className="relative h-44 overflow-hidden bg-secondary shrink-0">
                   <img src={tier.image} alt={`${track.title} ${tier.name}`} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.style.display = "none"; }} />
@@ -271,11 +271,11 @@ export default function ProductsAstro() {
                     </div>
                   )}
 
-                  <Button className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/85 font-semibold mt-auto">
-                    Buy <ArrowRight size={15} strokeWidth={1.5} className="ml-2" />
+                  <Button disabled className="w-full rounded-full bg-secondary text-muted-foreground cursor-not-allowed font-semibold mt-auto">
+                    Buy — Coming soon
                   </Button>
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </motion.div>
@@ -289,7 +289,7 @@ export default function ProductsAstro() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
         {reports.map((r, i) => (
           <motion.div key={r.title} {...fade} transition={{ duration: 0.5, delay: i * 0.08 }}>
-            <a href={r.href} target="_blank" rel="noopener noreferrer" className="group block h-full rounded-2xl border border-border bg-card overflow-hidden hover:border-primary/40 hover:-translate-y-1 transition-[transform,border-color]">
+            <div className="group block h-full rounded-2xl border border-border bg-card overflow-hidden hover:border-primary/40 hover:-translate-y-1 transition-[transform,border-color]">
               <div className="relative h-44 overflow-hidden bg-secondary">
                 <img src={r.image} alt={r.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onError={(e) => { e.target.style.display = "none"; }} />
               </div>
@@ -297,11 +297,11 @@ export default function ProductsAstro() {
                 <h3 className="font-serif text-lg mb-2">{r.title}</h3>
                 <p className="text-muted-foreground text-sm mb-4">{r.description}</p>
                 <p className="font-serif text-2xl mb-4">{r.price}</p>
-                <Button className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/85 font-semibold">
-                  Buy report <ArrowRight size={15} strokeWidth={1.5} className="ml-2" />
+                <Button disabled className="w-full rounded-full bg-secondary text-muted-foreground cursor-not-allowed font-semibold">
+                  Buy report — Coming soon
                 </Button>
               </div>
-            </a>
+            </div>
           </motion.div>
         ))}
       </div>
