@@ -4,7 +4,7 @@ import re
 import uuid
 from datetime import datetime, timezone
 
-from .constants import ASSET_CATEGORIES, extension_for, production_ready, validate_mapping
+from .constants import ASSET_CATEGORIES, extension_for, production_ready, programme_assembly_ready, validate_mapping
 
 
 def utcnow() -> str:
@@ -61,7 +61,9 @@ class AssetRegistryService:
         asset["planets"] = sorted({m["planet"] for m in mappings if m.get("planet")})
         asset["programmes"] = sorted({m["programme"] for m in mappings if m.get("programme")})
         asset["nakshatras"] = sorted({m["nakshatra"] for m in mappings if m.get("nakshatra")})
+        asset["activation_families"] = sorted({m.get("activation_family") for m in mappings if m.get("activation_family")})
         asset["production_ready"] = production_ready(asset, mappings)
+        asset["programme_assembly_ready"] = programme_assembly_ready(asset, mappings)
         asset["category_labels"] = [ASSET_CATEGORIES[c] for c in asset["categories"] if c in ASSET_CATEGORIES]
         return asset
 
@@ -77,9 +79,14 @@ class AssetRegistryService:
             **data, "asset_id": str(uuid.uuid4()), "tenant_id": tenant_id,
             "file_extension": extension_for(data["filename"], data.get("mime_type", "")),
             "root_folder_id": data.get("folder_id") or None,
-            "content_checksum": None, "drive_modified_at": None,
+            "content_checksum": None, "sha256_checksum": None, "drive_modified_at": None,
+            "drive_access_status": "discovered", "audio_validation_status": "pending",
+            "storage_provider": "r2", "storage_bucket": None, "storage_object_key": None,
+            "storage_status": "pending", "storage_verified_at": None,
+            "ingestion_status": "drive_link_discovered", "availability_status": "pending",
+            "activation_family": None,
             "active": False, "verification_status": "unverified",
-            "mapping_status": "unmapped", "production_ready": False,
+            "mapping_status": "unmapped", "production_ready": False, "programme_assembly_ready": False,
             "is_duplicate": False, "duplicate_of": None,
             "last_sync_at": None, "last_verified_at": None,
             "version_history": [], "created_at": now, "updated_at": now,
@@ -145,7 +152,7 @@ class AssetRegistryService:
             raise RegistryError("Asset not found.")
         try:
             data = validate_mapping(**payload.model_dump(include={
-                "category", "planet", "programme", "nakshatra", "session_number"
+                "category", "planet", "programme", "nakshatra", "session_number", "activation_family"
             }))
         except ValueError as exc:
             raise RegistryError(str(exc)) from exc
@@ -232,10 +239,13 @@ class AssetRegistryService:
         missing = await assets.count_documents({"tenant_id": tenant_id, "verification_status": "missing"})
         duplicates = await assets.count_documents({"tenant_id": tenant_id, "is_duplicate": True})
         active = await assets.count_documents({"tenant_id": tenant_id, "active": True})
+        storage_verified = await assets.count_documents({"tenant_id": tenant_id, "storage_status": "verified"})
+        audio_valid = await assets.count_documents({"tenant_id": tenant_id, "audio_validation_status": "valid"})
         last = await self.db.google_drive_sync_logs.find({"tenant_id": tenant_id}).sort("started_at", -1).limit(1).to_list(1)
         return {
             "total_assets": total, "verified_assets": verified, "unmapped_assets": unmapped,
             "missing_files": missing, "duplicate_assets": duplicates, "active_assets": active,
+            "audio_valid_assets": audio_valid, "r2_verified_assets": storage_verified,
             "last_sync": clean(last[0]) if last else None,
         }
 
@@ -307,6 +317,7 @@ class AssetRegistryService:
                 )}
                 history_entry["archived_at"] = now
             updates = {
+                "drive_access_status": "verified",
                 "filename": metadata.get("name") or existing["filename"],
                 "folder_path": metadata.get("folder_path") or existing.get("folder_path", ""),
                 "root_folder_id": metadata.get("root_folder_id") or existing.get("root_folder_id"),
@@ -320,6 +331,13 @@ class AssetRegistryService:
                 "last_sync_at": now, "last_sync_id": sync_id, "version": version,
                 "updated_at": now,
             }
+            if changed:
+                updates.update({
+                    "active": False, "audio_validation_status": "pending",
+                    "storage_status": "pending", "storage_object_key": None,
+                    "storage_bucket": None, "storage_verified_at": None,
+                    "availability_status": "pending", "ingestion_status": "drive_access_verified",
+                })
             update = {"$set": updates}
             if history_entry:
                 update["$push"] = {"version_history": history_entry}
@@ -334,7 +352,12 @@ class AssetRegistryService:
             "file_extension": extension_for(metadata.get("name", ""), metadata.get("mimeType", "")),
             "duration_seconds": None, "file_size_bytes": _integer(metadata.get("size")),
             "version": 1, "drive_version": str(metadata.get("version") or ""),
-            "content_checksum": checksum, "drive_modified_at": metadata.get("modifiedTime"),
+            "content_checksum": checksum, "sha256_checksum": None,
+            "drive_modified_at": metadata.get("modifiedTime"), "drive_access_status": "verified",
+            "audio_validation_status": "pending", "storage_provider": "r2",
+            "storage_bucket": None, "storage_object_key": None, "storage_status": "pending",
+            "storage_verified_at": None, "ingestion_status": "drive_access_verified",
+            "availability_status": "pending", "activation_family": None,
             "active": False, "verification_status": "verified", "mapping_status": "unmapped",
             "is_duplicate": False, "duplicate_of": None, "version_history": [],
             "last_sync_at": now, "last_sync_id": sync_id, "last_verified_at": now,
@@ -363,6 +386,8 @@ class AssetRegistryService:
                 groups.setdefault(("drive", row["google_drive_file_id"]), []).append(row)
             if row.get("content_checksum"):
                 groups.setdefault(("content", row["content_checksum"]), []).append(row)
+            if row.get("sha256_checksum"):
+                groups.setdefault(("sha256", row["sha256_checksum"]), []).append(row)
         duplicate_ids = set()
         duplicate_of = {}
         for members in groups.values():

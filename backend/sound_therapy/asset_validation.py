@@ -81,6 +81,10 @@ class AssetValidationService:
                 state = ("unverified_asset", "The mapped asset is not verified.")
             elif not asset.get("active"):
                 state = ("inactive_asset", "The mapped asset is inactive.")
+            elif asset.get("audio_validation_status") != "valid":
+                state = ("audio_not_validated", "The mapped asset has no decoded-audio validation.")
+            elif asset.get("storage_provider") != "r2" or asset.get("storage_status") != "verified" or not asset.get("storage_object_key") or not asset.get("sha256_checksum"):
+                state = ("storage_unverified", "The mapped asset has no verified private R2 object and SHA-256 checksum.")
             if state:
                 issues.append(self._issue(requirement, state[0], state[1], asset["asset_id"]))
                 continue

@@ -19,6 +19,7 @@ PLANETS = (
     "sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu",
 )
 PROGRAMMES = ("prarambh", "shakti", "siddhi")
+ACTIVATION_FAMILIES = ("planetary", "nakshatra", "wealth", "career", "relationship")
 NAKSHATRAS = (
     "ashwini", "bharani", "krittika", "rohini", "mrigashira", "ardra",
     "punarvasu", "pushya", "ashlesha", "magha", "purva_phalguni",
@@ -54,6 +55,7 @@ def extension_for(filename: str, mime_type: str = "") -> str:
 def validate_mapping(
     *, category: str, planet: str | None = None, programme: str | None = None,
     nakshatra: str | None = None, session_number: int | None = None,
+    activation_family: str | None = None,
 ) -> dict:
     """Validate a mapping without using a filename as evidence."""
     if category not in ASSET_CATEGORIES:
@@ -62,6 +64,8 @@ def validate_mapping(
         raise ValueError("Unknown planet.")
     if programme and programme not in PROGRAMMES:
         raise ValueError("Unknown programme.")
+    if activation_family and activation_family not in ACTIVATION_FAMILIES:
+        raise ValueError("Unknown activation family.")
     if nakshatra and nakshatra not in NAKSHATRAS:
         raise ValueError("Unknown Nakshatra.")
     if category in PLANET_CATEGORIES and not planet:
@@ -81,14 +85,31 @@ def validate_mapping(
         "programme": programme or None,
         "nakshatra": nakshatra or None,
         "session_number": session_number,
+        "activation_family": activation_family or None,
     }
 
 
 def production_ready(asset: dict, mappings: list[dict]) -> bool:
-    """Unmapped, unverified, inactive, or ambiguous assets are never ready."""
+    """Legacy registry-active state retained for Phase 2 compatibility."""
     return bool(
         asset.get("active")
         and asset.get("verification_status") == "verified"
         and not asset.get("is_duplicate")
         and any(m.get("approval_status") == "approved" for m in mappings)
+    )
+
+
+def programme_assembly_ready(asset: dict, mappings: list[dict]) -> bool:
+    """Ready means validated audio in verified private R2 plus an approved mapping."""
+    return bool(
+        production_ready(asset, mappings)
+        and asset.get("audio_validation_status") == "valid"
+        and asset.get("storage_provider") == "r2"
+        and asset.get("storage_status") == "verified"
+        and asset.get("storage_object_key")
+        and asset.get("storage_bucket")
+        and asset.get("sha256_checksum")
+        and isinstance(asset.get("duration_seconds"), (int, float))
+        and not isinstance(asset.get("duration_seconds"), bool)
+        and asset.get("duration_seconds") > 0
     )

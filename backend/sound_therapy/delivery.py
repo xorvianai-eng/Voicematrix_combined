@@ -10,6 +10,7 @@ from pymongo.errors import DuplicateKeyError
 
 from .constants import SUPPORTED_EXTENSIONS, extension_for
 from .drive import GoogleDriveAssetService
+from .audio_storage import CloudflareR2Storage
 from .registry import AssetRegistryService, clean
 
 PLAYBACK_TTL_SECONDS = 120
@@ -44,9 +45,12 @@ class RateLimitError(ValueError):
 
 
 class ProgrammeDeliveryService:
-    def __init__(self, db, drive=None):
+    def __init__(self, db, drive=None, storage=None):
         self.db = db
-        self.drive = drive or GoogleDriveAssetService.from_env()
+        # An explicitly injected Drive adapter is retained only for legacy fixture tests.
+        # Production delivery has no Drive fallback and requires verified private R2 objects.
+        self.drive = drive
+        self.storage = storage or CloudflareR2Storage.from_env()
         self.registry = AssetRegistryService(db)
 
     async def _package(self, tenant_id: str, programme_id: str) -> dict:
@@ -81,6 +85,18 @@ class ProgrammeDeliveryService:
             return "approved"
         if not items or not schedule or not package.get("listening_ruleset"):
             return "approved"
+        if self.drive is None:
+            playlist = await self.db.programme_playlist_items.find({
+                "tenant_id": package["tenant_id"], "programme_id": package["programme_id"],
+            }).to_list(2000)
+            for item in playlist:
+                asset = await self.db.audio_assets.find_one({
+                    "tenant_id": package["tenant_id"], "asset_id": item["asset_id"],
+                })
+                if not asset or asset.get("version") != item.get("asset_version") or not asset.get("active") or asset.get("verification_status") != "verified" or asset.get("is_duplicate"):
+                    return "approved"
+                if asset.get("audio_validation_status") != "valid" or asset.get("storage_provider") != "r2" or asset.get("storage_status") != "verified" or not asset.get("storage_object_key") or not asset.get("sha256_checksum"):
+                    return "approved"
         return "ready_for_activation"
 
     async def _ensure_delivery(self, package: dict) -> dict:
@@ -468,7 +484,10 @@ class ProgrammeDeliveryService:
             raise PlaybackError("The asset version changed; administrator regeneration and approval are required.")
         if not asset.get("active") or asset.get("verification_status") != "verified" or asset.get("is_duplicate"):
             raise PlaybackError("The approved asset is not currently available for delivery.")
-        if not asset.get("google_drive_file_id"):
+        if self.drive is None:
+            if asset.get("audio_validation_status") != "valid" or asset.get("storage_provider") != "r2" or asset.get("storage_status") != "verified" or not asset.get("storage_object_key") or not asset.get("sha256_checksum"):
+                raise PlaybackError("The approved asset has no verified private R2 recording.")
+        elif not asset.get("google_drive_file_id"):
             raise PlaybackError("The private asset locator is unavailable.")
         if extension_for(asset.get("filename", ""), asset.get("mime_type", "")) not in SUPPORTED_EXTENSIONS:
             raise PlaybackError("Only approved MP3 and WAV assets are supported.")
@@ -518,7 +537,13 @@ class ProgrammeDeliveryService:
         await self.db.playback_grants.update_one(
             {"token_hash": token_hash}, {"$set": {"last_used_at": iso(current)}},
         )
-        return await self.drive.download_for_delivery(asset["google_drive_file_id"])
+        if self.drive is not None:
+            return await self.drive.download_for_delivery(asset["google_drive_file_id"])
+        if asset.get("storage_object_key"):
+            return await self.storage.download(
+                asset["storage_object_key"], expected_sha256=asset.get("sha256_checksum"),
+            )
+        raise PlaybackError("Verified private R2 playback is unavailable for this asset.")
 
     async def record_event(self, actor: dict, programme_id: str, payload,
                            now: datetime | None = None) -> dict:

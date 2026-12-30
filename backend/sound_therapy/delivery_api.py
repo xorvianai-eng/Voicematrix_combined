@@ -12,6 +12,7 @@ from .delivery_models import (
     NotificationReadInput, PlaybackGrantInput, SessionCorrectionInput,
 )
 from .drive import DriveRequestError
+from .audio_storage import StorageError
 from .registry import tenant_for
 
 router = APIRouter(tags=["sound-therapy-delivery"])
@@ -27,7 +28,7 @@ def _error(exc: Exception):
         return HTTPException(status_code=429, detail=str(exc))
     if isinstance(exc, PlaybackError):
         return HTTPException(status_code=401, detail=str(exc))
-    if isinstance(exc, DriveRequestError):
+    if isinstance(exc, (DriveRequestError, StorageError)):
         return HTTPException(status_code=502, detail="The authorised private audio provider could not deliver this asset.")
     return HTTPException(status_code=400, detail=str(exc))
 
@@ -103,7 +104,7 @@ async def playback_grant(programme_id: str, payload: PlaybackGrantInput,
     try:
         return await service.issue_playback(user, programme_id, payload)
     except Exception as exc:
-        if isinstance(exc, (DeliveryError, PlaybackError, RateLimitError, DriveRequestError)):
+        if isinstance(exc, (DeliveryError, PlaybackError, RateLimitError, DriveRequestError, StorageError)):
             raise _error(exc) from exc
         raise
 
@@ -124,7 +125,7 @@ async def playback_audio(token: str, request: Request, service=Depends(get_deliv
     try:
         content, mime_type, _ = await service.playback_content(token)
     except Exception as exc:
-        if isinstance(exc, (DeliveryError, PlaybackError, RateLimitError, DriveRequestError)):
+        if isinstance(exc, (DeliveryError, PlaybackError, RateLimitError, DriveRequestError, StorageError)):
             raise _error(exc) from exc
         raise
     headers = {

@@ -37,7 +37,8 @@ class AudioAssetValidationService:
         self.fixture_mode = fixture_mode
         self.drive = drive or GoogleDriveAssetService.from_env()
         self.registry = AssetRegistryService(db)
-        self.delivery = ProgrammeDeliveryService(db, drive=self.drive)
+        self.delivery = (ProgrammeDeliveryService(db, drive=self.drive) if fixture_mode
+                         else ProgrammeDeliveryService(db))
         self.real_driver = isinstance(self.drive, GoogleDriveAssetService) and not fixture_mode
 
     @staticmethod

@@ -21,7 +21,8 @@ from .constants import extension_for
 SCOPES = ("https://www.googleapis.com/auth/drive.readonly",)
 FOLDER_MIME = "application/vnd.google-apps.folder"
 FILE_FIELDS = (
-    "id,name,mimeType,parents,size,md5Checksum,version,modifiedTime,createdTime,trashed"
+    "id,name,mimeType,parents,size,md5Checksum,version,modifiedTime,createdTime,trashed,"
+    "capabilities{canDownload}"
 )
 MAX_PREVIEW_BYTES = 40 * 1024 * 1024
 MAX_DELIVERY_BYTES = 200 * 1024 * 1024
@@ -163,9 +164,56 @@ class GoogleDriveAssetService:
         metadata = await self._execute(request)
         if metadata.get("trashed"):
             raise DriveFileMissing("The Drive file is in trash.")
+        if metadata.get("capabilities", {}).get("canDownload") is False:
+            raise DriveRequestError("The authorised Drive identity is not permitted to download this file.")
         if not extension_for(metadata.get("name", ""), metadata.get("mimeType", "")):
             raise DriveRequestError("The Drive file is not a supported MP3/WAV asset.")
         return metadata
+
+    async def download_to_path(self, file_id: str, destination, *, max_bytes: int = MAX_DELIVERY_BYTES,
+                               attempts: int = 3) -> dict:
+        """Download through the official resumable media client with retry-safe .part recovery."""
+        metadata = await self.verify(file_id)
+        expected_size = int(metadata.get("size") or 0)
+        if expected_size > max_bytes:
+            raise DriveRequestError("The Drive audio exceeds the configured ingestion size limit.")
+        destination = Path(destination)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        partial = destination.with_name(destination.name + ".part")
+        last_error = None
+        for attempt in range(max(1, attempts)):
+            offset = partial.stat().st_size if partial.exists() else 0
+            if expected_size and offset > expected_size:
+                partial.unlink()
+                offset = 0
+            request = self._get_client().files().get_media(fileId=file_id, supportsAllDrives=True)
+            if offset:
+                request.headers["Range"] = f"bytes={offset}-"
+            try:
+                def download():
+                    mode = "ab" if offset else "wb"
+                    with partial.open(mode) as handle:
+                        downloader = MediaIoBaseDownload(handle, request, chunksize=1024 * 1024)
+                        done = False
+                        while not done:
+                            _, done = downloader.next_chunk()
+                await asyncio.to_thread(download)
+            except Exception as exc:
+                last_error = exc
+                continue
+            actual_size = partial.stat().st_size if partial.exists() else 0
+            if actual_size and (not expected_size or actual_size == expected_size):
+                partial.replace(destination)
+                return metadata
+            # A provider may ignore a Range request. Discard that response and retry cleanly.
+            if expected_size and actual_size > expected_size and partial.exists():
+                partial.unlink()
+        if partial.exists() and expected_size and partial.stat().st_size > expected_size:
+            partial.unlink()
+        raise DriveRequestError(
+            "The Drive audio download was incomplete after retry handling."
+            if last_error is None else f"Drive audio download failed safely: {safe_error(last_error)}"
+        )
 
     async def preview(self, file_id: str) -> tuple[bytes, str, str]:
         """Admin-only audio preview; this is not customer delivery."""

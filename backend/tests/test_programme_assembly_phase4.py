@@ -20,7 +20,7 @@ from sound_therapy.recommendation import ProgrammeRecommendationService  # noqa:
 from sound_therapy.recommendation_constants import PROGRAMME_BY_CODE  # noqa: E402
 from sound_therapy.recommendation_models import ReviewInput  # noqa: E402
 from tests.test_programme_recommendation_phase3 import (  # noqa: E402
-    PLANET_ORDER, add_core_asset, add_raw_asset, make_case, run,
+    PLANET_ORDER, add_core_asset, add_raw_asset, make_case, r2_fixture_fields, run,
 )
 from tests.test_sound_therapy_phase2 import FakeDB  # noqa: E402
 
@@ -37,6 +37,7 @@ def add_nakshatra_asset(db, nakshatra):
     run(db.audio_assets.insert_one({
         "asset_id": asset_id, "tenant_id": "default", "filename": f"{nakshatra}-deity.mp3",
         "verification_status": "verified", "active": True, "is_duplicate": False, "version": 2,
+        **r2_fixture_fields(asset_id),
     }))
     run(db.audio_asset_mappings.insert_one({
         "mapping_id": f"mapping-{asset_id}", "asset_id": asset_id, "tenant_id": "default",
@@ -58,6 +59,7 @@ def prepare_programme(count=3):
             "asset_id": f"core-session-{session}", "tenant_id": "default",
             "filename": f"core-{session}.mp3", "verification_status": "verified",
             "active": True, "is_duplicate": False, "version": 1,
+            **r2_fixture_fields(f"core-session-{session}"),
         }))
     if programme_code != "prarambh":
         for session in range(1, programme["core_sessions"] + 1):

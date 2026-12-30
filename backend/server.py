@@ -28,6 +28,9 @@ from sound_therapy.delivery_migrations import apply_programme_delivery_migration
 from sound_therapy.delivery_api import router as sound_therapy_delivery_router
 from sound_therapy.outcome_migrations import apply_programme_outcome_migrations
 from sound_therapy.outcome_api import router as sound_therapy_outcome_router
+from sound_therapy.audio_migrations import apply_unified_audio_migrations
+from sound_therapy.audio_api import router as unified_audio_router
+from sound_therapy.matrixlive_api import router as matrixlive_router
 
 logging.basicConfig(level=logging.INFO,
                     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
@@ -92,6 +95,8 @@ api_router.include_router(sound_therapy_recommendation_router)
 api_router.include_router(sound_therapy_assembly_router)
 api_router.include_router(sound_therapy_delivery_router)
 api_router.include_router(sound_therapy_outcome_router)
+api_router.include_router(unified_audio_router)
+api_router.include_router(matrixlive_router)
 
 # --- ADDED: Register the live 3D scan route ---
 api_router.include_router(analyze_v2_router)
@@ -157,6 +162,8 @@ async def on_startup():
     await apply_programme_delivery_migrations(db)
     await apply_programme_outcome_migrations(db)
 
+from sound_therapy.audio_migrations import apply_unified_audio_migrations
+await apply_unified_audio_migrations(db)
 @app.on_event("shutdown")
 async def on_shutdown():
     from db import client

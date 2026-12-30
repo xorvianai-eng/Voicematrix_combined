@@ -9,6 +9,7 @@ import Products from "@/pages/Products";
 import ProductsHealth from "@/pages/ProductsHealth";
 import ProductsAstro from "@/pages/ProductsAstro";
 import ActivationProductPage from "@/pages/ActivationProductPage";
+import ActivationDashboard from "@/pages/ActivationDashboard";
 import ProductsDownloads from "@/pages/ProductsDownloads";
 import AstroRemedies from "@/pages/AstroRemedies";
 import Workshops from "@/pages/Workshops";
@@ -81,6 +82,7 @@ function App() {
           <Route path="/app" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/app/scan" element={<ProtectedRoute><Scan /></ProtectedRoute>} />
           <Route path="/app/astro" element={<ProtectedRoute><AstroScan /></ProtectedRoute>} />
+          <Route path="/app/activations" element={<ProtectedRoute><ActivationDashboard /></ProtectedRoute>} />
           <Route path="/app/purchases" element={<ProtectedRoute><Purchases /></ProtectedRoute>} />
           <Route path="/app/reports/:id" element={<ProtectedRoute><ReportPage /></ProtectedRoute>} />
           <Route path="/admin" element={<ProtectedRoute><Admin /></ProtectedRoute>} />

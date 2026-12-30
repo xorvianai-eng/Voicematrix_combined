@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import ActivationDashboard from "@/pages/ActivationDashboard";
 import { Button } from "@/components/ui/button";
 import { Loader2, CheckCircle2, XCircle } from "lucide-react";
-import PersonalisedProgrammePreview from "@/components/PersonalisedProgrammePreview";
 
 export default function PaymentSuccess() {
   const [params] = useSearchParams();
@@ -13,8 +13,10 @@ export default function PaymentSuccess() {
   const [driveLink, setDriveLink] = useState("");
   const [activation, setActivation] = useState(false);
   const isRemedy = params.get("type") === "remedy";
+  const isActivation = params.get("type") === "activation";
 
   useEffect(() => {
+    if (isActivation) return;
     const sid = params.get("session_id");
     if (!sid) { setStatus("error"); return; }
     let tries = 0;
@@ -26,8 +28,7 @@ export default function PaymentSuccess() {
           refreshUser?.();
           const productId = (data.product_id || "").toLowerCase();
           const hints = ["astro-planet", "nakshatra", "wealth", "career", "relationship", "prarambh", "shakti", "siddhi"];
-          const looksLike = data.kind === "activation" || data.kind === "programme" || data.kind === "sound_therapy" || hints.some((k) => productId.includes(k));
-          if (looksLike) setActivation(true);
+          if (data.kind === "activation" || data.kind === "programme" || data.kind === "sound_therapy" || hints.some((k) => productId.includes(k))) setActivation(true);
           if (data.kind === "remedy" && data.product_id) {
             try {
               const acc = await api.get(`/remedies/access/${data.product_id}`);
@@ -42,22 +43,10 @@ export default function PaymentSuccess() {
       else setStatus("pending");
     };
     poll();
-  }, [params, refreshUser]);
+  }, [params, refreshUser, isActivation]);
 
-  if (status === "paid" && activation) {
-    return (
-      <div className="min-h-screen bg-background px-5 sm:px-8 py-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10">
-            <CheckCircle2 size={52} className="text-primary mx-auto mb-5" strokeWidth={1.5} />
-            <h1 className="font-serif text-3xl mb-3">Payment successful!</h1>
-            <p className="text-muted-foreground">Your personalised programme is ready.</p>
-          </div>
-          <PersonalisedProgrammePreview />
-        </div>
-      </div>
-    );
-  }
+  if (isActivation) return <ActivationDashboard paymentReturn />;
+  if (status === "paid" && activation) return <ActivationDashboard paymentReturn />;
 
   return (
     <div className="min-h-screen bg-background grid place-items-center px-5">

@@ -56,6 +56,14 @@ class AssetUpdateInput(BaseModel):
     active: bool | None = None
     duration_seconds: float | None = Field(default=None, ge=0, le=86400)
     folder_path: str | None = Field(default=None, max_length=1000)
+    activation_family: str | None = None
+
+    @field_validator("activation_family")
+    @classmethod
+    def validate_activation_family(cls, value):
+        if value is not None and value not in {"planetary", "nakshatra", "wealth", "career", "relationship"}:
+            raise ValueError("Unknown activation family.")
+        return value
 
 
 class MappingInput(BaseModel):
@@ -65,6 +73,7 @@ class MappingInput(BaseModel):
     programme: str | None = None
     nakshatra: str | None = None
     session_number: int | None = Field(default=None, ge=1, le=100)
+    activation_family: str | None = None
     approve: bool = False
     reason: str = Field(default="Administrator mapping update", min_length=3, max_length=500)
 

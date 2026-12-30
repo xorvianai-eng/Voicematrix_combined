@@ -121,12 +121,23 @@ def test_missing_audio_mapping_marks_recommendation_incomplete():
     assert any(row["status"] == "missing_mapping" for row in result["missing_mappings"])
 
 
+def r2_fixture_fields(asset_id):
+    """Storage-shaped fixtures only; these are not real R2 verification evidence."""
+    return {
+        "audio_validation_status": "valid", "storage_provider": "r2",
+        "storage_bucket": "fixture-private-bucket", "storage_status": "verified",
+        "storage_object_key": f"fixtures/{asset_id}/audio.mp3",
+        "sha256_checksum": f"fixture-sha256-{asset_id}", "duration_seconds": 60,
+    }
+
+
 def add_raw_asset(db, planet, category, programme, state):
     asset_id = f"asset-{state}-{planet}-{category}"
     run(db.audio_assets.insert_one({
         "asset_id": asset_id, "tenant_id": "default", "filename": f"{state}-{planet}.mp3",
         "verification_status": "unverified" if state == "unverified" else "verified",
         "active": state == "active", "is_duplicate": False, "version": 3,
+        **r2_fixture_fields(asset_id),
     }))
     run(db.audio_asset_mappings.insert_one({
         "mapping_id": f"mapping-{asset_id}", "asset_id": asset_id, "tenant_id": "default",
@@ -229,6 +240,7 @@ def add_core_asset(db, session):
     run(db.audio_assets.insert_one({
         "asset_id": asset_id, "tenant_id": "default", "filename": f"core-{session}.mp3",
         "verification_status": "verified", "active": True, "is_duplicate": False, "version": 1,
+        **r2_fixture_fields(asset_id),
     }))
     run(db.audio_asset_mappings.insert_one({
         "mapping_id": f"mapping-{asset_id}", "asset_id": asset_id, "tenant_id": "default",
