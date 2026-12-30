@@ -161,9 +161,8 @@ async def on_startup():
     await apply_programme_assembly_migrations(db)
     await apply_programme_delivery_migrations(db)
     await apply_programme_outcome_migrations(db)
+    await apply_unified_audio_migrations(db)
 
-from sound_therapy.audio_migrations import apply_unified_audio_migrations
-await apply_unified_audio_migrations(db)
 @app.on_event("shutdown")
 async def on_shutdown():
     from db import client
