@@ -8,7 +8,7 @@ export const activationTracks = [
       {
         name: "Prarambh",
         duration: "30 Days",
-        price: "₹0",
+        price: "₹2,999",
         theme: "The Foundation & Sound Healing",
         href: "https://rzp.io/rzp/astroelite",
         aim: "Establish a strong cosmic foundation by identifying and beginning to heal your 3 weakest planets.",
@@ -24,7 +24,7 @@ export const activationTracks = [
       {
         name: "Shakti",
         duration: "60 Days",
-        price: "₹0",
+        price: "₹3,999",
         theme: "The Lifestyle & Aroma Reset",
         href: "https://rzp.io/rzp/Shaktielite",
         popular: true,
@@ -41,7 +41,7 @@ export const activationTracks = [
       {
         name: "Siddhi",
         duration: "90 Days",
-        price: "₹0",
+        price: "₹4,999",
         theme: "The Complete 360° Cosmic Alignment",
         href: "https://rzp.io/rzp/siddhielite",
         aim: "Achieve total cosmic alignment using physical remedies (crystals/rudraksha) and complete Nakshatra activation.",
@@ -65,7 +65,7 @@ export const activationTracks = [
       {
         name: "Prarambh",
         duration: "30 days",
-        price: "₹0",
+        price: "₹2,999",
         theme: "The Resonance Foundation",
         href: "https://rzp.io/rzp/nakshatraprarambh",
         aim: "Establish a consistent listening rhythm and begin your personalised Nakshatra resonance protocol.",
@@ -79,7 +79,7 @@ export const activationTracks = [
       {
         name: "Shakti",
         duration: "60 days",
-        price: "₹0",
+        price: "₹3,999",
         theme: "The Resonance Expansion",
         href: "https://rzp.io/rzp/nakshatrashakti",
         popular: true,
@@ -94,7 +94,7 @@ export const activationTracks = [
       {
         name: "Siddhi",
         duration: "90 days",
-        price: "₹0",
+        price: "₹4,999",
         theme: "The Complete Nakshatra Protocol",
         href: "https://rzp.io/rzp/nakshatrasiddhi",
         aim: "Follow the extended protocol with the complete listed audio collection and three scheduled voice check-ins.",
@@ -116,7 +116,7 @@ export const activationTracks = [
       {
         name: "Prarambh",
         duration: "30 days",
-        price: "₹0",
+        price: "₹2,999",
         theme: "The Money Resonance Foundation",
         href: "https://rzp.io/rzp/wealthprarambh",
         aim: "Begin a structured money Nakshatra and planetary listening practice with a Day 15 voice check-in.",
@@ -131,7 +131,7 @@ export const activationTracks = [
       {
         name: "Shakti",
         duration: "60 days",
-        price: "₹0",
+        price: "₹3,999",
         theme: "The Wealth Rhythm Reset",
         href: "https://rzp.io/rzp/wealthshakti",
         popular: true,
@@ -147,7 +147,7 @@ export const activationTracks = [
       {
         name: "Siddhi",
         duration: "90 days",
-        price: "₹0",
+        price: "₹4,999",
         theme: "The Complete Wealth Flow Protocol",
         href: "https://rzp.io/rzp/wealthsiddhi",
         aim: "Carry the full listed money Nakshatra and planetary practice through an extended three-check-in programme.",
@@ -170,7 +170,7 @@ export const activationTracks = [
       {
         name: "Prarambh",
         duration: "30 days",
-        price: "₹0",
+        price: "₹2,999",
         theme: "The Professional Resonance Foundation",
         href: "https://rzp.io/rzp/careerprarambh",
         aim: "Start a focused career Nakshatra listening routine supported by two sound sessions and a voice check-in.",
@@ -184,7 +184,7 @@ export const activationTracks = [
       {
         name: "Shakti",
         duration: "60 days",
-        price: "₹0",
+        price: "₹3,999",
         theme: "The Career Momentum Protocol",
         href: "https://rzp.io/rzp/careershakti",
         popular: true,
@@ -199,7 +199,7 @@ export const activationTracks = [
       {
         name: "Siddhi",
         duration: "90 days",
-        price: "₹0",
+        price: "₹4,999",
         theme: "The Complete Career Alignment",
         href: "https://rzp.io/rzp/careersiddhi",
         aim: "Follow the full listed career Nakshatra protocol across six sound sessions and three voice check-ins.",
@@ -221,7 +221,7 @@ export const activationTracks = [
       {
         name: "Prarambh",
         duration: "30 days",
-        price: "₹0",
+        price: "₹2,999",
         theme: "The Connection & Harmony Foundation",
         href: "https://rzp.io/rzp/relationshipprarambh",
         aim: "Begin a guided relationship Nakshatra listening practice with space for a Day 15 voice check-in.",
@@ -235,7 +235,7 @@ export const activationTracks = [
       {
         name: "Shakti",
         duration: "60 days",
-        price: "₹0",
+        price: "₹3,999",
         theme: "The Harmony Deepening Practice",
         href: "https://rzp.io/rzp/relationshipshakti",
         popular: true,
@@ -250,7 +250,7 @@ export const activationTracks = [
       {
         name: "Siddhi",
         duration: "90 days",
-        price: "₹0",
+        price: "₹4,999",
         theme: "The Complete Relationship Protocol",
         href: "https://rzp.io/rzp/relationshipsiddhi",
         aim: "Move through the extended relationship Nakshatra programme with six sound sessions and three voice check-ins.",
