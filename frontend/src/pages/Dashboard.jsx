@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import AppHeader from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
 import { Mic, Loader2, FileAudio, ArrowRight, Sparkles, CalendarHeart, ShoppingBag } from "lucide-react";
+import ProgrammeRecommendationPreview from "@/components/ProgrammeRecommendationPreview";
 
 const REPORTS = [
   { n: 1, title: "Physical Health Mapping", desc: "Body-system frequency map across octave 5." },
@@ -55,7 +56,7 @@ export default function Dashboard() {
               <p className="text-xs uppercase tracking-[0.18em] text-muted-foreground mb-2">Account</p>
               <p className="text-sm text-secondary-foreground mb-1 truncate">{user?.email}</p>
               <p className="text-3xl font-serif text-primary mt-4">
-                {scans === null ? "—" : scans.length}
+                {scans === null ? "â€”" : scans.length}
               </p>
               <p className="text-xs text-muted-foreground">
                 {scans?.length === 1 ? "saved scan" : "saved scans"}
@@ -78,7 +79,9 @@ export default function Dashboard() {
           </div>
         </section>
         <section className="mb-12">
-          <h2 className="font-serif text-2xl mb-5">Reports</h2>
+          <ProgrammeRecommendationPreview />
+
+        <h2 className="font-serif text-2xl mb-5">Reports</h2>
           <div className="rounded-2xl border border-border bg-card divide-y divide-border">
             {REPORTS.map((r) => (
               <div key={r.n} className="flex items-center justify-between gap-4 px-5 py-4">
@@ -117,7 +120,7 @@ export default function Dashboard() {
                 <div className="flex items-center gap-4 min-w-0">
                   <span className="grid place-items-center h-10 w-10 rounded-lg bg-secondary text-primary shrink-0"><FileAudio size={18} strokeWidth={1.5} /></span>
                   <div className="min-w-0">
-                    <p className="text-sm font-medium truncate">Voice scan · {s.duration}s</p>
+                    <p className="text-sm font-medium truncate">Voice scan Â· {s.duration}s</p>
                     <p className="text-xs text-muted-foreground truncate">{new Date(s.created_at).toLocaleString()}</p>
                   </div>
                 </div>
