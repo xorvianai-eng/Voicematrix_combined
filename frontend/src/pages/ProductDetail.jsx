@@ -20,9 +20,9 @@ const REG = {
 };
 
 const TIERS = [
-  { key: "membership_30", name: "30 Days", price: "₹0", benefits: ["Unlimited scans for 30 days", "All health reports (Emotional, Blood)", "Daily frequency prescription", "Email support"] },
-  { key: "membership_60", name: "60 Days", price: "₹0", highlight: true, benefits: ["Everything in 30 days", "Inner Genie meditations", "Digital Healings library", "Priority support"] },
-  { key: "membership_90", name: "90 Days", price: "₹0", benefits: ["Everything in 60 days", "20-minute prescriptions", "Scan history & comparison", "Priority 1:1 support"] },
+  { key: "membership_30", name: "30 Days", price: "₹2,999", benefits: ["Unlimited scans for 30 days", "All health reports (Emotional, Blood)", "Daily frequency prescription", "Email support"] },
+  { key: "membership_60", name: "60 Days", price: "₹3,999", highlight: true, benefits: ["Everything in 30 days", "Inner Genie meditations", "Digital Healings library", "Priority support"] },
+  { key: "membership_90", name: "90 Days", price: "₹4,999", benefits: ["Everything in 60 days", "20-minute prescriptions", "Scan history & comparison", "Priority 1:1 support"] },
 ];
 
 export default function ProductDetail() {
@@ -106,13 +106,13 @@ function Membership({ user, navigate }) {
             <ul className="space-y-2 text-sm text-muted-foreground flex-1 mb-6">
               {t.benefits.map((b) => <li key={b} className="flex items-start gap-2"><Sparkles size={13} className="text-primary shrink-0 mt-1" strokeWidth={1.5} /> {b}</li>)}
             </ul>
-            <Button onClick={() => subscribe(t.key)} disabled={loading === t.key} className={`w-full rounded-full font-semibold ${t.highlight ? "bg-primary text-primary-foreground hover:bg-primary/85" : "bg-secondary text-secondary-foreground hover:bg-secondary/70"}`} data-testid={`subscribe-${t.key}`}>
-              {loading === t.key ? <Loader2 size={16} className="animate-spin" /> : null} Subscribe
+            <Button disabled className={`w-full rounded-full font-semibold ${t.highlight ? "bg-primary text-primary-foreground hover:bg-primary/85" : "bg-secondary text-secondary-foreground hover:bg-secondary/70"}`} data-testid={`subscribe-${t.key}`}>
+              Payments launching soon
             </Button>
           </div>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground mt-8 text-center">Secure checkout via Stripe (test mode). Use card 4242 4242 4242 4242, any future expiry, any CVC.</p>
+      <p className="text-xs text-muted-foreground mt-8 text-center">Checkout launching soon via PayU.</p>
     </div>
   );
 }

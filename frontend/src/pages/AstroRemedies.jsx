@@ -127,8 +127,8 @@ export default function AstroRemedies() {
                             {busy === p.id ? <Loader2 size={15} className="animate-spin" /> : <Download size={15} strokeWidth={1.5} />} Access content
                           </Button>
                         ) : (
-                          <Button onClick={() => buy(p)} disabled={busy === p.id} className="rounded-full bg-cyan-400/10 text-cyan-300 border border-cyan-400/30 hover:bg-cyan-400/20" data-testid={`remedy-buy-${p.id}`}>
-                            {busy === p.id ? <Loader2 size={15} className="animate-spin" /> : <ShoppingCart size={15} strokeWidth={1.5} />} Buy now
+                          <Button disabled className="rounded-full bg-secondary text-muted-foreground border border-border cursor-not-allowed" data-testid={`remedy-buy-${p.id}`}>
+                            {busy === p.id ? <Loader2 size={15} className="animate-spin" /> : <ShoppingCart size={15} strokeWidth={1.5} />} Payments launching soon
                           </Button>
                         )}
                       </motion.div>

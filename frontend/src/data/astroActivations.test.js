@@ -45,26 +45,11 @@ describe("shared astro activation catalogue", () => {
     expect(track.tiers.map((tier) => tier.features[0])).toEqual(expectedFocus[trackKey]);
   });
 
-  test("every activation retains its existing purchase destination", () => {
-    const links = Object.fromEntries(
-      activationTracks.flatMap((track) => track.tiers.map((tier) => [`${track.key}-${tier.name.toLowerCase()}`, tier.href]))
-    );
-    expect(links).toMatchObject({
-      "planetary-prarambh": "https://rzp.io/rzp/astroelite",
-      "planetary-shakti": "https://rzp.io/rzp/Shaktielite",
-      "planetary-siddhi": "https://rzp.io/rzp/siddhielite",
-      "nakshatra-prarambh": "https://rzp.io/rzp/nakshatraprarambh",
-      "nakshatra-shakti": "https://rzp.io/rzp/nakshatrashakti",
-      "nakshatra-siddhi": "https://rzp.io/rzp/nakshatrasiddhi",
-      "wealth-prarambh": "https://rzp.io/rzp/wealthprarambh",
-      "wealth-shakti": "https://rzp.io/rzp/wealthshakti",
-      "wealth-siddhi": "https://rzp.io/rzp/wealthsiddhi",
-      "career-prarambh": "https://rzp.io/rzp/careerprarambh",
-      "career-shakti": "https://rzp.io/rzp/careershakti",
-      "career-siddhi": "https://rzp.io/rzp/careersiddhi",
-      "relationship-prarambh": "https://rzp.io/rzp/relationshipprarambh",
-      "relationship-shakti": "https://rzp.io/rzp/relationshipshakti",
-      "relationship-siddhi": "https://rzp.io/rzp/relationshipsiddhi"
+  test("every activation purchase link is disabled until PayU goes live", () => {
+    activationTracks.forEach((track) => {
+      track.tiers.forEach((tier) => {
+        expect(tier.href).toBeNull();
+      });
     });
   });
 

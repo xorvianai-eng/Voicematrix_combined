@@ -33,8 +33,8 @@ describe("shared astro activation catalogue", () => {
       track.tiers.forEach((tier) => {
         expect(tier.theme).toBeTruthy();
         expect(tier.aim).toBeTruthy();
-        expect(tier.price).toBe("₹0");
-        expect(tier.href).toMatch(/^https:\/\/rzp\.io\//);
+        expect(tier.price).toMatch(/^₹[\d,]+$/);
+        expect(tier.href).toBeNull();
         expect(tier.features.length).toBeGreaterThanOrEqual(4);
       });
     });
