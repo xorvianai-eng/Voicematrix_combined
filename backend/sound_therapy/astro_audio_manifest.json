@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "source": "PRARAMBH/SHAKTI/SIDDHI docs (Dec 2026)",
+  "note": "Drive file IDs. Same master library used across all tiers.",
+  "planets": {
+    "Sun":     { "frequency": "1KoeIEgbCK4CK8i1qfFN-Bno0w1KyYlxW", "note_music": "1k_--YAwbJuV8b-LuWlTOfpgdSZmYDjt_", "beej_mantra": "1Qb83TPHugbFi4S7_FsZbX6993csGD6cM" },
+    "Moon":    { "frequency": "1Ryx9VnYul3ApccJVaIAzSozwcnUlkzxv", "note_music": "1w5KbnjK1ApfxT4aOyA3uZwdOoPM1W6ex", "beej_mantra": "1al-rcAA4Kntm7D-7D4yEsyGaQpVU7ibR" },
+    "Mars":    { "frequency": "1IAY8BRTzBaEFOJR_n0gtJPLYXO7UVu3U", "note_music": "1MiLl569l-6s4laLu-xhAVlidYEvzFbg9", "beej_mantra": "1_Qdx55bMKv98dJbZxgQsv6mVVfe5J4Ri" },
+    "Mercury": { "frequency": "16oDAGx-q8LPyX8oW_Re358CsjPncxUji", "note_music": "13vIoIOTDzf4lJhWvSssG_NTi72Xo3NUM", "beej_mantra": "1ZEjnQNrqwkE2uq9G8xMFDOz1HYq_RRfQ" },
+    "Jupiter": { "frequency": "1YmZZ_OPy760eSNncPR-Ev5oAcViJGxM_", "note_music": "1jrW5auSIE_ctugLMy89wuR7spEwDmGOM", "beej_mantra": "1b7KtpQU3tIxvMBvoIGvwhWtlfQ0szHA1" },
+    "Venus":   { "frequency": "1fQPQ8H2-iJ7n7fyozkEr7QcCZlAsA842", "note_music": "16QFJIx2quvJcvbaEoZvf1pwHIj269G9k", "beej_mantra": "1tjk8X3u_uSexB33N57ula_T9Qx65Nugo" },
+    "Saturn":  { "frequency": "1iArshSAr2rJEIqhMD1ZPCNLcO_IOi3B_", "note_music": "1O5-HPNzfCqOPh5LC5w1rEO0MeB_I_TEu", "beej_mantra": "1Nsu94kZZ8krK9SVpTAaKfeaj0mLkwZg8" },
+    "Rahu":    { "frequency": "1H155MKQ1stu5YT_fRSv3bO5JzTn-zK9w", "note_music": "1H8aGGAwq_p0SNhJaG5FR0kNoN9-j5RAb", "beej_mantra": "1V9gq7o3qmRjoF1GIQoILMKpuLMvUva3c" },
+    "Ketu":    { "frequency": "1OCSoTkPF2nozmlIr5yeNXO5XQC6T9_d1", "note_music": "1brQo8L13hXkiiaJJ2jr1Td8XQOilnTK2", "beej_mantra": "1ebMNJh_mosb4i3LhD-awomNB_bDlu9BL" }
+  }
+}
